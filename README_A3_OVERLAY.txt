@@ -1,0 +1,1 @@
+Extract the base RSI_R_3_0_Core_Sprint2_G2_A_microcierre_COMPLETO.zip, then overlay this zip into the same directory. Verify SHA256SUMS_G2_A3.txt there. This bundle contains all Python/shell sources, documentation, and new/changed evidence, not the unchanged large historical datasets. Base SHA-256: 2562fd9b4956d43619cb3855cd54a22d0f60791c99b7c23c8c13baffc151ac75

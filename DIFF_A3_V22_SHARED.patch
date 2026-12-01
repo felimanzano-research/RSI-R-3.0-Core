@@ -1,0 +1,107 @@
+--- /mnt/data/g2_A3/rsi_r_2/productivity_assay.py	2026-12-01 08:45:01.369199537 +0000
++++ rsi_r_2/productivity_assay.py	2026-12-01 09:08:49.908157982 +0000
+@@ -274,3 +274,104 @@
+         comparison=comparison, mutation_depth=depth, meta_limit=meta_limit, meta_budget=meta_budget,
+         max_evals=max_evals, active_limit=active_limit,
+         **({'acquisition_u_limit':acquisition_u_limit,'evidence_mode':evidence_mode,'anytime_refine_budget':anytime_refine_budget,**a3_status} if acquisition_u_limit is not None else {}))
++
++
++def real_v1_verdict(record):
++    """Fail-closed observational promotion predicate for paired real assays."""
++    arms = record.get('arms', ())
++    complete = (len(arms) == 2 and record['shared']['denied'] is None
++                and all(a['learning_returned'] and a['learning']['denied'] is None
++                        and not a['learning_truncated'] and a['bridge_cost']['denied'] is None
++                        and a['bridge_obs'] is not None for a in arms))
++    informative = bool(complete and all(a['bridge_obs']['consistent'] > 0 for a in arms))
++    if not informative:
++        return dict(assay_complete=bool(complete), informative=False, accepted=False,
++                    reason='real_v1:uninformative' if complete else 'real_v1:incomplete')
++    ref, cand = [a['bridge_obs'] for a in arms]
++    cr, cc, ur, uc = ref['consistent'], cand['consistent'], bank_u(ref), bank_u(cand)
++    accepted = bool(cc >= cr and (uc < ur or (cc > cr and uc <= ur)))
++    return dict(assay_complete=True, informative=True, accepted=accepted,
++                reason='real_v1:bridge_productivity' if accepted else 'real_v1:no_strict_gain',
++                comparison=dict(ref_consistent=cr,cand_consistent=cc,ref_U=ur,cand_U=uc,delta_U=uc-ur))
++
++
++def run_meta_productivity_assay_shared(snapshot, reference, candidate, lib, dev, val, bridge, *, learner):
++    """V22 isolated diagnostic. 190M shared + 2*(300M+205M) <= 1.2B.
++
++    Sharing only with identical executable object code, same library, no learned
++    macros. This is not yet a production promotion or campaign auditor.
++    """
++    import copy
++    parent = current()
++    if parent is None or parent.weights is None or parent.denied:
++        raise ValueError('healthy metered parent required')
++    if lib.task_primitives or lib.meta_primitives:
++        raise ValueError('shared diagnostic requires empty learned libraries; macro-preserving sharing not validated')
++    dev, val, bridge = tuple(dev), tuple(val), tuple(bridge)
++    ids = tuple(_bank_identity(b) for b in (dev,val,bridge))
++    if tuple(map(len, ids)) != (2,2,2) or len(set(sum(ids, ()))) != 6:
++        raise ValueError('exact disjoint 2+2+2 banks required')
++    if any(t['width'] != w for b,w in zip((dev,val,bridge),(3,3,4)) for t in b):
++        raise ValueError('wrong bank width')
++    start = mark(); shared = SubLedger(parent,190_000_000); arms = []; shared_obs = None
++    with scope(shared):
++        try:
++            clear_caches()
++            initial = tuple(compose_mechanism(snapshot,m,lib) for m in (reference,candidate))
++            if initial[0].object_components != initial[1].object_components or initial[0].extra_ops != initial[1].extra_ops:
++                raise ValueError('shared reference requires identical object executable code')
++            inc_dev = observational_projection(evaluate(initial[0],dev,dual_library=lib,budget=150,
++                                  anytime_refine_budget=40,record_traces=True))
++            inc_val = observational_projection(evaluate(initial[0],val,dual_library=lib,budget=150,
++                                  anytime_refine_budget=40,record_traces=False))
++            shared_obs = dict(dev=inc_dev,val=inc_val)
++        except BudgetExhausted:
++            if parent.denied: raise
++    if shared_obs is not None:
++        for label, pol in zip(('reference','candidate'),initial):
++            learn = SubLedger(parent,300_000_000); result = None
++            with scope(learn):
++                try:
++                    clear_caches()
++                    d,v = copy.deepcopy(inc_dev),copy.deepcopy(inc_val)
++                    d['policy_id']=v['policy_id']=pol.key
++                    result = learner(pol,dev,val,archive=(pol,),dual_library=lib,
++                        incumbent_dev_summary=d,incumbent_val_summary=v,
++                        roots_override=object_mutation_roots(pol,2),freeze_meta=True,
++                        allow_second_order=False,task_budget=150,anytime_refine_budget=40,
++                        mutation_depth=2,meta_budget=20,meta_limit=24,max_evals=2,
++                        meta_frontier='slots_e1',meta_selection='batch',transactional=True,
++                        gate_mode='pareto_u',escape_mode='off')
++                except BudgetExhausted:
++                    if parent.denied: raise
++            if parent.denied: raise BudgetExhausted('outer budget denied during shared assay')
++            final = result.promoted if result is not None else pol
++            if final.meta_components != pol.meta_components: raise AssertionError('inner mechanism mutated')
++            truncated = bool(learn.denied is not None or (result and result.search_stats.get('batch_selection',{}).get('budget_exhausted',False)))
++            eval_led = SubLedger(parent,205_000_000); obs = None
++            if result is not None and not truncated:
++                try:
++                    with scope(eval_led):
++                        obs = observational_projection(evaluate(final,bridge,dual_library=lib,
++                            budget=350,anytime_refine_budget=40,record_traces=False))
++                except BudgetExhausted:
++                    if parent.denied: raise
++            with scope(None):
++                a = dict(arm=label,initial_policy=pol.record(),final_policy=final.record(),
++                         learning=learn.record(),learning_returned=result is not None,
++                         learning_truncated=truncated,bridge_cost=eval_led.record(),bridge_obs=obs,
++                         evaluated_candidates=0 if result is None else len(result.evaluated_candidates),
++                         promoted=bool(result and result.accepted),reason=None if result is None else result.promotion_reason)
++            arms.append(a)
++    cost = difference(start)
++    for k in WEIGHT_KINDS + ('obj_exp','meta_exp','U'):
++        expected = shared.record()[k]+sum(a['learning'][k]+a['bridge_cost'][k] for a in arms)
++        if cost[k] != expected: raise AssertionError('shared assay counter mismatch: '+k)
++    if cost['U'] > 1_200_000_000: raise AssertionError('shared assay over cap')
++    record = dict(schema='G2_meta_real_v1_shared_diagnostic',bank_ids=ids,
++                  shared=shared.record(),shared_obs=shared_obs,arms=arms,parent_cost=cost,
++                  parent_U=cost['U'],shared_limit=190_000_000,learning_u_limit=300_000_000,
++                  bridge_u_limit=205_000_000,task_budget=150,bridge_budget=350,
++                  anytime_refine_budget=40,depth=2,meta_budget=20,meta_limit=24,max_evals=2)
++    record.update(real_v1_verdict(record))
++    return record

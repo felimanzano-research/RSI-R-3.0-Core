@@ -1,0 +1,37 @@
+{
+  "version": "F0-events-v3",
+  "weights": [
+    576,
+    373,
+    635
+  ],
+  "meaning": "fixed abstract work tariff; not a CPU prediction",
+  "generation_limit": 6500000000,
+  "campaign_limit": 72000000000,
+  "commit_reserve": "min(250000000, effective_generation_limit // 10) for batch",
+  "calibration_immutable": "results/calibration_v4/calibration.json",
+  "protocol": "PROTOCOL_V21.md",
+  "diagnostic_seeds": [
+    60332,
+    60333,
+    60334,
+    60335,
+    60336,
+    60337,
+    60338,
+    60339,
+    60340,
+    60341,
+    60342,
+    60343,
+    60344,
+    60345,
+    60346,
+    60347,
+    60348,
+    60349,
+    60350,
+    60351
+  ],
+  "confirmatory_seeds_used": []
+}

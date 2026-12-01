@@ -1,0 +1,1130 @@
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/campaign.py rsi_r_2/campaign.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/campaign.py	2026-11-30 16:42:16.000000000 +0000
++++ rsi_r_2/campaign.py	2026-11-30 21:16:03.842924185 +0000
+@@ -38,12 +38,12 @@
+ )
+ from stitch import DualLibrary, EMPTY_LIBRARY, audit_dual_library
+ from tasks import (
+-    audit_evaluation, audit_observational_summary, observational_projection,
++    audit_evaluation, audit_observational_summary, observational_projection, bridge_comparison,
+ )
+ from meta_search import audit_meta_search
+ from rsi import (
+     GenerationResult, LineageEntry, RSIConfig,
+-    _resolve_holdout_banks, _resolve_learning_banks,
++    _resolve_holdout_banks, _resolve_learning_banks, make_val_bridge,
+     check_library_val_guard, evaluate_frozen_holdouts, evolve_generation,
+     update_dev_corpus, update_policy_archive, verify_lineage_chain,
+ )
+@@ -89,7 +89,7 @@
+     'allow_meta_queue',
+     'allow_second_order',
+     'meta_frontier',
+-    'meta_selection',
++    'meta_selection', 'gate_mode', 'use_val_bridge', 'stitch_guard_mode', 'transactional',
+ )
+ 
+ _TRAJECTORY_POINT_KEYS = (
+@@ -1796,6 +1796,11 @@
+         )
+     checks += len(dev_b) + len(val_b)
+ 
++    bridge_b = make_val_bridge(cfg.seed,cfg.bank_size,cfg.width,max_depth=cfg.task_max_depth,
++        contract=cfg.contract,family=cfg.family) if cfg.use_val_bridge else ()
++    if bridge_b and bids.get('val_bridge') != tuple(str(t['id']) for t in bridge_b):
++        raise ValueError('bridge bank IDs mismatch')
++    bridge_keys = {'val_bridge'} if bridge_b else set()
+     if holdout_eval:
+         held_b, trans_b = _resolve_holdout_banks(
+             gen_idx,
+@@ -1812,12 +1817,12 @@
+             raise ValueError(f'Generation {gen_idx} held bank_ids {bids.get("held")} != {exp_held_ids}')
+         if bids.get('transfer') != exp_trans_ids:
+             raise ValueError(f'Generation {gen_idx} transfer bank_ids {bids.get("transfer")} != {exp_trans_ids}')
+-        if set(bids.keys()) != {'development', 'validation', 'held', 'transfer'}:
++        if set(bids.keys()) != {'development', 'validation', 'held', 'transfer'} | bridge_keys:
+             raise ValueError(f'Unexpected bank_ids keys at generation {gen_idx}: {sorted(bids.keys())}')
+         checks += len(held_b) + len(trans_b)
+     else:
+         held_b = trans_b = None
+-        if set(bids.keys()) != {'development', 'validation'}:
++        if set(bids.keys()) != {'development', 'validation'} | bridge_keys:
+             raise ValueError(
+                 f'Observational-only generation {gen_idx} has unexpected bank_ids keys: {sorted(bids.keys())}'
+             )
+@@ -1887,6 +1892,7 @@
+         library_record=rec['initial_library'],
+         use_occam_gate=cfg.use_occam_gate,
+         min_effort_gain_ratio=cfg.min_effort_gain_ratio,
++        gate_mode=cfg.gate_mode, bridge_bank=bridge_b,
+     )
+ 
+     lib_step = rec['library_step']
+@@ -1929,7 +1935,30 @@
+         if tuple(str(x) for x in tel.get('added_meta', ())) != added_m_names:
+             raise ValueError(f'Generation {gen_idx} stitch_telemetry.added_meta != admitted_meta')
+ 
+-        if proposed_t:
++        if proposed_t and cfg.stitch_guard_mode == 'strict_u':
++            trial_rec = tel['strict_val_trial_library']
++            checks += audit_dual_library(trial_rec)
++            trial_lib = DualLibrary.from_record(trial_rec)
++            trial_val = tel['strict_val_candidate_obs']
++            checks += audit_observational_summary(trial_val,val_b,dual_library=trial_lib)
++            re_ok,re_reason,re_comp = check_library_val_guard(trial_val,m_rec['promoted_val_obs'],
++                use_occam_gate=cfg.use_occam_gate,min_effort_gain_ratio=cfg.min_effort_gain_ratio,guard_mode='strict_u')
++            if re_ok:
++                bridge = tel['bridge_comparison']
++                checks += audit_observational_summary(bridge['candidate_obs'],bridge_b,dual_library=trial_lib)
++                checks += audit_observational_summary(bridge['reference_obs'],bridge_b,dual_library=init_lib)
++                if bridge_comparison(bridge['candidate_obs'],bridge['reference_obs'],library=True) != bridge:
++                    raise ValueError('strict Stitch bridge mismatch')
++                if not bridge['passed']:
++                    re_ok,re_reason = False,'val_bridge_strict_regression'
++            if (re_ok,re_reason,re_comp.record()) != (guard_ok,guard_reason,dict(val_comp)):
++                raise ValueError('strict Stitch gate mismatch')
++            if guard_ok and (reverted_t or added_t_names != proposed_t):
++                raise ValueError('strict Stitch admission mismatch')
++            if not guard_ok and (not reverted_t or added_t_names):
++                raise ValueError('strict Stitch rollback mismatch')
++            checks += 1
++        elif proposed_t:
+             if guard_ok:
+                 if reverted_t or added_t_names != proposed_t:
+                     raise ValueError(f'Generation {gen_idx} inconsistent guard_passed=True vs reverted/admitted_task')
+@@ -1965,13 +1994,13 @@
+         else:
+             if reverted_t or not guard_ok or val_comp is not None:
+                 raise ValueError(f'Generation {gen_idx} invalid rollback state when proposed_task is empty')
+-            exp_idle_reason = 'meta_only_admitted' if added_m_names else 'no_new_primitives'
++            exp_idle_reason = ('u_budget:library_rollback' if cfg.transactional and tel.get('budget_rollback') else ('meta_only_admitted' if added_m_names else 'no_new_primitives'))
+             if guard_reason != exp_idle_reason:
+                 raise ValueError(
+                     f'Generation {gen_idx} guard_reason {guard_reason!r} != {exp_idle_reason!r}'
+                 )
+ 
+-    expected_bound_pol = dual_lib.bind_policy(meta_prom, compress=cfg.use_stitch)
++    expected_bound_pol = dual_lib.bind_policy(meta_prom, compress=cfg.use_stitch and not tel.get("budget_rollback", False))
+     if pol != expected_bound_pol:
+         raise ValueError(f'Generation {gen_idx} final policy disagrees with deterministic bind_policy output')
+ 
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/meta_search.py rsi_r_2/meta_search.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/meta_search.py	2026-11-30 15:56:00.000000000 +0000
++++ rsi_r_2/meta_search.py	2026-11-30 21:16:03.840824525 +0000
+@@ -16,6 +16,7 @@
+ """
+ from dataclasses import dataclass
+ from functools import lru_cache
++from resource_meter import current, BudgetExhausted
+ import math
+ import time
+ 
+@@ -40,7 +41,7 @@
+ )
+ from tasks import (
+     PairedObsComparison, audit_evaluation, audit_observational_summary,
+-    evaluate, observational_projection, paired_obs_comparison,
++    evaluate, observational_projection, paired_obs_comparison, bridge_comparison,
+ )
+ from hindsight import (
+     HindsightFilter, TraceConflict, audit_hindsight,
+@@ -499,6 +500,10 @@
+     roots_override=None,
+     verify_vm=True,
+     check=lambda: None,
++    gate_mode="legacy",
++    bridge_bank=(),
++    bridge_budget=900,
++    transactional=False,
+ ):
+     """Synthesize and validate a 1st- or 2nd-order policy upgrade with zero hidden-row leakage."""
+     start_ns = time.process_time_ns()
+@@ -702,11 +707,14 @@
+         return cached_lib_candidates
+ 
+     cmp_fn = (
+-        (lambda c, r: paired_obs_comparison(c, r, min_effort_gain_ratio=min_effort_gain_ratio))
++        (lambda c, r: paired_obs_comparison(c, r, min_effort_gain_ratio=min_effort_gain_ratio, gate_mode=gate_mode))
+         if use_occam_gate
+         else (lambda c, r: _naive_obs_comparison(c, r, min_effort_gain_ratio=min_effort_gain_ratio))
+     )
+ 
++    if gate_mode != "legacy" and not use_occam_gate:
++        raise ValueError("pareto_u requires Occam gate")
++    bridge_ref = None
+     evaluated_logs = []
+     winner_pol = bound_incumbent
+     winner_dev = inc_dev
+@@ -737,160 +745,188 @@
+     else:
+         eval_terms = terms
+     candidate_results = {}
+-    for _cost, body in eval_terms:
+-        check()
+-        cand_pol = Policy.from_body(body, extra_ops=lib.meta_extra_ops)
+-        delta = classify_policy_delta(cand_pol, bound_incumbent, arena=arena)
+-        h_verdict = verdict_cache.get(body) or h_filter.evaluate_policy(cand_pol, count_telemetry=False)
+-
+-        if delta.kind == 'meta_only':
+-            if not allow_second_order:
++    completed_dev = {}
++    exhausted = False
++    try:
++        for _cost, body in eval_terms:
++            check()
++            cand_pol = Policy.from_body(body, extra_ops=lib.meta_extra_ops)
++            delta = classify_policy_delta(cand_pol, bound_incumbent, arena=arena)
++            h_verdict = verdict_cache.get(body) or h_filter.evaluate_policy(cand_pol, count_telemetry=False)
++
++            if delta.kind == 'meta_only':
++                if not allow_second_order:
++                    continue
++                so_assay = evaluate_second_order_gain(
++                    cand_pol,
++                    bound_incumbent,
++                    changed_slots=delta.changed_slots,
++                    dual_library=lib,
++                    library_candidates=get_library_candidates() if 3 in delta.changed_slots else (),
++                    raw_conflicts=raw_conflicts,
++                    use_occam_gate=use_occam_gate,
++                    meta_assay_observer=shared_mq_assay_obs,
++                    check=check,
++                )
++                entry = dict(
++                    policy=cand_pol.record(),
++                    delta=delta.record(),
++                    hindsight_verdict=h_verdict.record(),
++                    second_order_assay=so_assay.record(),
++                    dev_comparison=None,
++                    val_comparison=None,
++                    accepted=so_assay.accepted,
++                    reason=so_assay.reason,
++                )
++                evaluated_logs.append(entry)
++                if so_assay.accepted and not batch:
++                    winner_pol = cand_pol
++                    winner_dev = inc_dev
++                    winner_val = inc_val
++                    winner_delta = delta
++                    winner_kind = 'meta_only'
++                    winner_reason = so_assay.reason
++                    accepted = True
++                    break
+                 continue
+-            so_assay = evaluate_second_order_gain(
+-                cand_pol,
+-                bound_incumbent,
+-                changed_slots=delta.changed_slots,
+-                dual_library=lib,
+-                library_candidates=get_library_candidates() if 3 in delta.changed_slots else (),
+-                raw_conflicts=raw_conflicts,
+-                use_occam_gate=use_occam_gate,
+-                meta_assay_observer=shared_mq_assay_obs,
+-                check=check,
+-            )
+-            entry = dict(
+-                policy=cand_pol.record(),
+-                delta=delta.record(),
+-                hindsight_verdict=h_verdict.record(),
+-                second_order_assay=so_assay.record(),
+-                dev_comparison=None,
+-                val_comparison=None,
+-                accepted=so_assay.accepted,
+-                reason=so_assay.reason,
+-            )
+-            evaluated_logs.append(entry)
+-            if so_assay.accepted and not batch:
+-                winner_pol = cand_pol
+-                winner_dev = inc_dev
+-                winner_val = inc_val
+-                winner_delta = delta
+-                winner_kind = 'meta_only'
+-                winner_reason = so_assay.reason
+-                accepted = True
+-                break
+-            continue
+-
+-        if not batch and obj_evals_used >= eval_cap:
+-            skipped_budget.add(body)
+-            continue
+-        obj_evals_used += 1
+-
+-        # Stage 1: Evaluate on `development_bank`
+-        cand_dev = evaluate(
+-            cand_pol,
+-            development_bank,
+-            dual_library=lib,
+-            contract=contract,
+-            max_depth=task_max_depth,
+-            budget=task_budget,
+-            anytime_refine_budget=anytime_refine_budget,
+-            record_traces=False,
+-            verify_vm=verify_vm,
+-            check=check,
+-        )
+-        comp_dev = cmp_fn(cand_dev, inc_dev)
+ 
+-        if not comp_dev.accepted:
+-            evaluated_logs.append(dict(
+-                policy=cand_pol.record(),
+-                delta=delta.record(),
+-                hindsight_verdict=h_verdict.record(),
+-                second_order_assay=None,
+-                dev_comparison=comp_dev.record(),
+-                val_comparison=None,
+-                cand_dev_obs=observational_projection(cand_dev),
+-                cand_val_obs=None,
+-                accepted=False,
+-                reason=f'dev_rejected:{comp_dev.reason}',
+-            ))
+-            continue
+-
+-        # Stage 2: Evaluate on `validation_bank`
+-        cand_val = evaluate(
+-            cand_pol,
+-            validation_bank,
+-            dual_library=lib,
+-            contract=contract,
+-            max_depth=task_max_depth,
+-            budget=task_budget,
+-            anytime_refine_budget=anytime_refine_budget,
+-            record_traces=False,
+-            verify_vm=verify_vm,
+-            check=check,
+-        )
+-        comp_val = cmp_fn(cand_val, inc_val)
++            if not batch and obj_evals_used >= eval_cap:
++                skipped_budget.add(body)
++                continue
++            obj_evals_used += 1
+ 
+-        so_assay = None
+-        joint_ok = True
+-        if comp_val.accepted and delta.kind == 'joint':
+-            so_assay = evaluate_second_order_gain(
++            # Stage 1: Evaluate on `development_bank`
++            cand_dev = evaluate(
+                 cand_pol,
+-                bound_incumbent,
+-                changed_slots=delta.changed_slots,
++                development_bank,
+                 dual_library=lib,
+-                library_candidates=get_library_candidates() if 3 in delta.changed_slots else (),
+-                raw_conflicts=raw_conflicts,
+-                use_occam_gate=use_occam_gate,
+-                meta_assay_observer=shared_mq_assay_obs,
++                contract=contract,
++                max_depth=task_max_depth,
++                budget=task_budget,
++                anytime_refine_budget=anytime_refine_budget,
++                record_traces=bool(transactional and batch),
++                verify_vm=verify_vm,
+                 check=check,
+             )
+-            if so_assay.regressed_slots:
+-                joint_ok = False
+-
+-        cand_accepted = bool(comp_val.accepted and joint_ok)
+-        if not comp_val.accepted:
+-            reason_str = f'val_rejected:{comp_val.reason}'
+-        elif not joint_ok:
+-            reason_str = f'joint_meta_rejected:{so_assay.reason}'
+-        else:
+-            reason_str = f'val_accepted:{comp_val.reason}'
++            comp_dev = cmp_fn(cand_dev, inc_dev)
+ 
+-        evaluated_logs.append(dict(
+-            policy=cand_pol.record(),
+-            delta=delta.record(),
+-            hindsight_verdict=h_verdict.record(),
+-            second_order_assay=None if so_assay is None else so_assay.record(),
+-            dev_comparison=comp_dev.record(),
+-            val_comparison=comp_val.record(),
+-            cand_dev_obs=observational_projection(cand_dev),
+-            cand_val_obs=observational_projection(cand_val),
+-            accepted=cand_accepted,
+-            reason=reason_str,
+-        ))
++            if not comp_dev.accepted:
++                evaluated_logs.append(dict(
++                    policy=cand_pol.record(),
++                    delta=delta.record(),
++                    hindsight_verdict=h_verdict.record(),
++                    second_order_assay=None,
++                    dev_comparison=comp_dev.record(),
++                    val_comparison=None,
++                    cand_dev_obs={k:v for k,v in observational_projection(cand_dev).items() if k != "traces"},
++                    cand_val_obs=None,
++                    accepted=False,
++                    reason=f'dev_rejected:{comp_dev.reason}',
++                ))
++                continue
+ 
+-        if batch and cand_accepted:
+-            candidate_results[body] = cand_val
+-        if cand_accepted and not batch:
+-            # Re-evaluate promoted winner on `development_bank` with `record_traces=True`
+-            # so downstream generations / audits have complete traces!
+-            winner_dev = evaluate(
++            # Stage 2: Evaluate on `validation_bank`
++            cand_val = evaluate(
+                 cand_pol,
+-                development_bank,
++                validation_bank,
+                 dual_library=lib,
+                 contract=contract,
+                 max_depth=task_max_depth,
+                 budget=task_budget,
+                 anytime_refine_budget=anytime_refine_budget,
+-                record_traces=True,
++                record_traces=False,
+                 verify_vm=verify_vm,
+                 check=check,
+             )
+-            winner_val = cand_val
+-            winner_pol = cand_pol
+-            winner_delta = delta
+-            winner_kind = delta.kind
+-            winner_reason = reason_str
+-            accepted = True
+-            break
++            comp_val = cmp_fn(cand_val, inc_val)
++
++            bridge = None
++            if comp_val.accepted and bridge_bank:
++                def bridge_eval(pol):
++                    return evaluate(pol, bridge_bank, dual_library=lib, contract=contract,
++                        max_depth=task_max_depth, budget=bridge_budget,
++                        anytime_refine_budget=anytime_refine_budget, record_traces=False,
++                        verify_vm=verify_vm, check=check)
++                if bridge_ref is None:
++                    bridge_ref = bridge_eval(bound_incumbent)
++                bridge = bridge_comparison(bridge_eval(cand_pol), bridge_ref)
++            bridge_ok = bridge is None or bridge['passed']
++            so_assay = None
++            joint_ok = True
++            if comp_val.accepted and bridge_ok and delta.kind == 'joint':
++                so_assay = evaluate_second_order_gain(
++                    cand_pol,
++                    bound_incumbent,
++                    changed_slots=delta.changed_slots,
++                    dual_library=lib,
++                    library_candidates=get_library_candidates() if 3 in delta.changed_slots else (),
++                    raw_conflicts=raw_conflicts,
++                    use_occam_gate=use_occam_gate,
++                    meta_assay_observer=shared_mq_assay_obs,
++                    check=check,
++                )
++                if so_assay.regressed_slots:
++                    joint_ok = False
++
++            cand_accepted = bool(comp_val.accepted and bridge_ok and joint_ok)
++            if not comp_val.accepted:
++                reason_str = f'val_rejected:{comp_val.reason}'
++            elif not bridge_ok:
++                reason_str = "bridge_rejected:non_regression"
++            elif not joint_ok:
++                reason_str = f'joint_meta_rejected:{so_assay.reason}'
++            else:
++                reason_str = f'val_accepted:{comp_val.reason}'
++
++            evaluated_logs.append(dict(
++                policy=cand_pol.record(),
++                delta=delta.record(),
++                hindsight_verdict=h_verdict.record(),
++                second_order_assay=None if so_assay is None else so_assay.record(),
++                dev_comparison=comp_dev.record(),
++                val_comparison=comp_val.record(),
++                cand_dev_obs={k:v for k,v in observational_projection(cand_dev).items() if k != "traces"},
++                cand_val_obs=observational_projection(cand_val),
++                **({"bridge_comparison":bridge} if bridge is not None else {}),
++                accepted=cand_accepted,
++                reason=reason_str,
++            ))
++
++            if batch and cand_accepted:
++                candidate_results[body] = cand_val
++                if transactional:
++                    completed_dev[body] = cand_dev
++            if cand_accepted and not batch:
++                # Re-evaluate promoted winner on `development_bank` with `record_traces=True`
++                # so downstream generations / audits have complete traces!
++                winner_dev = evaluate(
++                    cand_pol,
++                    development_bank,
++                    dual_library=lib,
++                    contract=contract,
++                    max_depth=task_max_depth,
++                    budget=task_budget,
++                    anytime_refine_budget=anytime_refine_budget,
++                    record_traces=True,
++                    verify_vm=verify_vm,
++                    check=check,
++                )
++                winner_val = cand_val
++                winner_pol = cand_pol
++                winner_delta = delta
++                winner_kind = delta.kind
++                winner_reason = reason_str
++                accepted = True
++                break
++    except BudgetExhausted:
++        if not (transactional and batch):
++            raise
++        exhausted = True
++    if transactional and current() is not None:
++        current().completed_candidates = len(evaluated_logs)
++        current().eligible_candidates = sum(bool(x['accepted']) for x in evaluated_logs)
++        current().phase = 'meta_commit'
++        current().release_commit()
+ 
+     if batch:
+         winner_idx = select_winner(evaluated_logs, prefer_meta)
+@@ -905,20 +941,37 @@
+             accepted = True
+             if winner_kind != 'meta_only':
+                 winner_val = candidate_results[winner_pol.body]
+-                winner_dev = evaluate(winner_pol, development_bank, dual_library=lib, contract=contract,
+-                    max_depth=task_max_depth, budget=task_budget, anytime_refine_budget=anytime_refine_budget,
+-                    record_traces=True, verify_vm=verify_vm, check=check)
++                if transactional and exhausted:
++                    winner_dev = completed_dev[winner_pol.body]
++                else:
++                    if transactional and current() is not None and current().limit is not None:
++                        current().reserve_commit(min(250_000_000, current().limit // 10))
++                    try:
++                        winner_dev = evaluate(winner_pol, development_bank, dual_library=lib, contract=contract,
++                            max_depth=task_max_depth, budget=task_budget, anytime_refine_budget=anytime_refine_budget,
++                            record_traces=True, verify_vm=verify_vm, check=check)
++                    except BudgetExhausted:
++                        if not transactional:
++                            raise
++                        winner_dev = completed_dev[winner_pol.body]
++                        exhausted = True
++                    finally:
++                        if transactional and current() is not None:
++                            current().release_commit()
+         search_stats['batch_selection'] = dict(schema='rsi_r_2.2.batch.v1', cap=eval_cap,
+             prefer_meta=bool(prefer_meta), plan=[_plan_record(item) for item in plan_data],
+             **({'operator_diversity':True} if diverse_plan else {}),
+-            planned=planned, selected_log_index=winner_idx)
++            planned=planned, selected_log_index=winner_idx,
++            **({'budget_exhausted':True,'completed_indices':planned[:len(evaluated_logs)]} if exhausted else {}))
++    if exhausted and not accepted:
++        winner_reason = "no_improving_candidate:u_budget"
+     evaluated_by_body = {tuples(e['policy']['body']): e for e in evaluated_logs}
+     dispositions = []
+     for _cost, body in terms:
+         entry = evaluated_by_body.get(body)
+         reason = (entry['reason'] if entry is not None else
+                   ('batch_eval_budget' if batch else 'object_eval_budget') if body in skipped_budget else
+-                  'not_reached_after_promotion' if accepted else 'not_evaluated')
++                  'u_budget' if exhausted else 'not_reached_after_promotion' if accepted else 'not_evaluated')
+         dispositions.append(dict(body=body, nodes=ast_nodes(body), depth=ast_depth(body),
+                                  evaluated=entry is not None,
+                                  accepted=bool(entry and entry['accepted']), reason=reason,
+@@ -961,6 +1014,8 @@
+     library_record=None,
+     use_occam_gate=True,
+     min_effort_gain_ratio=0.02,
++    gate_mode="legacy",
++    bridge_bank=(),
+ ):
+     """Independently verify a `MetaSearchResult.record()` (or JSON dict) end-to-end."""
+     rec = meta_record.record() if hasattr(meta_record, 'record') else dict(meta_record)
+@@ -1064,7 +1119,7 @@
+         bound_archive = (inc_pol,)
+ 
+     cmp_fn = (
+-        (lambda c, r: paired_obs_comparison(c, r, min_effort_gain_ratio=min_effort_gain_ratio))
++        (lambda c, r: paired_obs_comparison(c, r, min_effort_gain_ratio=min_effort_gain_ratio, gate_mode=gate_mode))
+         if use_occam_gate
+         else (lambda c, r: _naive_obs_comparison(c, r, min_effort_gain_ratio=min_effort_gain_ratio))
+     )
+@@ -1129,6 +1184,15 @@
+                 if batch_info is not None and got_val != re_val.record():
+                     raise ValueError('Batch validation metrics mismatch')
+                 expected_acc = re_val.accepted
++                bridge = entry.get('bridge_comparison')
++                if bool(bridge) != bool(expected_acc and bridge_bank):
++                    raise ValueError('bridge evaluation presence mismatch')
++                if bridge is not None:
++                    for field in ('candidate_obs','reference_obs'):
++                        checks += audit_observational_summary(bridge[field], bridge_bank, dual_library=search_lib)
++                    if bridge_comparison(bridge['candidate_obs'],bridge['reference_obs']) != bridge:
++                        raise ValueError('bridge comparison mismatch')
++                    expected_acc = expected_acc and bridge['passed']
+                 if expected_acc and c_delta.kind == 'joint':
+                     re_so = evaluate_second_order_gain(
+                         cand_pol, inc_pol, changed_slots=c_delta.changed_slots, dual_library=search_lib,
+@@ -1196,7 +1260,10 @@
+         if batch_info['schema'] != 'rsi_r_2.2.batch.v1' or batch_info['plan'] != actual_plan:
+             raise ValueError('Batch candidate plan mismatch')
+         expected=evaluation_plan(plan_items,batch_info['cap'],batch_info['prefer_meta'],diverse=diverse_plan)
+-        if batch_info['planned'] != expected or [tuples(disp[i]['body']) for i in expected] != [tuples(e['policy']['body']) for e in logs]:
++        completed = expected[:len(logs)] if batch_info.get('budget_exhausted') else expected
++        if batch_info.get('budget_exhausted') and batch_info.get('completed_indices') != completed:
++            raise ValueError('truncated batch indices mismatch')
++        if batch_info['planned'] != expected or [tuples(disp[i]['body']) for i in completed] != [tuples(e['policy']['body']) for e in logs]:
+             raise ValueError('Batch evaluation order mismatch')
+         win=select_winner(logs,batch_info['prefer_meta'])
+         if batch_info['selected_log_index'] != win or [i for i,e in enumerate(logs) if e['selected']] != ([] if win is None else [win]):
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/resource_meter.py rsi_r_2/resource_meter.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/resource_meter.py	2026-11-30 16:39:36.000000000 +0000
++++ rsi_r_2/resource_meter.py	2026-11-30 21:13:58.376208893 +0000
+@@ -26,6 +26,7 @@
+     counts: dict = field(default_factory=lambda: dict.fromkeys(KINDS, 0))
+     spent: int = 0
+     denied: object = None
++    work_limit: object = None
+     def __post_init__(self):
+         if self.weights is not None:
+             if len(self.weights) != 3 or any(type(w) is not int or w <= 0 for w in self.weights):
+@@ -37,11 +38,25 @@
+         if kind not in self.counts or type(n) is not int or n < 0:
+             raise ValueError('invalid logical event')
+         increment = 0 if self.weights is None else self.weights.get(kind, 0) * n
+-        if self.limit is not None and self.spent + increment > self.limit:
++        ceiling = self.limit if self.work_limit is None else self.work_limit
++        if ceiling is not None and self.spent + increment > ceiling:
+             self.denied = dict(kind=kind, count=n, cost=increment)
+-            raise BudgetExhausted(f'parent U exhausted: {self.spent}+{increment}>{self.limit}')
++            if self.work_limit is not None:
++                self.denied.update(ceiling=ceiling, phase='reserved_work')
++            raise BudgetExhausted(f'parent U exhausted: {self.spent}+{increment}>{ceiling}')
+         self.counts[kind] += n
+         self.spent += increment
++    def reserve_commit(self, reserve):
++        """Reserve capacity, never spend it twice or relax the hard limit."""
++        if self.limit is None:
++            return
++        if type(reserve) is not int or reserve < 0:
++            raise ValueError('invalid commit reserve')
++        self.work_limit = max(self.spent, self.limit - reserve)
++        if self.work_limit > self.limit:
++            raise AssertionError('spent beyond hard cap')
++    def release_commit(self):
++        self.work_limit = None
+     def snapshot(self):
+         return dict(self.counts, U=None if self.weights is None else self.spent)
+     def record(self):
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/rsi.py rsi_r_2/rsi.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/rsi.py	2026-11-30 16:39:36.000000000 +0000
++++ rsi_r_2/rsi.py	2026-11-30 21:17:40.967812706 +0000
+@@ -14,13 +14,13 @@
+      across the policy archive, preferring minimal-AST representatives with the
+      active incumbent at index `0`.
+ """
+-from resource_meter import mark, difference, current, scope, Ledger, WEIGHT_KINDS, rss_mb
++from resource_meter import mark, difference, current, scope, Ledger, WEIGHT_KINDS, rss_mb, BudgetExhausted
+ from dataclasses import dataclass, replace as dc_replace
+ import time
+ 
+ from core import ast_nodes, is_ground_term, tuples, clear_caches
+ from meta_cegar import BundleQuotientArena
+-from task_families import MODULAR_FAMILIES, banks, validate_contract_name
++from task_families import MODULAR_FAMILIES, banks, validate_contract_name, make_val_bridge
+ from circuit import CircuitDAG, verify_task_mask_hygiene
+ from policy import (
+     ANCESTOR, BUNDLE_ARITY, Policy, SLOT_NAMES,
+@@ -31,7 +31,7 @@
+     evolve_dual_library, expand_helper, rewrite_ast,
+ )
+ from tasks import (
+-    evaluate, observational_projection, paired_obs_comparison,
++    evaluate, observational_projection, paired_obs_comparison, bank_u, bridge_comparison,
+ )
+ from meta_search import evolve_policy
+ 
+@@ -85,6 +85,10 @@
+     meta_limit: int = 24
+     meta_frontier: str = "original"
+     meta_selection: str = "first_acceptable"
++    gate_mode: str = "legacy"
++    use_val_bridge: bool = False
++    stitch_guard_mode: str = "legacy"
++    transactional: bool = False
+     meta_budget: int = 400
+     max_evals: int = 8
+     max_conflicts: int = 16
+@@ -160,6 +164,12 @@
+             raise ValueError('Unknown meta_frontier')
+         if self.meta_selection not in ('first_acceptable', 'batch'):
+             raise ValueError('Unknown meta_selection')
++        if self.gate_mode not in ("legacy", "pareto_u") or self.stitch_guard_mode not in ("legacy", "strict_u"):
++            raise ValueError("unknown F gate")
++        _strict_bool(self.use_val_bridge, "use_val_bridge")
++        _strict_bool(self.transactional, "transactional")
++        if self.stitch_guard_mode == "strict_u" and not self.use_val_bridge:
++            raise ValueError("strict_u requires val_bridge")
+         m_lim = _strict_int(self.meta_limit, 'meta_limit')
+         if m_lim < 1:
+             raise ValueError(f'meta_limit must be >= 1, got {m_lim}')
+@@ -269,6 +279,10 @@
+             meta_limit=self.meta_limit,
+             **({"meta_frontier": self.meta_frontier} if self.meta_frontier != "original" else {}),
+             **({"meta_selection": self.meta_selection} if self.meta_selection != "first_acceptable" else {}),
++            **({"gate_mode":self.gate_mode} if self.gate_mode != "legacy" else {}),
++            **({"use_val_bridge":True} if self.use_val_bridge else {}),
++            **({"stitch_guard_mode":self.stitch_guard_mode} if self.stitch_guard_mode != "legacy" else {}),
++            **({"transactional":True} if self.transactional else {}),
+             meta_budget=self.meta_budget,
+             max_evals=self.max_evals,
+             max_conflicts=self.max_conflicts,
+@@ -645,6 +659,7 @@
+     *,
+     use_occam_gate=True,
+     min_effort_gain_ratio=0.02,
++    guard_mode="legacy",
+ ):
+     """Evaluate Paired Occam Non-Regression Guard for newly proposed `abs_k` primitives.
+ 
+@@ -668,6 +683,14 @@
+                 and comp.delta_common_dag_gates == 0
+                 and comp.delta_common_compressed_nodes > 0):
+             return False, 'val_occam_node_bloat', comp
++    if guard_mode not in ('legacy', 'strict_u'):
++        raise ValueError('unknown library guard')
++    if guard_mode == 'strict_u':
++        if not (comp.cand_consistent > comp.ref_consistent or comp.delta_common_compressed_nodes < 0):
++            return False, 'val_strict_no_gain', comp
++        if 100*bank_u(cand_val) > 110*bank_u(ref_val):
++            return False, 'val_strict_cost_regression', comp
++        return True, 'val_improved:strict_u', comp
+     if comp.accepted:
+         return True, f'val_improved:{comp.reason}', comp
+     return True, ('val_non_regressing' if use_occam_gate else 'val_non_regressing_unoccam'), comp
+@@ -748,6 +771,7 @@
+     dev_corpus=(),
+     development_bank=(),
+     validation_bank=(),
++    bridge_bank=(),
+     policy_archive=(),
+     baseline_val_summary=None,
+     config=None,
+@@ -862,6 +886,8 @@
+     reverted_task = False
+     val_comp = None
+ 
++    if proposed_task and not val_bank_tuple and cfg is not None and cfg.stitch_guard_mode == "strict_u":
++        raise ValueError("strict Stitch requires validation bank")
+     if proposed_task and val_bank_tuple:
+         if baseline_val_summary is not None:
+             ref_val = baseline_val_summary
+@@ -897,7 +923,23 @@
+             ref_val,
+             use_occam_gate=eff_occam,
+             min_effort_gain_ratio=eff_effort_ratio,
++            guard_mode=cfg.stitch_guard_mode if cfg is not None else 'legacy',
+         )
++        if cfg is not None and cfg.stitch_guard_mode == 'strict_u':
++            telemetry['strict_val_candidate_obs'] = observational_projection(cand_val)
++            telemetry['strict_val_trial_library'] = trial_lib.record()
++        if guard_passed and cfg is not None and cfg.stitch_guard_mode == 'strict_u':
++            if not bridge_bank:
++                raise ValueError('strict Stitch requires bridge bank')
++            def bridge_eval(lib):
++                return evaluate(lib.bind_policy(active_policy, compress=False), bridge_bank,
++                    dual_library=lib, contract=eff_contract, max_depth=eff_depth,
++                    budget=cfg.transfer_budget, anytime_refine_budget=eff_refine,
++                    record_traces=False, verify_vm=eff_verify_vm, check=check)
++            bridge = bridge_comparison(bridge_eval(trial_lib), bridge_eval(lib_before), library=True)
++            telemetry['bridge_comparison'] = bridge
++            if not bridge['passed']:
++                guard_passed, guard_reason = False, 'val_bridge_strict_regression'
+         if guard_passed:
+             final_lib = trial_lib
+             admitted_task = proposed_task
+@@ -1403,8 +1445,23 @@
+             gen, cfg, task_banks=task_banks, development_bank=development_bank,
+             validation_bank=validation_bank,
+         )
++        if cfg.use_val_bridge and (task_banks is not None or held_bank is not None or transfer_bank is not None or development_bank is not None or validation_bank is not None):
++            raise ValueError('F bridge currently requires canonical generated banks')
++        bridge_b = make_val_bridge(cfg.seed, cfg.bank_size, cfg.width,
++            max_depth=cfg.task_max_depth, contract=cfg.contract, family=cfg.family) if cfg.use_val_bridge else ()
++        if bridge_b:
++            seen_ids = {t['id'] for t in (*dev_b, *val_b)}
++            seen_truth = {tuple(t['expected']) for t in (*dev_b, *val_b)}
++            if any(t['id'] in seen_ids or tuple(t['expected']) in seen_truth for t in bridge_b):
++                raise ValueError('bridge conflicts with learning bank')
+     provision_cpu_ns = time.process_time_ns() - provision_start
+ 
++    # A finite commit escrow is an explicit part of the experimental capped policy.
++    # Its use is reported separately from the hard ceiling.
++    if cfg.transactional and current() is not None and current().limit is not None and cfg.meta_selection == 'batch':
++        current().reserve_commit(min(250_000_000, current().limit // 10))
++    if cfg.transactional and current() is not None:
++        current().phase = "meta_search"
+     # 1. Evolutionary 1st- and 2nd-order policy synthesis on `(dev_b, val_b)`
+     meta_res = evolve_policy(
+         bound_incumbent,
+@@ -1424,6 +1481,10 @@
+         meta_frontier=cfg.meta_frontier,
+         meta_selection=cfg.meta_selection,
+         prefer_meta=bool(gen % 2),
++        gate_mode=cfg.gate_mode,
++        bridge_bank=bridge_b,
++        bridge_budget=cfg.transfer_budget,
++        transactional=cfg.transactional,
+         meta_budget=cfg.meta_budget,
+         max_evals=cfg.max_evals,
+         max_conflicts=cfg.max_conflicts,
+@@ -1440,6 +1501,8 @@
+         check=check,
+     )
+ 
++    if cfg.transactional and current() is not None:
++        current().phase = "policy_commit"
+     mid_policy = meta_res.promoted
+     mid_dev_summary = meta_res.promoted_dev
+     mid_val_summary = meta_res.promoted_val
+@@ -1459,71 +1522,101 @@
+         max_corpus_size=cfg.max_corpus_size,
+     )
+ 
+-    # 3. Validation-guarded Stitch DualLibrary evolution & `mabs_k` policy compression
+-    lib_res = guarded_library_step(
+-        mid_policy,
+-        init_lib,
+-        dev_corpus=accum_corpus,
+-        development_bank=dev_b,
+-        validation_bank=val_b,
+-        policy_archive=mid_archive,
+-        baseline_val_summary=mid_val_summary,
+-        config=cfg,
+-        check=check,
+-    )
+-
+-    final_policy = lib_res.policy
+-    final_lib = lib_res.dual_library
+-    final_archive = lib_res.policy_archive
+-
+-    # If new `abs_k` task primitives were admitted & kept, refresh `development_summary`
+-    # under `(final_policy, final_lib)` so traces, compressed ASTs, and corpus reflect `final_lib`!
+-    if lib_res.admitted_task:
+-        final_dev_summary = evaluate(
+-            final_policy,
+-            dev_b,
+-            dual_library=final_lib,
+-            contract=cfg.contract,
+-            max_depth=cfg.task_max_depth,
+-            budget=cfg.task_budget,
+-            anytime_refine_budget=cfg.anytime_refine_budget,
+-            record_traces=True,
+-            verify_vm=cfg.verify_vm,
++    # 3. Prepare the policy checkpoint before the optional Stitch transaction.
++    # All cognitive checkpoint work is charged. On exhaustion the library
++    # transaction is discarded and the already-certified policy survives.
++    checkpoint = None
++    if cfg.transactional and cfg.use_stitch:
++        idle = guarded_library_step(mid_policy, init_lib, dev_corpus=accum_corpus,
++            development_bank=dev_b, validation_bank=val_b, policy_archive=mid_archive,
++            baseline_val_summary=mid_val_summary, config=cfg, use_stitch=False, check=check)
++        idle_lineage = resolve_generation_lineage(gen, bound_incumbent, meta_res, idle,
++            arena=BundleQuotientArena(extra_ops=idle.dual_library.meta_extra_ops))
++        checkpoint = (idle, idle.policy, idle.dual_library, idle.policy_archive,
++            _sync_summary_metadata(mid_dev_summary, idle.policy, idle.dual_library),
++            _sync_summary_metadata(mid_val_summary, idle.policy, idle.dual_library),
++            idle.dev_corpus, idle_lineage)
++    if cfg.transactional and current() is not None:
++        current().phase = "library_commit" if cfg.use_stitch else "policy_commit"
++    try:
++        if checkpoint is not None and current() is not None and current().denied:
++            raise BudgetExhausted('skip new library work after prior budget denial')
++        # 3. Validation-guarded Stitch DualLibrary evolution & `mabs_k` policy compression
++        lib_res = guarded_library_step(
++            mid_policy,
++            init_lib,
++            dev_corpus=accum_corpus,
++            development_bank=dev_b,
++            validation_bank=val_b,
++            bridge_bank=bridge_b,
++            policy_archive=mid_archive,
++            baseline_val_summary=mid_val_summary,
++            config=cfg,
+             check=check,
+         )
+-        final_corpus = update_dev_corpus(
+-            lib_res.dev_corpus,
+-            final_dev_summary,
+-            dual_library=final_lib,
+-            max_corpus_size=cfg.max_corpus_size,
+-        )
+-        final_val_summary = _sync_summary_metadata(
+-            lib_res.validation_summary, final_policy, final_lib
++
++        final_policy = lib_res.policy
++        final_lib = lib_res.dual_library
++        final_archive = lib_res.policy_archive
++
++        # If new `abs_k` task primitives were admitted & kept, refresh `development_summary`
++        # under `(final_policy, final_lib)` so traces, compressed ASTs, and corpus reflect `final_lib`!
++        if lib_res.admitted_task:
++            final_dev_summary = evaluate(
++                final_policy,
++                dev_b,
++                dual_library=final_lib,
++                contract=cfg.contract,
++                max_depth=cfg.task_max_depth,
++                budget=cfg.task_budget,
++                anytime_refine_budget=cfg.anytime_refine_budget,
++                record_traces=True,
++                verify_vm=cfg.verify_vm,
++                check=check,
++            )
++            final_corpus = update_dev_corpus(
++                lib_res.dev_corpus,
++                final_dev_summary,
++                dual_library=final_lib,
++                max_corpus_size=cfg.max_corpus_size,
++            )
++            final_val_summary = _sync_summary_metadata(
++                lib_res.validation_summary, final_policy, final_lib
++            )
++        else:
++            final_dev_summary = _sync_summary_metadata(mid_dev_summary, final_policy, final_lib)
++            final_val_summary = _sync_summary_metadata(
++                lib_res.validation_summary if lib_res.validation_summary is not None else mid_val_summary,
++                final_policy,
++                final_lib,
++            )
++            final_corpus = lib_res.dev_corpus
++
++        # 4. Freeze net genealogical LineageEntry
++        shared_arena = BundleQuotientArena(extra_ops=final_lib.meta_extra_ops)
++        lineage_entry = resolve_generation_lineage(
++            gen,
++            bound_incumbent,
++            meta_res,
++            lib_res,
++            arena=shared_arena,
+         )
+-    else:
+-        final_dev_summary = _sync_summary_metadata(mid_dev_summary, final_policy, final_lib)
+-        final_val_summary = _sync_summary_metadata(
+-            lib_res.validation_summary if lib_res.validation_summary is not None else mid_val_summary,
+-            final_policy,
+-            final_lib,
+-        )
+-        final_corpus = lib_res.dev_corpus
+-
+-    # 4. Freeze net genealogical LineageEntry
+-    shared_arena = BundleQuotientArena(extra_ops=final_lib.meta_extra_ops)
+-    lineage_entry = resolve_generation_lineage(
+-        gen,
+-        bound_incumbent,
+-        meta_res,
+-        lib_res,
+-        arena=shared_arena,
+-    )
++
++    except BudgetExhausted:
++        if checkpoint is None:
++            raise
++        (lib_res, final_policy, final_lib, final_archive, final_dev_summary,
++            final_val_summary, final_corpus, lineage_entry) = checkpoint
++        lib_res = dc_replace(lib_res, guard_reason='u_budget:library_rollback',
++            stitch_telemetry=dict(lib_res.stitch_telemetry, budget_rollback=True))
+ 
+     bank_ids = dict(
+         development=tuple(str(t['id']) for t in dev_b),
+         validation=tuple(str(t['id']) for t in val_b),
+     )
+ 
++    if bridge_b:
++        bank_ids["val_bridge"] = tuple(str(t["id"]) for t in bridge_b)
+     learning_cpu_ns = time.process_time_ns() - start_ns
+     learning_resources = difference(learning_mark)
+     # 5. Post-freeze read-only evaluation on `held` (w) and `transfer` (w+1)
+@@ -1564,7 +1657,7 @@
+         transfer_summary=transfer_summary,
+         bank_ids=bank_ids,
+         cpu_ns=time.process_time_ns() - start_ns,
+-        learning_cost=dict(cpu_ns=learning_cpu_ns, **({} if learning_resources is None else dict(learning_resources, rss_mb=rss_mb(), provisioning_cpu_ns=provision_cpu_ns, measured_learning_cpu_ns=learning_cpu_ns-provision_cpu_ns))),
++        learning_cost=dict(cpu_ns=learning_cpu_ns, **({} if learning_resources is None else dict(learning_resources, rss_mb=rss_mb(), provisioning_cpu_ns=provision_cpu_ns, measured_learning_cpu_ns=learning_cpu_ns-provision_cpu_ns, **({"budget_exhausted": bool(current().denied), "denied_event": current().denied} if cfg.transactional else {})))),
+     )
+ 
+ 
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/task_families.py rsi_r_2/task_families.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/task_families.py	2026-11-30 15:56:00.000000000 +0000
++++ rsi_r_2/task_families.py	2026-11-30 21:10:07.511230060 +0000
+@@ -450,3 +450,20 @@
+         held=held,
+         transfer=transfer,
+     )
++
++
++def make_val_bridge(seed, count=6, width=3, *, max_depth=3, contract='hybrid', family='modular'):
++    """External fixed w+1 bank, excluded from the diagnostic transfer bank.
++
++    Call outside the learner ledger. Different width makes collision with
++    w-wide learning/held truth tables impossible; IDs are checked explicitly.
++    """
++    reference = banks(seed, 0, count, width, max_depth, contract, family)
++    bridge = make_bank(f'val_bridge_v1:{seed}', count=count, width=width+1,
++                       excluded=[t['expected'] for t in reference['transfer']],
++                       max_depth=max_depth, contract=contract, family=family)
++    ids = {t['id'] for b in reference.values() for t in b}
++    truth = {tuple(t['expected']) for b in reference.values() for t in b}
++    if any(t['id'] in ids or tuple(t['expected']) in truth for t in bridge):
++        raise ValueError('val_bridge contamination')
++    return tuple(bridge)
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/tasks.py rsi_r_2/tasks.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/tasks.py	2026-11-30 16:39:36.000000000 +0000
++++ rsi_r_2/tasks.py	2026-11-30 21:10:07.511004558 +0000
+@@ -400,7 +400,29 @@
+         )
+ 
+ 
+-def paired_obs_comparison(candidate, reference, *, min_effort_gain_ratio=0.02):
++def bank_u(summary):
++    """Require a measured integer U, never silently substitute expansions."""
++    u = summary.get('resource_cost', {}).get('U')
++    if type(u) is not int or u < 0:
++        raise ValueError('measured nonnegative bank U required')
++    return u
++
++
++def bridge_comparison(candidate, reference, *, library=False):
++    """Compare only observational metrics; no hidden-row reward."""
++    c, r = observational_projection(candidate), observational_projection(reference)
++    if sorted(x['id'] for x in c['rows']) != sorted(x['id'] for x in r['rows']):
++        raise ValueError('bridge bank IDs differ')
++    cu, ru = bank_u(c), bank_u(r)
++    cc, rc = c['consistent'], r['consistent']
++    ce, re = c['total_expansions'], r['total_expansions']
++    passed = cc >= rc and (100*cu <= 105*ru if library else (cc > rc or (cu <= ru and ce <= re)))
++    return dict(passed=bool(passed), cand_consistent=cc, ref_consistent=rc,
++                cand_U=cu, ref_U=ru, cand_expansions=ce, ref_expansions=re,
++                candidate_obs=c, reference_obs=r)
++
++
++def paired_obs_comparison(candidate, reference, *, min_effort_gain_ratio=0.02, gate_mode="legacy"):
+     """Compare `candidate` vs. `reference` evaluation summaries with ZERO hidden-label access.
+ 
+     Decision Hierarchy (Paired Occam Parsimony Gate):
+@@ -495,6 +517,15 @@
+     else:
+         accepted, reason = False, 'insufficient_gain'
+ 
++    if gate_mode not in ('legacy', 'pareto_u'):
++        raise ValueError('unknown gate mode')
++    if gate_mode == 'pareto_u':
++        cu, ru = bank_u(candidate), bank_u(reference)
++        if accepted and reason in ('dag_parsimony_gain', 'ast_compression_gain') and (delta_exp > 0 or cu > ru):
++            accepted, reason = False, 'compression_cost_regression'
++        elif accepted and reason == 'effort_gain' and (delta_exp > 0 or cu > ru):
++            accepted, reason = False, 'effort_cost_regression'
++
+     return PairedObsComparison(
+         accepted=accepted,
+         reason=reason,
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_2_meta_search.py rsi_r_2/tests/test_4_2_meta_search.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_2_meta_search.py	2026-11-30 15:56:00.000000000 +0000
++++ rsi_r_2/tests/test_4_2_meta_search.py	2026-11-30 21:18:57.996183010 +0000
+@@ -24,7 +24,7 @@
+ class Step4Subpoint2MetaSearchTests(unittest.TestCase):
+     def test_portability_and_acyclic_point_4_2_architecture(self):
+         expected_meta_search_deps = {
+-            'core', 'meta_cegar', 'task_families', 'search',
++            'resource_meter', 'core', 'meta_cegar', 'task_families', 'search',
+             'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection',
+         }
+         pkg_files = {p.name: p for p in ROOT.glob('*.py')}
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py	2026-11-30 16:42:16.000000000 +0000
++++ rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py	2026-11-30 21:18:57.995503312 +0000
+@@ -51,7 +51,7 @@
+         'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks',
+     },
+     'meta_search.py': {
+-        'core', 'meta_cegar', 'task_families', 'search',
++        'resource_meter', 'core', 'meta_cegar', 'task_families', 'search',
+         'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection',
+     },
+     'rsi.py': {'resource_meter', 
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_3_2b_trajectory_digest.py rsi_r_2/tests/test_4_3_2b_trajectory_digest.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_3_2b_trajectory_digest.py	2026-11-30 16:42:16.000000000 +0000
++++ rsi_r_2/tests/test_4_3_2b_trajectory_digest.py	2026-11-30 21:18:57.997369730 +0000
+@@ -58,7 +58,7 @@
+         'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks',
+     },
+     'meta_search.py': {
+-        'core', 'meta_cegar', 'task_families', 'search',
++        'resource_meter', 'core', 'meta_cegar', 'task_families', 'search',
+         'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection',
+     },
+     'rsi.py': {'resource_meter', 
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_3_2c_run_campaign.py rsi_r_2/tests/test_4_3_2c_run_campaign.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_3_2c_run_campaign.py	2026-11-30 16:42:16.000000000 +0000
++++ rsi_r_2/tests/test_4_3_2c_run_campaign.py	2026-11-30 21:18:57.992284966 +0000
+@@ -32,7 +32,7 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+     'campaign.py': {'resource_meter', 'core', 'baselines', 'policy', 'stitch', 'tasks', 'rsi'},
+ }
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_3_3a_generation_audit.py rsi_r_2/tests/test_4_3_3a_generation_audit.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_3_3a_generation_audit.py	2026-11-30 16:42:16.000000000 +0000
++++ rsi_r_2/tests/test_4_3_3a_generation_audit.py	2026-11-30 21:18:57.996582794 +0000
+@@ -28,7 +28,7 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+     'campaign.py': {'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
+ }
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_3_3b_campaign_audit.py rsi_r_2/tests/test_4_3_3b_campaign_audit.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_3_3b_campaign_audit.py	2026-11-30 16:42:16.000000000 +0000
++++ rsi_r_2/tests/test_4_3_3b_campaign_audit.py	2026-11-30 21:18:57.994863306 +0000
+@@ -27,7 +27,7 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+     'campaign.py': {'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
+ }
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_4_cli_ablation.py rsi_r_2/tests/test_4_4_cli_ablation.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_4_cli_ablation.py	2026-11-30 16:47:36.000000000 +0000
++++ rsi_r_2/tests/test_4_4_cli_ablation.py	2026-11-30 21:18:57.994034883 +0000
+@@ -30,7 +30,7 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+     'campaign.py': {'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
+     'cli.py': {'policy', 'stitch', 'rsi', 'campaign'},
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_4a_ablation_matrix.py rsi_r_2/tests/test_4_4a_ablation_matrix.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_4a_ablation_matrix.py	2026-11-30 16:42:16.000000000 +0000
++++ rsi_r_2/tests/test_4_4a_ablation_matrix.py	2026-11-30 21:18:57.996280168 +0000
+@@ -30,7 +30,7 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+     'campaign.py': {'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
+     'cli.py': {'policy', 'stitch', 'rsi', 'campaign'},
+diff -ru '--exclude=__pycache__' /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_4b_cli_commands.py rsi_r_2/tests/test_4_4b_cli_commands.py
+--- /mnt/data/phase1_F_checks/rsi_r_2/tests/test_4_4b_cli_commands.py	2026-11-30 16:42:16.000000000 +0000
++++ rsi_r_2/tests/test_4_4b_cli_commands.py	2026-11-30 21:18:57.994532098 +0000
+@@ -31,7 +31,7 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+     'campaign.py': {'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
+     'cli.py': {'policy', 'stitch', 'rsi', 'campaign'},

@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.lock
+*.tmp
+scratch*/
+.DS_Store
+*.zip
+# Heavy campaign files are checksum-addressed Release assets.
+results_G2_meta/**/campaign.json.gz
+results_F_capped/**/campaign.json.gz
+results_F_escape/**/campaign.json.gz
+results_AH_metered/
+AH_archive/
+# Keep historical summaries, manifests, diagnostic gzip fixtures and logs.

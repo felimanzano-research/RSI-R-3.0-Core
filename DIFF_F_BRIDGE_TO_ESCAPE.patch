@@ -1,0 +1,624 @@
+--- a/checkpoint_manager.py
++++ b/checkpoint_manager.py
+@@ -139,6 +139,15 @@
+             raise ValueError('checkpoint identity mismatch: config, budget, sources or Python version')
+         return header, checksum
+ 
++    def _check_escape_state(self, state):
++        active=self.identity['config'].get('escape_mode','off')!='off'
++        if 'escape_mode' in state or ('escape_tried_sigs' in state)!=active:
++            raise ValueError('checkpoint escape state/config mismatch')
++        if active:
++            sigs=state['escape_tried_sigs']
++            if not isinstance(sigs,list) or any(not isinstance(x,str) for x in sigs) or len(sigs)!=len(set(sigs)):
++                raise ValueError('invalid escape rotation state')
++
+     def load(self):
+         if not self.path.exists():
+             return None
+@@ -151,6 +160,7 @@
+                     return None
+                 header, previous = head
+                 prefix = header['initial']
++                self._check_escape_state(prefix['initial_state'])
+                 rows = []; cpu = 0
+                 for g, blob, checksum in db.execute('SELECT generation,payload,checksum FROM generations ORDER BY generation'):
+                     if g != len(rows) or _chain(previous, g, blob) != checksum:
+@@ -158,6 +168,7 @@
+                     value = _decode(blob); row = value['row']; cpu = value['cpu_ns']
+                     if row['generation'] != g or type(cpu) is not int or cpu < 0:
+                         raise ValueError('invalid checkpoint generation boundary')
++                    self._check_escape_state(row['state'])
+                     rows.append(row); previous = checksum
+                 if not rows:
+                     raise ValueError('header without committed generation')
+@@ -173,6 +184,7 @@
+         if not rows:
+             raise ValueError('cannot commit empty checkpoint')
+         initial = {k:v for k,v in prefix.items() if k not in ('transitions','cpu_ns','learning_U','hard_commit_failures','semantic_digest')}
++        self._check_escape_state(initial['initial_state'])
+         self.path.parent.mkdir(parents=True, exist_ok=True)
+         try:
+             with self._connect() as db, db:
+@@ -197,6 +209,7 @@
+                 for g in range(start,len(rows)):
+                     if rows[g]['generation'] != g:
+                         raise ValueError('invalid checkpoint index')
++                    self._check_escape_state(rows[g]['state'])
+                     cpu = prefix['cpu_ns'] if g==len(rows)-1 else sum(r['cpu_ns'] for r in rows[:g+1])
+                     blob = _encode(dict(row=rows[g],cpu_ns=cpu)); checksum = _chain(previous,g,blob)
+                     db.execute('INSERT INTO generations VALUES (?,?,?)',(g,blob,checksum))
+--- a/rsi_r_2/campaign.py
++++ b/rsi_r_2/campaign.py
+@@ -89,7 +89,7 @@
+     'allow_meta_queue',
+     'allow_second_order',
+     'meta_frontier',
+-    'meta_selection', 'gate_mode', 'use_val_bridge', 'stitch_guard_mode', 'transactional',
++    'meta_selection', 'gate_mode', 'use_val_bridge', 'stitch_guard_mode', 'transactional', 'escape_mode',
+ )
+ 
+ _TRAJECTORY_POINT_KEYS = (
+@@ -1529,6 +1529,7 @@
+         seed_held_summary = None
+         seed_transfer_summary = None
+ 
++    escape_tried_sigs=()
+     generations_out = []
+     lineage_out = [seed_lineage]
+ 
+@@ -1551,11 +1552,12 @@
+             gen_res = evolve_generation(
+                 g, cur_policy, config=cfg, dual_library=cur_lib, policy_archive=cur_archive,
+                 dev_corpus=cur_corpus, task_banks=tb_g, held_bank=held_bank,
+-                transfer_bank=transfer_bank, evaluate_holdout=evaluate_holdout, check=check,
++                transfer_bank=transfer_bank, evaluate_holdout=evaluate_holdout, check=check,escape_tried_sigs=escape_tried_sigs,
+             )
+         generations_out.append(gen_res)
+         lineage_out.append(gen_res.lineage_entry)
+ 
++        if cfg.escape_mode!='off':escape_tried_sigs=tuple(gen_res.meta_search.search_stats['escape_telemetry']['tried_sigs_after'])
+         cur_policy = gen_res.policy
+         cur_lib = gen_res.dual_library
+         cur_archive = gen_res.policy_archive
+@@ -1885,6 +1887,8 @@
+         if batch_info['cap'] != cfg.max_evals or batch_info['prefer_meta'] != bool(gen_idx % 2):
+             raise ValueError(f'Generation {gen_idx} batch cap or rotation mismatch')
+         checks += 2
++    if (m_rec.get('escape_telemetry') is not None)!=(cfg.escape_mode!='off'):
++        raise ValueError('escape telemetry configuration mismatch')
+     checks += audit_meta_search(
+         m_rec,
+         dev_b,
+@@ -2259,6 +2263,7 @@
+     cur_pol = camp.initial_policy
+     cur_lib = camp.initial_library
+     gen_records = raw_rec['generations']
++    escape_tried=[]
+ 
+     for g in range(cfg.generations):
+         dev_g, val_g = learning_by_gen[g]
+@@ -2274,6 +2279,10 @@
+             transfer_bank=canonical_trans,
+             require_dev_traces=require_dev_traces,
+         )
++        if cfg.escape_mode!='off':
++            tel=gen_records[g]['meta_search']['escape_telemetry']
++            if tel['tried_sigs_before']!=escape_tried:raise ValueError('escape campaign memory mismatch')
++            escape_tried=tel['tried_sigs_after']
+         v_g = _extract_generation_view(gen_records[g], expected_gen=g)
+         if v_g['lineage_entry'] != camp.lineage[g + 1]:
+             raise ValueError(f'Generation {g} lineage_entry disagrees with campaign lineage[{g + 1}]')
+--- a/rsi_r_2/meta_search.py
++++ b/rsi_r_2/meta_search.py
+@@ -28,7 +28,7 @@
+ from task_families import macro_mux
+ from search import best_first
+ from meta_frontier import operator_count
+-from meta_selection import evaluation_plan, select_winner
++from meta_selection import evaluation_plan, select_winner, select_escape_candidate, next_escape_memory
+ from policy import (
+     ANCESTOR, Policy, Scheduler, are_policies_equivalent,
+     classify_policy_delta, mutation_roots, policy_program,
+@@ -42,6 +42,7 @@
+ from tasks import (
+     PairedObsComparison, audit_evaluation, audit_observational_summary,
+     evaluate, observational_projection, paired_obs_comparison, bridge_comparison,
++    escape_local_check, escape_3bank_comparison,
+ )
+ from hindsight import (
+     HindsightFilter, TraceConflict, audit_hindsight,
+@@ -444,7 +445,8 @@
+             conflict_stats=dict(self.conflict_stats),
+             curation_report=dict(self.curation_report),
+             hindsight_filter_stats=dict(self.hindsight_filter_stats),
+-            search_stats=dict(self.search_stats),
++            search_stats={k:v for k,v in self.search_stats.items() if k!='escape_telemetry'},
++            **({'escape_telemetry':self.search_stats['escape_telemetry']} if 'escape_telemetry' in self.search_stats else {}),
+             cegar_stats=self.cegar_stats,
+             evaluated_candidates=list(self.evaluated_candidates),
+             dual_library=lib.record(),
+@@ -465,6 +467,12 @@
+     i,sl,c,k=item[:4]
+     return dict(index=i,slots=list(sl),compound=c,kind=k,
+                 **({'operators':list(item[4])} if len(item)>4 else {}))
++
++
++def escape_eligible(pol, incumbent, delta, verdict):
++    return (delta.kind=='object_only' and pol.meta_components==incumbent.meta_components
++            and not verdict.passed and verdict.reason=='insufficient_resolution'
++            and verdict.premature_ancestor_deferrals==0)
+ 
+ 
+ def evolve_policy(
+@@ -504,6 +512,8 @@
+     bridge_bank=(),
+     bridge_budget=900,
+     transactional=False,
++    escape_mode="off",
++    escape_tried_sigs=(),
+ ):
+     """Synthesize and validate a 1st- or 2nd-order policy upgrade with zero hidden-row leakage."""
+     start_ns = time.process_time_ns()
+@@ -598,6 +608,10 @@
+             allow_unchanged_queue_prune=allow_second_order,
+         )
+ 
++    escape = escape_mode == 'heuristic_v1'
++    if escape_mode not in ('off','heuristic_v1') or (escape and not (transactional and bridge_bank and gate_mode=='pareto_u' and meta_selection=='batch' and current() is not None and current().weights is not None)):
++        raise ValueError('invalid escape mode')
++    escape_pool=[];escape_seen=set();escape_sigs={};pool_detected=0
+     seen_cand_sigs = set(archive_sigs)
+     verdict_cache = {}
+     candidate_events = []
+@@ -613,6 +627,7 @@
+         return passed
+ 
+     def meta_candidate_filter(term, _obs):
++        nonlocal pool_detected
+         check()
+         pol = Policy.from_body(term, extra_ops=lib.meta_extra_ops)
+         if not allow_meta_queue and pol.meta_queue != bound_incumbent.meta_queue:
+@@ -629,6 +644,17 @@
+         if use_hindsight and curated_conflicts:
+             verdict = h_filter.evaluate_policy(pol, count_telemetry=True)
+             if not verdict.passed:
++                if escape and escape_eligible(pol,bound_incumbent,delta,verdict):
++                    pool_detected+=1
++                    # Canonical AST string, not arena-local CEGAR class ID.
++                    persistent=repr(pol.body)
++                    if sig not in escape_seen and len(escape_pool)<512:
++                        escape_seen.add(sig)
++                        escape_sigs[persistent]=sig
++                        escape_pool.append(dict(sig=persistent,body=pol.body,nodes=ast_nodes(pol.body),
++                            changed_slots=list(delta.changed_slots),resolved_count=verdict.resolved_count,
++                            discovery_index=len(filter_decisions),verdict=verdict.record()))
++                        verdict_cache[pol.body]=verdict
+                 return filter_result(pol, 'hindsight_rejected', False)
+             verdict_cache[pol.body] = verdict
+         else:
+@@ -731,6 +757,13 @@
+     batch = meta_selection == 'batch'
+     if meta_selection not in ('batch', 'first_acceptable'):
+         raise ValueError('Unknown selection strategy')
++    if escape:
++        escape_pool=[c for c in escape_pool if escape_sigs[c['sig']] not in seen_cand_sigs]
++    escape_candidate=select_escape_candidate(escape_pool,escape_tried_sigs) if escape else None
++    escape_body=escape_candidate['body'] if escape_candidate else None
++    escape_index=len(terms) if escape_candidate else None
++    escape_start=None;escape_cost=0;escape_ref_cost=0;escape_finished=False
++    escape_reason=None;escape_deltas={};displaced=None
+     plan_data = []
+     diverse_plan = meta_frontier in ('slots_ops', 'slots_e1')
+     if batch:
+@@ -739,9 +772,13 @@
+             if d.kind != 'identical' and (allow_second_order or d.kind != 'meta_only'):
+                 plan_data.append(_plan_descriptor(idx, body, d, diverse_plan))
+         planned = evaluation_plan(plan_data, eval_cap, prefer_meta, diverse=diverse_plan)
++        if escape_candidate:
++            ordinary=planned
++            planned=evaluation_plan(plan_data,eval_cap,prefer_meta,diverse=diverse_plan,escape_candidate=escape_index)
++            if len(ordinary)==eval_cap: displaced=repr(terms[ordinary[-1]][1])
+         selected_indices = set(planned)
+         skipped_budget = {body for i,(_,body) in enumerate(terms) if i not in selected_indices}
+-        eval_terms = [terms[i] for i in planned]
++        eval_terms = [(0,escape_body) if i==escape_index else terms[i] for i in planned]
+     else:
+         eval_terms = terms
+     candidate_results = {}
+@@ -754,6 +791,37 @@
+             delta = classify_policy_delta(cand_pol, bound_incumbent, arena=arena)
+             h_verdict = verdict_cache.get(body) or h_filter.evaluate_policy(cand_pol, count_telemetry=False)
+ 
++            if escape_candidate and body==escape_body:
++                escape_start=current().spent
++                def esc_eval(bank,budget,traces=False):
++                    return evaluate(cand_pol,bank,dual_library=lib,contract=contract,max_depth=task_max_depth,
++                        budget=budget,anytime_refine_budget=anytime_refine_budget,record_traces=traces,verify_vm=verify_vm,check=check)
++                cand_dev=esc_eval(development_bank,task_budget,True)
++                cand_val=None;cb=None
++                if escape_local_check(cand_dev,inc_dev)['passed']:
++                    cand_val=esc_eval(validation_bank,task_budget)
++                    if escape_local_check(cand_val,inc_val)['passed']:
++                        if bridge_ref is None:
++                            ref_start=current().spent
++                            try:
++                                bridge_ref=evaluate(bound_incumbent,bridge_bank,dual_library=lib,contract=contract,
++                                    max_depth=task_max_depth,budget=bridge_budget,anytime_refine_budget=anytime_refine_budget,
++                                    record_traces=False,verify_vm=verify_vm,check=check)
++                            finally:
++                                escape_ref_cost=current().spent-ref_start
++                        cb=esc_eval(bridge_bank,bridge_budget)
++                ec=escape_3bank_comparison(cand_dev,inc_dev,cand_val,inc_val,cb,bridge_ref)
++                escape_finished=True;escape_reason=ec['reason'];escape_deltas=ec['u_deltas']
++                escape_cost=current().spent-escape_start-escape_ref_cost
++                evaluated_logs.append(dict(policy=cand_pol.record(),delta=delta.record(),hindsight_verdict=h_verdict.record(),
++                    second_order_assay=None,dev_comparison=None,val_comparison=None,escape_comparison=ec,
++                    cand_dev_obs={k:v for k,v in observational_projection(cand_dev).items() if k!='traces'},
++                    cand_val_obs=observational_projection(cand_val) if cand_val is not None else None,
++                    **({'bridge_comparison':ec['bridge']} if 'bridge' in ec else {}),
++                    acceptance_route='escape',accepted=ec['passed'],reason=ec['reason']))
++                if ec['passed']:
++                    candidate_results[body]=cand_val;completed_dev[body]=cand_dev
++                continue
+             if delta.kind == 'meta_only':
+                 if not allow_second_order:
+                     continue
+@@ -922,6 +990,8 @@
+         if not (transactional and batch):
+             raise
+         exhausted = True
++        if escape_start is not None and not escape_finished:
++            escape_cost=current().spent-escape_start-escape_ref_cost
+     if transactional and current() is not None:
+         current().completed_candidates = len(evaluated_logs)
+         current().eligible_candidates = sum(bool(x['accepted']) for x in evaluated_logs)
+@@ -929,7 +999,7 @@
+         current().release_commit()
+ 
+     if batch:
+-        winner_idx = select_winner(evaluated_logs, prefer_meta)
++        winner_idx = select_winner(evaluated_logs, prefer_meta, object_ranking_mode="three_bank_u" if escape else "val_legacy")
+         for i, entry in enumerate(evaluated_logs):
+             entry['selected'] = i == winner_idx
+         if winner_idx is not None:
+@@ -976,6 +1046,19 @@
+                                  evaluated=entry is not None,
+                                  accepted=bool(entry and entry['accepted']), reason=reason,
+                                  **({'selected':bool(entry and entry['selected'])} if batch else {})))
++    if escape:
++        won=bool(escape_candidate and accepted and winner_pol.body==escape_body)
++        changed=winner_pol.key!=bound_incumbent.key
++        after=next_escape_memory(escape_tried_sigs,escape_candidate,escape_finished,changed)
++        search_stats['escape_telemetry']=dict(pool_detected_count=pool_detected,pool_unique_count=len(escape_pool),
++            pool_untried_count=sum(c['sig'] not in escape_tried_sigs for c in escape_pool),pool=escape_pool,
++            selected_candidate=escape_candidate,plan_position=planned.index(escape_index) if escape_candidate else None,
++            displaced_ordinary_sig=displaced,evaluation_status=('not_scheduled' if not escape_candidate else
++                'completed_accepted' if escape_finished and any(e['accepted'] and e.get('acceptance_route')=='escape' for e in evaluated_logs) else
++                'completed_rejected' if escape_finished else 'truncated_u_budget'),
++            stage_reason=escape_reason if escape_finished else ('budget_before_start' if escape_candidate and escape_start is None else 'budget_during_evaluation' if escape_candidate else None),
++            u_spent_escape=escape_cost,shared_bridge_ref_U=escape_ref_cost,u_deltas=escape_deltas,won_selection=won,
++            tried_sigs_before=list(escape_tried_sigs),tried_sigs_after=list(after))
+     search_stats['candidate_diagnostics'] = dict(schema='rsi_r_2.1.candidates.v1',
+         closed_events=candidate_events, filter_decisions=filter_decisions,
+         dispositions=dispositions)
+@@ -1080,6 +1163,9 @@
+         for entry in rec.get('evaluated_candidates', ())
+         if entry.get('hindsight_verdict') is not None
+     ]
++    pool_for_audit=rec.get('escape_telemetry',{}).get('pool',())
++    if pool_for_audit:
++        verdict_pairs.extend((Policy.from_body(tuples(c['body']),extra_ops=search_lib.meta_extra_ops),c['verdict']) for c in pool_for_audit)
+     hf_total = int(hf_stats.get('total_conflicts', len(curated)))
+     if hf_total not in (0, len(curated)):
+         raise ValueError(
+@@ -1136,6 +1222,7 @@
+         return lib_cands_cache
+ 
+     batch_info = rec.get('search_stats', {}).get('batch_selection')
++    escape_tel=rec.get('escape_telemetry')
+     seen_eval_cids = set()
+     any_entry_accepted = False
+     for entry in rec.get('evaluated_candidates', ()):
+@@ -1148,7 +1235,22 @@
+         seen_eval_cids.add(c_delta.candidate_cids)
+         if c_delta.kind != entry['delta']['kind']:
+             raise ValueError('Candidate delta kind mismatch in evaluated_candidates')
+-        if c_delta.kind == 'meta_only':
++        if entry.get('acceptance_route')=='escape':
++            v=entry['hindsight_verdict']
++            if escape_tel is None or c_delta.kind!='object_only' or cand_pol.meta_components!=inc_pol.meta_components or v['passed'] or v['reason']!='insufficient_resolution' or v['premature_ancestor_deferrals']!=0:
++                raise ValueError('ineligible escape evaluation')
++            d=entry['cand_dev_obs'];val=entry['cand_val_obs'];b=entry.get('bridge_comparison')
++            checks+=audit_observational_summary(d,development_bank,dual_library=search_lib)
++            if val is not None:checks+=audit_observational_summary(val,validation_bank,dual_library=search_lib)
++            if b is not None:
++                for field in ('candidate_obs','reference_obs'):
++                    checks+=audit_observational_summary(b[field],bridge_bank,dual_library=search_lib)
++            exp=escape_3bank_comparison(d,inc_dev_obs,val,inc_val_obs,b['candidate_obs'] if b else None,b['reference_obs'] if b else None)
++            if exp!=entry['escape_comparison'] or entry['accepted']!=exp['passed'] or entry['reason']!=exp['reason']:
++                raise ValueError('escape comparison mismatch')
++            if (val is not None)!=exp['dev']['passed'] or bool(b)!=bool(exp.get('val',{}).get('passed')):
++                raise ValueError('escape short circuit mismatch')
++        elif c_delta.kind == 'meta_only':
+             re_so = evaluate_second_order_gain(
+                 cand_pol, inc_pol, changed_slots=c_delta.changed_slots, dual_library=search_lib,
+                 library_candidates=get_audit_library_candidates() if 3 in c_delta.changed_slots else (),
+@@ -1238,7 +1340,7 @@
+             raise ValueError('Candidate diagnostic filter count mismatch')
+         if [tuples(e['body']) for e in dispositions] != [tuples(e['body']) for e in events if e['stage'] == 'returned']:
+             raise ValueError('Candidate diagnostic returned order mismatch')
+-        log = {tuples(e['policy']['body']): e for e in rec['evaluated_candidates']}
++        log = {tuples(e['policy']['body']): e for e in rec['evaluated_candidates'] if e.get('acceptance_route')!='escape'}
+         for d in dispositions:
+             entry = log.get(tuples(d['body']))
+             if d['evaluated'] != (entry is not None) or d['accepted'] != bool(entry and entry['accepted']):
+@@ -1260,15 +1362,50 @@
+         if batch_info['schema'] != 'rsi_r_2.2.batch.v1' or batch_info['plan'] != actual_plan:
+             raise ValueError('Batch candidate plan mismatch')
+         expected=evaluation_plan(plan_items,batch_info['cap'],batch_info['prefer_meta'],diverse=diverse_plan)
++        bodies=[tuples(d['body']) for d in disp]
++        if escape_tel is not None:
++            pool=escape_tel['pool'];tried=escape_tel['tried_sigs_before']
++            if len(pool)!=escape_tel['pool_unique_count'] or len(set(c['sig'] for c in pool))!=len(pool) or len(pool)>512 or len(tried)!=len(set(tried)) or sum(c['sig'] not in tried for c in pool)!=escape_tel['pool_untried_count']:
++                raise ValueError('escape pool count mismatch')
++            pool_cids=set(); ordinary_cids={universal_signature(Policy.from_body(b,extra_ops=search_lib.meta_extra_ops),arena=audit_arena) for b in bodies}; archive_cids={universal_signature(p,arena=audit_arena) for p in bound_archive}
++            for c in pool:
++                body=tuples(c['body']);pol=Policy.from_body(body,extra_ops=search_lib.meta_extra_ops)
++                delta=classify_policy_delta(pol,inc_pol,arena=audit_arena)
++                sig=universal_signature(pol,arena=audit_arena)
++                if sig in pool_cids or sig in ordinary_cids or sig in archive_cids:raise ValueError('escape pool equivalent duplicate')
++                pool_cids.add(sig)
++                v=c['verdict'];fd=decisions[c['discovery_index']]
++                if (delta.kind!='object_only' or pol.meta_components!=inc_pol.meta_components or c['sig']!=repr(body) or c['nodes']!=ast_nodes(body) or list(delta.changed_slots)!=c['changed_slots'] or v['passed'] or v['reason']!='insufficient_resolution' or v['premature_ancestor_deferrals'] or v['resolved_count']!=c['resolved_count'] or fd['reason']!='hindsight_rejected' or tuples(fd['body'])!=body):
++                    raise ValueError('escape pool eligibility mismatch')
++            escape_selected=select_escape_candidate(pool,tried)
++            if escape_selected!=escape_tel['selected_candidate']:raise ValueError('escape pool selection mismatch')
++            if escape_selected:
++                expected=evaluation_plan(plan_items,batch_info['cap'],batch_info['prefer_meta'],diverse=diverse_plan,escape_candidate=len(disp))
++                bodies.append(tuples(escape_selected['body']))
++                if escape_tel['plan_position']!=expected.index(len(disp)):raise ValueError('escape slot mismatch')
++            if len(logs)>batch_info['cap']:raise ValueError('escape eval cap exceeded')
++            esc_logs=[e for e in logs if e.get('acceptance_route')=='escape']
++            if len(esc_logs)>1:raise ValueError('duplicate escape evaluation')
++            if esc_logs and (escape_selected is None or tuples(esc_logs[0]['policy']['body'])!=tuples(escape_selected['body'])):raise ValueError('escape evaluation identity mismatch')
++            if not escape_selected and escape_tel['evaluation_status']!='not_scheduled':raise ValueError('escape schedule status mismatch')
++            if esc_logs:
++                e=esc_logs[0]; expected_status='completed_accepted' if e['accepted'] else 'completed_rejected'
++                if escape_tel['evaluation_status']!=expected_status or escape_tel['stage_reason']!=e['reason'] or escape_tel['u_deltas']!=e['escape_comparison']['u_deltas']:raise ValueError('escape outcome telemetry mismatch')
++                measured=e['cand_dev_obs']['resource_cost']['U']+(e['cand_val_obs']['resource_cost']['U'] if e['cand_val_obs'] else 0)+(e['bridge_comparison']['cand_U'] if e.get('bridge_comparison') else 0)
++                if measured!=escape_tel['u_spent_escape']:raise ValueError('escape U mismatch')
++            elif escape_selected and (not batch_info.get('budget_exhausted') or escape_tel['evaluation_status']!='truncated_u_budget'):raise ValueError('escape truncation mismatch')
++            won=bool(esc_logs and esc_logs[0]['selected'])
++            after=[] if prom_pol.key!=inc_pol.key else list(tried)+([escape_selected['sig']] if esc_logs and not won else [])
++            if after!=escape_tel['tried_sigs_after'] or won!=escape_tel['won_selection']:raise ValueError('escape memory mismatch')
+         completed = expected[:len(logs)] if batch_info.get('budget_exhausted') else expected
+         if batch_info.get('budget_exhausted') and batch_info.get('completed_indices') != completed:
+             raise ValueError('truncated batch indices mismatch')
+-        if batch_info['planned'] != expected or [tuples(disp[i]['body']) for i in completed] != [tuples(e['policy']['body']) for e in logs]:
++        if batch_info['planned'] != expected or [bodies[i] for i in completed] != [tuples(e['policy']['body']) for e in logs]:
+             raise ValueError('Batch evaluation order mismatch')
+-        win=select_winner(logs,batch_info['prefer_meta'])
++        win=select_winner(logs,batch_info['prefer_meta'],object_ranking_mode='three_bank_u' if escape_tel is not None else 'val_legacy')
+         if batch_info['selected_log_index'] != win or [i for i,e in enumerate(logs) if e['selected']] != ([] if win is None else [win]):
+             raise ValueError('Batch winner mismatch')
+-        selected={tuples(e['policy']['body']) for e in logs if e['selected']}
++        selected={tuples(e['policy']['body']) for e in logs if e['selected'] and e.get('acceptance_route')!='escape'}
+         if selected != {tuples(d['body']) for d in disp if d['selected']}:
+             raise ValueError('Batch disposition winner mismatch')
+         checks += len(actual_plan)+4
+--- a/rsi_r_2/meta_selection.py
++++ b/rsi_r_2/meta_selection.py
+@@ -1,9 +1,13 @@
+ """Deterministic batch scheduling and selection; no task/oracle access."""
+ 
+-def evaluation_plan(candidates, cap, prefer_meta=False, *, diverse=False):
++def evaluation_plan(candidates, cap, prefer_meta=False, *, diverse=False, escape_candidate=None):
+     """(index, changed slots, compound, kind). One global cap; alternate order,
+     prefer underrepresented slots and complexity, borrow unused opportunities.
+     Joint counts as object; its extra assay remains inside that candidate."""
++    if escape_candidate is not None:
++        ordinary=evaluation_plan(candidates, cap-1, prefer_meta, diverse=diverse)
++        ordinary.insert(min(1,len(ordinary)),escape_candidate)
++        return ordinary
+     pending=list(candidates); result=[]; slots=[0]*6; complexity=[0,0]; orders=[0,0]; families={}
+     while pending and len(result)<cap:
+         preferred=(int(prefer_meta)+len(result))%2
+@@ -21,7 +25,7 @@
+     return result
+ 
+ 
+-def select_winner(logs, prefer_meta=False):
++def select_winner(logs, prefer_meta=False, *, object_ranking_mode="val_legacy"):
+     """Rank only gate-passing candidates. Alternate order precedence; within
+     object order rank coverage, effort, compactness; within meta order rank
+     improved slot count. Stable evaluation index breaks ties."""
+@@ -31,7 +35,23 @@
+         i,e=pair; meta=e['delta']['kind']=='meta_only'
+         if meta:
+             a=e['second_order_assay']; score=(-len(a['improved_slots']),0,0,0)
++        elif object_ranking_mode == 'three_bank_u':
++            b=e['bridge_comparison'];v=e['cand_val_obs'];d=e['cand_dev_obs']
++            score=(-b['cand_consistent'],-v['consistent'],d['resource_cost']['U']+v['resource_cost']['U']+b['cand_U'],v['total_expansions'],e['policy']['nodes'])
+         else:
+             c=e['val_comparison']; score=(-c['cand_consistent'],c['cand_expansions'],c['delta_common_dag_gates'],c['delta_common_compressed_nodes'])
+         return (meta!=prefer_meta,*score,i)
+     return min(eligible,key=key)[0]
++
++
++def select_escape_candidate(escape_pool, tried_sigs):
++    available=[c for c in escape_pool if c['sig'] not in tried_sigs]
++    return min(available,key=lambda c:(c['nodes'],-len(c['changed_slots']),-c['resolved_count'],c['discovery_index'])) if available else None
++
++
++def next_escape_memory(tried, selected, finished, changed):
++    """Only a completed terminal evaluation is remembered; any promotion resets."""
++    if changed:return ()
++    if finished and selected is not None and selected['sig'] not in tried:
++        return tuple(tried)+(selected['sig'],)
++    return tuple(tried)
+--- a/rsi_r_2/rsi.py
++++ b/rsi_r_2/rsi.py
+@@ -89,6 +89,7 @@
+     use_val_bridge: bool = False
+     stitch_guard_mode: str = "legacy"
+     transactional: bool = False
++    escape_mode: str = "off"
+     meta_budget: int = 400
+     max_evals: int = 8
+     max_conflicts: int = 16
+@@ -168,6 +169,8 @@
+             raise ValueError("unknown F gate")
+         _strict_bool(self.use_val_bridge, "use_val_bridge")
+         _strict_bool(self.transactional, "transactional")
++        if self.escape_mode not in ('off','heuristic_v1') or (self.escape_mode!='off' and not (self.gate_mode=='pareto_u' and self.use_val_bridge and self.transactional and self.meta_selection=='batch' and not self.use_stitch)):
++            raise ValueError('invalid escape config')
+         if self.stitch_guard_mode == "strict_u" and not self.use_val_bridge:
+             raise ValueError("strict_u requires val_bridge")
+         m_lim = _strict_int(self.meta_limit, 'meta_limit')
+@@ -283,6 +286,7 @@
+             **({"use_val_bridge":True} if self.use_val_bridge else {}),
+             **({"stitch_guard_mode":self.stitch_guard_mode} if self.stitch_guard_mode != "legacy" else {}),
+             **({"transactional":True} if self.transactional else {}),
++            **({"escape_mode":self.escape_mode} if self.escape_mode!="off" else {}),
+             meta_budget=self.meta_budget,
+             max_evals=self.max_evals,
+             max_conflicts=self.max_conflicts,
+@@ -1387,6 +1391,7 @@
+     extra_roots=(),
+     roots_override=None,
+     check=lambda: None,
++    escape_tried_sigs=(),
+ ):
+     """Execute one generational RSI transition (`evolve_policy` -> `guarded_library_step` -> freeze -> holdouts).
+ 
+@@ -1485,6 +1490,7 @@
+         bridge_bank=bridge_b,
+         bridge_budget=cfg.transfer_budget,
+         transactional=cfg.transactional,
++        escape_mode=cfg.escape_mode,escape_tried_sigs=escape_tried_sigs,
+         meta_budget=cfg.meta_budget,
+         max_evals=cfg.max_evals,
+         max_conflicts=cfg.max_conflicts,
+--- a/rsi_r_2/tasks.py
++++ b/rsi_r_2/tasks.py
+@@ -1009,3 +1009,39 @@
+             tid = str(r['id'])
+             checks += audit_search_trace(trace_by_str[tid], expected_found_term=r.get('term'))
+     return checks
++
++
++# F_escape: observational-only, independent of legacy admission.
++def escape_local_metrics(comp, cand_U, ref_U):
++    reason = ('coverage_regression' if comp['cand_consistent'] < comp['ref_consistent'] else
++              'zero_coverage' if comp['cand_consistent'] == 0 else
++              'lost_ids' if comp['lost_ids'] else
++              'occam_gate_bloat' if comp['delta_common_dag_gates'] > 0 else
++              'occam_node_bloat' if comp['delta_common_compressed_nodes'] > 0 else 'passed')
++    return dict(passed=reason=='passed', reason=reason, lost_ids=list(comp['lost_ids']),
++                delta_common_dag_gates=comp['delta_common_dag_gates'],
++                delta_common_compressed_nodes=comp['delta_common_compressed_nodes'], cand_U=cand_U, ref_U=ref_U)
++
++
++def escape_local_check(cand_obs, ref_obs):
++    comp = paired_obs_comparison(cand_obs, ref_obs).record()
++    return escape_local_metrics(comp, bank_u(cand_obs), bank_u(ref_obs))
++
++
++def escape_3bank_comparison(dev_cand, dev_ref, val_cand=None, val_ref=None, bridge_cand=None, bridge_ref=None):
++    out = dict(passed=False, reason=None, u_deltas={})
++    for name,c,r in [('dev',dev_cand,dev_ref),('val',val_cand,val_ref)]:
++        if c is None or r is None: raise ValueError('missing required escape bank')
++        comp=escape_local_check(c,r);out[name]=comp
++        out['u_deltas'][name]=comp['cand_U']-comp['ref_U']
++        if not comp['passed']:
++            out['reason']='escape_'+name+'_rejected:'+comp['reason'];return out
++    b=bridge_comparison(bridge_cand,bridge_ref);out['bridge']=b
++    delta=b['cand_U']-b['ref_U'];out['u_deltas']['bridge']=delta
++    out['u_deltas']['total']=sum(out['u_deltas'].values())
++    reason=('coverage_regression' if b['cand_consistent']<b['ref_consistent'] else
++            'no_u_saving' if delta>=0 else 'expansion_regression' if b['cand_expansions']>b['ref_expansions'] else None)
++    if reason:out['reason']='escape_bridge_rejected:'+reason
++    elif out['u_deltas']['total']>=0:out['reason']='escape_rejected:no_aggregate_u_saving'
++    else:out.update(passed=True,reason='escape_accepted:bridge_and_total_u_gain')
++    return out
+--- a/run_capped_population.py
++++ b/run_capped_population.py
+@@ -23,6 +23,7 @@
+  'A_capped':dict(use_stitch=False,ablation_name='no_stitch'),
+  'H_capped':dict(use_stitch=False,ablation_name='no_stitch',meta_frontier='slots_e1',meta_selection='batch'),
+  'F_bridge':dict(use_stitch=False,ablation_name='no_stitch',meta_frontier='slots_e1',meta_selection='batch',gate_mode='pareto_u',use_val_bridge=True),
++ 'F_escape':dict(use_stitch=False,ablation_name='no_stitch',meta_frontier='slots_e1',meta_selection='batch',gate_mode='pareto_u',use_val_bridge=True,escape_mode='heuristic_v1'),
+  'F_bridge_stitch':dict(use_stitch=True,meta_frontier='slots_e1',meta_selection='batch',gate_mode='pareto_u',use_val_bridge=True,stitch_guard_mode='strict_u'),
+ }
+ 
+@@ -36,8 +37,9 @@
+  with open(p,'rb') as f:
+   for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+  return h.hexdigest()
+-def state(policy,lib,archive,corpus):
+- return dict(policy=policy.record(),library=lib.record(),archive=[p.record() for p in archive],corpus=list(corpus))
++def state(policy,lib,archive,corpus,*,escape_mode='off',escape_tried_sigs=()):
++ return dict(policy=policy.record(),library=lib.record(),archive=[p.record() for p in archive],corpus=list(corpus),
++             **({'escape_tried_sigs':list(escape_tried_sigs)} if escape_mode!='off' else {}))
+ def meter_vector(led):return dict(led.snapshot())
+ def run_capped(cfg,gen_limit=GEN_LIMIT,cam_limit=CAM_LIMIT,*,checkpoint=None,max_generations=None,seal_partial=True):
+  if not __debug__ or current() is not None:raise ValueError('runner requires enabled verifiers and no external cognitive ledger')
+@@ -54,7 +56,8 @@
+   pol=Policy.from_record(st['policy']);lib=DualLibrary.from_record(st['library'])
+   archive=tuple(Policy.from_record(p) for p in st['archive']);corpus=tuple(tuples(x) for x in st['corpus'])
+   lin=LineageEntry.from_record(last['lineage'])
+-  if sha(state(pol,lib,archive,corpus))!=sha(st) or sha(lin.record())!=sha(last['lineage']):raise ValueError('lossy state restoration')
++  tried=tuple(st.get('escape_tried_sigs',()))
++  if sha(state(pol,lib,archive,corpus,escape_mode=cfg.escape_mode,escape_tried_sigs=tried))!=sha(st) or sha(lin.record())!=sha(last['lineage']):raise ValueError('lossy state restoration')
+   spent=prefix['learning_U'];closed=last['campaign_closed'];hard_commit_failures=prefix['hard_commit_failures']
+   seed_held,seed_transfer=prefix['seed_held'],prefix['seed_transfer'];previous_cpu=prefix['cpu_ns']
+  else:
+@@ -62,7 +65,8 @@
+   archive=update_policy_archive((),candidate_policies=(pol,),dual_library=lib,compress=False,max_archive_size=cfg.max_archive_size)
+   corpus=update_dev_corpus((),dual_library=lib,max_corpus_size=cfg.max_corpus_size)
+   lin=LineageEntry.root_for_policy(pol,dual_library=lib)
+-  initial=state(pol,lib,archive,corpus);st=initial
++  tried=()
++  initial=state(pol,lib,archive,corpus,escape_mode=cfg.escape_mode);st=initial
+   spent=0;closed=False;rows=[];hard_commit_failures=0;previous_cpu=0
+  fixed=banks(cfg.seed,0,cfg.bank_size,cfg.width,cfg.task_max_depth,cfg.contract,cfg.family)
+  held,transfer=fixed['held'],fixed['transfer']
+@@ -85,9 +89,10 @@
+   if not closed:
+    try:
+     with scope(led):
+-     result=evolve_generation(g,pol,config=cfg,dual_library=lib,policy_archive=archive,dev_corpus=corpus,evaluate_holdout=True)
++     result=evolve_generation(g,pol,config=cfg,dual_library=lib,policy_archive=archive,dev_corpus=corpus,evaluate_holdout=True,escape_tried_sigs=tried)
+     record=result.record();pol,lib,archive,corpus,lin=result.policy,result.dual_library,result.policy_archive,result.dev_corpus,result.lineage_entry
+-    st=state(pol,lib,archive,corpus)
++    if cfg.escape_mode!='off':tried=tuple(record['meta_search']['escape_telemetry']['tried_sigs_after'])
++    st=state(pol,lib,archive,corpus,escape_mode=cfg.escape_mode,escape_tried_sigs=tried)
+     if led.denied:status='truncated_completed'
+    except BudgetExhausted:
+     eligible=getattr(led,'eligible_candidates',0)
+@@ -130,6 +135,10 @@
+  assert (0<len(r['transitions'])<=cfg.generations if partial else len(r['transitions'])==cfg.generations)
+  if check_digest:assert r['semantic_digest']==semantic_digest(r)
+  prev=sha(r['initial_state']);spent=0;closed=False;failures=0
++ tried=[]
++ assert 'escape_mode' not in r['initial_state']
++ assert ('escape_tried_sigs' in r['initial_state'])==(cfg.escape_mode!='off')
++ if cfg.escape_mode!='off':assert r['initial_state']['escape_tried_sigs']==[]
+  for i,row in enumerate(r['transitions']):
+   assert row['generation']==i and row['prior_state_sha256']==prev and row['state_sha256']==sha(row['state'])
+   assert row['lineage']['generation']==i and row['lineage']['policy_id']==row['state']['policy']['id']
+@@ -147,6 +156,13 @@
+    assert rec['policy']==row['state']['policy'] and rec['dual_library']==row['state']['library']
+    assert rec['policy_archive']==row['state']['archive'] and rec['dev_corpus']==row['state']['corpus']
+    assert all(rec['learning_cost'][k]==b[k] for k in b)
++  assert 'escape_mode' not in row['state']
++  assert ('escape_tried_sigs' in row['state'])==(cfg.escape_mode!='off')
++  if cfg.escape_mode!='off':
++   if row['record'] is not None:
++    tel=row['record']['meta_search']['escape_telemetry'];assert tel['tried_sigs_before']==tried
++    tried=tel['tried_sigs_after']
++   assert row['state']['escape_tried_sigs']==tried
+   if closed:assert row['status']=='campaign_exhausted' and b['U']==0 and row['record'] is None
+   if row['status']=='commit_failure':failures+=1
+   if row['denied'] is not None:assert row['status']!='completed'

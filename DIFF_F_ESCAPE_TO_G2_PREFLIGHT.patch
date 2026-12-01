@@ -1,0 +1,1076 @@
+--- /dev/null
++++ b/diagnostics/run_G2_memory_preflight.py
+@@ -0,0 +1,56 @@
++#!/usr/bin/env python3
++"""One fixed diagnostic acquisition from F_escape/60332 and paired bridge episodes.
++Not a population run; the external admission policy is not a learned mechanism.
++"""
++import gzip,json,sys
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
++from core import V,tuples
++from policy import Policy
++from stitch import DualLibrary,extract_task_candidates,score_and_admit,audit_dual_library
++from task_families import banks,make_val_bridge
++from tasks import evaluate,observational_projection,audit_contextual_evaluation
++from resource_meter import Ledger,scope,BudgetExhausted
++from phase_law import amortization
++from campaign import strip_timing_fields
++from run_capped_population import WEIGHTS
++
++SEED=60332
++# Fixed before discovery; the reference policy's object slots are inherited.
++h=json.load(gzip.open(ROOT/f'results_F_escape/F_escape/{SEED}/campaign.json.gz','rt'))
++st=h['transitions'][-1]['state'];base=Policy.from_record(st['policy']);corpus=tuple(tuples(x) for x in st['corpus'])
++lib=DualLibrary.from_record(st['library']);pol=Policy(*base.object_components,V('gain'),base.hindsight,base.meta_queue,extra_ops=lib.meta_extra_ops)
++# D includes discovery, symbolic validation, admission and recertification.
++with scope(Ledger(WEIGHTS,6_500_000_000)) as discovery:
++    candidates=extract_task_candidates(corpus,lib,policy=pol,max_candidates=6,assay_tasks=())
++    accepted,decisions,_=score_and_admit(pol,candidates,max_admit=2)
++    retained=lib
++    for c in accepted:retained=retained.add_task_candidate(c)
++    lib_record=retained.record()
++    cert_checks=audit_dual_library(lib_record)
++    candidate_records=[c.record() for c in candidates]
++D=discovery.spent
++# Disjoint canonical val_bridge (not transfer or reserved seeds); no tuning.
++bridge=make_val_bridge(SEED,6,3)
++results=[]
++for t in bridge:
++    row=dict(id=t['id'],arms={})
++    for arm,lib0,limit in [('no_memory',lib,None),('global',retained,None),('contextual',retained,2)]:
++        with scope(Ledger(WEIGHTS)) as l:
++            ev=evaluate(pol,(t,),dual_library=lib0,budget=900,anytime_refine_budget=80,active_limit=limit,record_traces=False)
++        obs=strip_timing_fields(observational_projection(ev))
++        ctx=obs.get('contextual_memory',{}).get('episodes',{}).get(t['id'])
++        if ctx is not None:audit_contextual_evaluation(ev,(t,),pol,dual_library=lib0)
++        row['arms'][arm]=dict(U=l.spent,consistent=obs['consistent'],dag=obs['consistent_dag_gates'],nodes=obs['consistent_compressed_nodes'],expanded=obs['total_expansions'],activation_U=ctx['activation_cost']['U'] if ctx else 0,active=ctx['visible_productions'] if ctx else None,context=ctx)
++    results.append(row)
++comparisons={}
++for ref in ('no_memory','global'):
++    pairs=[dict(id=r['id'],reference_U=r['arms'][ref]['U'],active_U=r['arms']['contextual']['U'],activation_U=r['arms']['contextual']['activation_U']) for r in results]
++    # The global baseline uses the same discovered catalog, so D cancels.
++    comparisons[ref]=amortization(pairs,discovery_U=D if ref=='no_memory' else 0)
++report=dict(schema='G2_preflight_real_discovery_v1',seed=SEED,source_policy=base.record(),external_library_policy=pol.record(),corpus_size=len(corpus),D_U=D,discovery=discovery.record(),retained_library=lib_record,cert_checks=cert_checks,candidates=candidate_records,admission_decisions=decisions,episodes=results,amortization=comparisons,
++    note='One diagnostic seed, external library policy, real corpus and bank; no population, no Gate 2 inference. D is charged once against no-memory and cancels against global with the same catalog.')
++(ROOT/'logs/G2_preflight/discovery_and_activation.json').write_text(json.dumps(report,indent=2))
++print('D',D,'retained',[(p.name,p.arity) for p in retained.task_primitives],'candidates',len(candidates),'checks',cert_checks)
++for r in results:print(r['id'],[(k,v['U'],v['consistent'],v['active']) for k,v in r['arms'].items()])
++for ref,comparison in comparisons.items():print(ref,comparison)
+--- /dev/null
++++ b/diagnostics/test_G2_assay.py
+@@ -0,0 +1,57 @@
++#!/usr/bin/env python3
++"""Preflight of real bounded inner learning and exact amortization."""
++import gzip,json,sys,unittest,copy
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
++from core import C,V,holes
++from policy import ANCESTOR,Policy
++from stitch import EMPTY_LIBRARY
++from task_families import banks,make_val_bridge
++from meta_search import evolve_policy
++from resource_meter import Ledger,scope,BudgetExhausted
++from productivity_assay import SubLedger,compose_mechanism,object_mutation_roots,run_productivity_assay
++from phase_law import amortization
++from run_capped_population import WEIGHTS
++from campaign import strip_timing_fields
++
++class Assay(unittest.TestCase):
++    def test_child_cap_and_parent_charge(self):
++        parent=Ledger((1,1,1),30);child=SubLedger(parent,20)
++        child.reserve_commit(5);child.charge('vm_steps',15)
++        with self.assertRaises(BudgetExhausted):child.charge('obs_ops',1)
++        self.assertIsNone(parent.denied);child.release_commit();child.charge('obs_ops',5)
++        with self.assertRaises(BudgetExhausted):child.charge('qf_lia_ops',1)
++        self.assertEqual(parent.spent,20);self.assertEqual(child.spent,20)
++        self.assertEqual(parent.snapshot(),child.snapshot());self.assertIsNone(parent.denied)
++        c2=SubLedger(parent,20)
++        with self.assertRaises(BudgetExhausted):c2.charge('vm_steps',11)
++        self.assertEqual(c2.spent,0);self.assertTrue(c2.denied['parent_exhausted']);self.assertEqual(parent.spent,20)
++    def test_depth2_roots_and_mechanism(self):
++        m=Policy(V('bound'),0,0,V('nodes'),V('matched'),V('bound'))
++        pol=compose_mechanism(ANCESTOR,m,EMPTY_LIBRARY)
++        self.assertEqual(pol.object_components,ANCESTOR.object_components);self.assertEqual(pol.meta_components,m.meta_components)
++        roots=object_mutation_roots(pol,2)
++        self.assertTrue(roots)
++        self.assertTrue(all(r[5:]==pol.meta_components for r in roots))
++        self.assertTrue(all(d==2 for r in roots for _,_,d in holes(r)))
++    def test_amortization_no_double_charge(self):
++        rows=[dict(id='a',reference_U=100,active_U=80,activation_U=10),dict(id='b',reference_U=100,active_U=130,activation_U=10),dict(id='c',reference_U=100,active_U=105,activation_U=5)]
++        r=amortization(rows,discovery_U=50,other_maintenance_U=2)
++        self.assertEqual(r['gross_solver_saving_U'],10);self.assertEqual(r['M_U'],27);self.assertEqual(r['net_U'],-67)
++        self.assertIsNone(amortization(rows)['net_U'])
++    def test_real_assay(self):
++        b=banks(60332,0,4,3)['development'];bridge=make_val_bridge(60332,2,3)
++        candidate=Policy(V('cost'),0,0,0,0,V('bound'))
++        with scope(Ledger(WEIGHTS,2_000_000_000)) as l:
++            r=run_productivity_assay(ANCESTOR,ANCESTOR,candidate,EMPTY_LIBRARY,b[:2],b[2:],bridge,
++                learner=evolve_policy,learning_u_limit=600_000_000,bridge_u_limit=150_000_000,
++                task_budget=80,bridge_budget=120,meta_budget=20,max_evals=2)
++        self.assertEqual(l.spent,r['parent_U']);self.assertIsNotNone(r['comparison'])
++        for a in r['arms']:
++            self.assertLessEqual(a['learning']['U'],600_000_000);self.assertLessEqual(a['bridge_cost']['U'],150_000_000)
++            self.assertEqual(a['initial_policy']['body'][2:5],ANCESTOR.body[2:5]);self.assertEqual(a['final_policy']['body'][5:],a['initial_policy']['body'][5:])
++            self.assertNotIn('solved',a['bridge_obs'])
++        self.assertTrue(any(a['learning_returned'] and a['evaluated_candidates'] for a in r['arms']))
++        (ROOT/'logs/G2_preflight/real_assay.json').write_text(json.dumps(strip_timing_fields(r),indent=2))
++
++if __name__=='__main__':unittest.main(verbosity=2)
+--- /dev/null
++++ b/diagnostics/test_G2_memory.py
+@@ -0,0 +1,90 @@
++#!/usr/bin/env python3
++"""Sprint 2 preflight: independent fixtures + real diagnostic-bank evaluations."""
++import copy,json,sys,unittest
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
++from core import C,V,BASE_OPERATOR_CODES
++from policy import Policy,ANCESTOR
++from stitch import DualLibrary,TaskPrimitive,task_helper_semantics,audit_dual_library,policy_components_corpus,extract_policy_candidates
++from contextual_memory import ActiveLibrary,select_active_library,calls
++from tasks import evaluate,observational_projection,audit_contextual_evaluation
++from task_families import banks,solver_view,macro_mux
++from resource_meter import Ledger,scope,BudgetExhausted
++from campaign import strip_timing_fields
++from run_capped_population import WEIGHTS
++
++def fixture_library():
++    a,b,c=map(V,('a','b','c'))
++    specs=((('a',),C('op_diff',1,a)),(('a','b'),C('abs_0',C('op_xor',a,b))),
++           (('a','b','c'),macro_mux(a,b,c)))
++    lib=DualLibrary()
++    for i,(params,body) in enumerate(specs):
++        (_,arity,code),redundant=task_helper_semantics(params,body,operator_codes=lib.operator_codes,extra_defs=lib.task_extra_defs)
++        assert not redundant,(i,body,code)
++        lib=DualLibrary(lib.task_primitives+(TaskPrimitive(f'abs_{i}',params,body,arity,code,uses=3),),lib.meta_primitives)
++    audit_dual_library(lib.record())
++    return lib
++
++class Memory(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.lib=fixture_library()
++        cls.policy=Policy(V('cost'),0,0,V('nodes'),0,V('cost'))
++        cls.bank=banks(60332,0,2,3)['development']
++    def test_nested_executable_only_dependency(self):
++        view=ActiveLibrary(self.lib,('abs_1',))
++        self.assertEqual(view.record(),dict(visible_productions=['abs_1'],executable_dependency_closure=['abs_0','abs_1']))
++        self.assertNotIn('abs_0',view.operator_codes);self.assertEqual(len(view.task_extra_defs),2)
++        self.assertIn('abs_1',view.task_algebra.by_name);self.assertNotIn('abs_0',view.task_algebra.by_name)
++    def test_cap_and_bad_dependencies(self):
++        with self.assertRaises(ValueError):ActiveLibrary(self.lib,('abs_0','abs_1','abs_2'))
++        with self.assertRaises(ValueError):ActiveLibrary(self.lib,('abs_2','abs_2'))
++        with self.assertRaises(ValueError):ActiveLibrary(self.lib,('abs_9',))
++        with self.assertRaises(ValueError):ActiveLibrary(DualLibrary(tuple(reversed(self.lib.task_primitives))),('abs_1',))
++    def test_selector_uses_library_slot_and_cap(self):
++        sv=solver_view(self.bank[0])
++        with scope(Ledger(WEIGHTS)) as l:
++            view,dec=select_active_library(self.lib,self.policy,sv)
++        self.assertEqual(set(view.visible_names),{'abs_1','abs_2'});self.assertGreater(l.spent,0)
++        self.assertEqual(len(dec),3);self.assertEqual(sum(d['selected'] for d in dec),2)
++        self.assertEqual(select_active_library(self.lib,ANCESTOR,sv)[0].visible_names,())
++        with self.assertRaises(ValueError):select_active_library(self.lib,self.policy,self.bank[0])
++    def test_real_evaluation_and_cold_audit(self):
++        with scope(Ledger(WEIGHTS)) as l:
++            out=evaluate(self.policy,self.bank,dual_library=self.lib,budget=100,anytime_refine_budget=40,active_limit=2,record_traces=True)
++        self.assertEqual(out['resource_cost']['U'],l.spent)
++        self.assertGreater(audit_contextual_evaluation(json.loads(json.dumps(out)),self.bank,self.policy,dual_library=self.lib),0)
++        self.assertEqual(out['library_task_primitives'],['abs_0','abs_1','abs_2'])
++        for x in out['contextual_memory']['episodes'].values():
++            self.assertEqual(x['visible_productions'],['abs_1','abs_2']);self.assertIn('abs_0',x['executable_dependency_closure'])
++        bad=copy.deepcopy(out);next(iter(bad['contextual_memory']['episodes'].values()))['visible_productions'].append('abs_0')
++        with self.assertRaises(ValueError):audit_contextual_evaluation(bad,self.bank,self.policy,dual_library=self.lib)
++    def test_hidden_label_invariance(self):
++        alt=copy.deepcopy(self.bank)
++        for t in alt:t['expected']=tuple(v if t['observed_mask']>>i&1 else 1-v for i,v in enumerate(t['expected']))
++        rr=[]
++        for bank in (self.bank,alt):
++            with scope(Ledger(WEIGHTS)) as l:
++                rr.append(strip_timing_fields(observational_projection(evaluate(self.policy,bank,dual_library=self.lib,budget=100,active_limit=2,record_traces=True))))
++        self.assertEqual(*rr)
++    def test_occurrence_aware_meta_discovery(self):
++        x=C('p_ifpos',C('p_sub',V('cost'),V('matched')),C('p_sub',V('cost'),V('matched')),0)
++        pol=Policy(x,x,x,x,x,x)
++        self.assertEqual(len(policy_components_corpus((pol,))),1)
++        self.assertEqual(len(policy_components_corpus((pol,),preserve_occurrences=True)),6)
++        with scope(Ledger(WEIGHTS,500_000_000)) as l:
++            cand=extract_policy_candidates((pol,),assay_targets=(),preserve_occurrences=True)
++        self.assertTrue(cand);self.assertEqual(cand[0].uses,6);self.assertGreater(cand[0].mdl_gain,0)
++        self.assertFalse(cand[0].redundant)
++        (ROOT/'logs/G2_preflight/meta_discovery_fixture.json').write_text(json.dumps(dict(discovery_U=l.spent,candidates=[c.record() for c in cand],note='Constructed repeated-slot fixture, not an evolved meta library.'),indent=2))
++    def test_budget_and_off(self):
++        with scope(Ledger(WEIGHTS,100)) as l:
++            with self.assertRaises(BudgetExhausted):evaluate(self.policy,self.bank,dual_library=self.lib,active_limit=2,budget=100)
++            self.assertLessEqual(l.spent,100)
++        rr=[]
++        for kw in ({},{'active_limit':None}):
++            with scope(Ledger(WEIGHTS)):
++                rr.append(strip_timing_fields(evaluate(self.policy,self.bank,dual_library=self.lib,budget=100,**kw)))
++        self.assertEqual(*rr);self.assertNotIn('contextual_memory',rr[0])
++
++if __name__=='__main__':unittest.main(verbosity=2)
+--- /dev/null
++++ b/diagnostics/transplant_preflight.py
+@@ -0,0 +1,31 @@
++#!/usr/bin/env python3
++"""Four-arm causal-transplant *mechanics* on one frozen F_escape state.
++This is not Gate 2: F_escape has no contextual learned library and no G2 population.
++"""
++import gzip,json,sys
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
++from policy import ANCESTOR,Policy
++from stitch import DualLibrary
++from task_families import banks,make_val_bridge
++from meta_search import evolve_policy
++from resource_meter import Ledger,scope
++from productivity_assay import run_productivity_assay
++from run_capped_population import WEIGHTS
++from campaign import strip_timing_fields
++
++seed=60332
++h=json.load(gzip.open(ROOT/f'results_F_escape/F_escape/{seed}/campaign.json.gz','rt'))
++st=h['transitions'][-1]['state'];E=Policy.from_record(st['policy']);lib=DualLibrary.from_record(st['library'])
++# Only diagnostic development and bridge; fixed before execution.
++train=banks(seed,0,6,3)['development'];bridge=make_val_bridge(seed,6,3)
++kwargs=dict(learner=evolve_policy,learning_u_limit=850_000_000,bridge_u_limit=750_000_000,
++            task_budget=150,bridge_budget=900,depth=2,meta_budget=40,meta_limit=24,max_evals=3,active_limit=2)
++with scope(Ledger(WEIGHTS,6_500_000_000)) as parent:
++    a=run_productivity_assay(ANCESTOR,ANCESTOR,E,lib,train[:3],train[3:],bridge,**kwargs)
++    e=run_productivity_assay(E,ANCESTOR,E,lib,train[:3],train[3:],bridge,**kwargs)
++    assert parent.spent==a['parent_U']+e['parent_U']
++    out=dict(schema='G2_transplant_preflight_v1',seed=seed,source='F_escape G20',parent=parent.record(),ancestral_resolver=a,evolved_resolver=e,arms={name:arm for name,arm in zip(('AA','AE','EA','EE'),a['arms']+e['arms'])},note='Diagnostic only; no G2-acquired mechanism, one seed.')
++(ROOT/'logs/G2_preflight/transplant.json').write_text(json.dumps(strip_timing_fields(out),indent=2))
++for name,arm in out['arms'].items():print(name,'learn_U',arm['learning']['U'],'bridge_U',arm['bridge_cost']['U'],'consistent',None if arm['bridge_obs'] is None else arm['bridge_obs']['consistent'],'promoted',arm['promoted'],'evaluated',arm['evaluated_candidates'],'reason',arm['reason'])
++print('parent',out['parent']['U'])
+--- /dev/null
++++ b/diagnostics/verify_G2_off.py
+@@ -0,0 +1,23 @@
++#!/usr/bin/env python3
++"""One actual historical transition from a frozen branch, no population writes."""
++import gzip,json,sys
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
++from rsi import RSIConfig
++from run_capped_population import run_capped,semantic_digest,sha,GEN_LIMIT,CAM_LIMIT,VERSION,WEIGHTS
++from checkpoint_manager import CheckpointManager,identity
++from tempfile import TemporaryDirectory
++
++def clean(x):
++    if isinstance(x,dict):return {k:clean(v) for k,v in x.items() if k not in ('semantic_digest','cpu_ns','scheduler_cpu_ns','learning_cost','rss_mb','measured_learning_cpu_ns','provisioning_cpu_ns')}
++    if isinstance(x,(tuple,list)):return [clean(v) for v in x]
++    return x
++arm=sys.argv[1];folder='results_F_capped' if arm=='F_bridge' else 'results_F_escape';assert arm in ('F_bridge','F_escape')
++h=json.load(gzip.open(ROOT/folder/arm/'60332'/'campaign.json.gz','rt'));cfg=RSIConfig.from_record(h['config'])
++with TemporaryDirectory() as d:
++    m=CheckpointManager(Path(d)/'checkpoint.sqlite3',identity(cfg,GEN_LIMIT,CAM_LIMIT,VERSION,WEIGHTS));a=run_capped(cfg,checkpoint=m,max_generations=1)
++expected=dict(h,transitions=h['transitions'][:1],learning_U=h['transitions'][0]['campaign_spent'],hard_commit_failures=int(h['transitions'][0]['status']=='commit_failure'))
++assert sha(clean(a))==sha(clean(expected)) and semantic_digest(a)==semantic_digest(expected)
++assert a['transitions'][0]['learning']==h['transitions'][0]['learning']
++out=dict(arm=arm,seed=60332,generations=1,semantic_digest=a['semantic_digest'],logical_sha256=sha(clean(a)),learning_U=a['learning_U'])
++print(json.dumps(out,indent=2))
+--- /dev/null
++++ b/rsi_r_2/contextual_memory.py
+@@ -0,0 +1,187 @@
++"""Sprint 2 preflight: observationally selected task vocabulary, independent of retention.
++
++The retained DualLibrary is immutable. A view contains at most two visible task
++productions and only the transitive executable definitions they require. Policy
++(meta) operations remain bound to the retained library, never the task view.
++This module is experimental until acquisition, metasearch and audits are wired.
++"""
++from dataclasses import dataclass
++from itertools import product
++
++from algebra import certify_task_algebra
++from core import BASE_OPERATOR_CODES, N, ast_depth, ast_nodes, tuples, clamp_features
++from policy import Scheduler
++from resource_meter import charge
++from stitch import DualLibrary
++
++
++def calls(term):
++    """Return syntactically referenced call names (including nested calls)."""
++    charge("obs_ops")
++    term = tuples(term)
++    if not isinstance(term, tuple) or not term:
++        return frozenset()
++    if term[0] in ('call', 'partial'):
++        return frozenset((term[1],)).union(*(calls(x) for x in term[2:]))
++    return frozenset().union(*(calls(x) for x in term[1:]))
++
++
++def executable_dependency_closure(retained, visible_names):
++    """Resolve in retained/topological order; reject missing/forward/cyclic deps."""
++    names = tuple(p.name for p in retained.task_primitives)
++    if len(set(names)) != len(names) or set(names) & set(BASE_OPERATOR_CODES):
++        raise ValueError('invalid retained task names')
++    by_name = {p.name: p for p in retained.task_primitives}
++    seen = set(BASE_OPERATOR_CODES)
++    for p in retained.task_primitives:
++        dependencies = calls(p.body)
++        if not dependencies <= seen:
++            raise ValueError(f'unknown or non-topological dependency in {p.name}')
++        seen.add(p.name)
++    required = set()
++    def visit(name):
++        if name in required:
++            return
++        if name not in by_name:
++            raise ValueError(f'unknown visible primitive {name}')
++        required.add(name)
++        for dep in sorted(calls(by_name[name].body) - set(BASE_OPERATOR_CODES)):
++            visit(dep)
++    for name in visible_names:
++        visit(name)
++    return tuple(p for p in retained.task_primitives if p.name in required)
++
++
++@dataclass(frozen=True)
++class ActiveLibrary:
++    retained: DualLibrary
++    visible_names: tuple
++    def __post_init__(self):
++        names = tuple(self.visible_names)
++        if len(names) > 2 or len(set(names)) != len(names):
++            raise ValueError('active library must have at most two distinct productions')
++        object.__setattr__(self, 'visible_names', names)
++        # Validate closure immediately, including when no macro is active.
++        executable_dependency_closure(self.retained, names)
++
++    @property
++    def retained_items(self):
++        return self.retained.task_primitives
++
++    @property
++    def task_primitives(self):
++        # The size-bound calculation must see only grammar-visible macros.
++        return tuple(p for p in self.retained_items if p.name in self.visible_names)
++
++    @property
++    def visible_productions(self):
++        return tuple((p.name, (N,) * p.arity, N) for p in self.task_primitives)
++
++    @property
++    def task_extra_grammar(self):
++        return self.visible_productions
++
++    @property
++    def executable_dependency_closure(self):
++        return executable_dependency_closure(self.retained, self.visible_names)
++
++    @property
++    def task_extra_defs(self):
++        return tuple((p.name, p.params, p.body) for p in self.executable_dependency_closure)
++
++    @property
++    def operator_codes(self):
++        return dict(BASE_OPERATOR_CODES, **{p.name: (p.arity, p.code) for p in self.task_primitives})
++
++    @property
++    def task_algebra(self):
++        return certify_task_algebra(self.operator_codes, self.task_extra_defs)
++
++    @property
++    def task_weights(self):
++        return {name: self.retained.task_weights[name] for name in self.visible_names}
++
++    def bind_policy(self, policy, compress=False):
++        return self.retained.bind_policy(policy, compress=compress)
++
++    def record(self):
++        return dict(visible_productions=[p[0] for p in self.visible_productions],
++                    executable_dependency_closure=[p.name for p in self.executable_dependency_closure])
++
++
++def _observable_rows(sv):
++    if 'expected' in sv:
++        raise ValueError('context selector requires solver_view, not hidden truth')
++    w = sv['width']; mask = sv['observed_mask']; vis = sv['visible_expected']
++    if not 1 <= w <= 5 or len(vis) != 1 << w or not 0 < mask < (1 << (1 << w)):
++        raise ValueError('invalid visible truth-table shape')
++    if any(v not in (0, 1) or (not (mask >> i & 1) and v) for i, v in enumerate(vis)):
++        raise ValueError('hidden labels or invalid visible bits')
++    rows = tuple((i, int(vis[i])) for i in range(1 << w) if mask >> i & 1)
++    charge('obs_ops', 1 << w)
++    return w, rows
++
++
++def _best_fit(prim, width, rows):
++    """Best observable accuracy for variable projections; no labels beyond mask.
++
++    This is a cheap relevance proxy, not a U-saving estimate or a proof that a
++    macro is useful as a subterm. Each evaluated input/output bit lookup is metered.
++    """
++    best = 0
++    for args in product(range(width), repeat=prim.arity):
++        matched = 0
++        for row, bit in rows:
++            code_idx = 0
++            for a in args:
++                code_idx = (code_idx << 1) | ((row >> (width - 1 - a)) & 1)
++            charge('obs_ops', prim.arity + 2)
++            matched += ((prim.code >> code_idx) & 1) == bit
++        best = max(best, matched)
++    return best
++
++
++def select_active_library(retained, policy, sv, *, limit=2, scheduler=None):
++    """Score only retained, certified items through the existing library slot.
++
++    New activation feature schema (distinct from historical Stitch admission):
++    cost=macro body nodes; bound=arity; nodes=body nodes; holes=arity;
++    depth=body depth; remaining=task width; refuted=0; undecided=unmatched
++    observed ratio; matched=matched observed ratio; residual=unobserved ratio;
++    gain=matching ratio minus literal baseline; ready_holes=body compression proxy.
++    All ratios scaled by 1000; no discovery or transfer outcome is consulted.
++    Positive score enables a macro; ties are broken by retained order.
++    """
++    if type(limit) is not int or not 0 <= limit <= 2:
++        raise ValueError('active cap must be 0..2')
++    w, rows = _observable_rows(sv)
++    if not retained.task_primitives or limit == 0 or policy is None:
++        return ActiveLibrary(retained, ()), []
++    bound = retained.bind_policy(policy, compress=False)
++    sched = scheduler if scheduler is not None else Scheduler(bound, domain='task')
++    if sched.policy != bound:
++        raise ValueError('selector scheduler does not match policy')
++    n = len(rows)
++    baseline = 0
++    for j in range(w):
++        charge('obs_ops', 2 * n)
++        m = sum(((i >> (w - 1 - j)) & 1) == b for i, b in rows)
++        baseline = max(baseline, m, n-m)
++    ones = sum(b for _, b in rows)
++    charge('obs_ops', n)
++    baseline = max(baseline, ones, n-ones)
++    decisions = []
++    for idx, prim in enumerate(retained.task_primitives):
++        best = _best_fit(prim, w, rows)
++        body_nodes = ast_nodes(prim.body)
++        features = clamp_features((body_nodes, prim.arity, body_nodes, prim.arity,
++            ast_depth(prim.body), w, 0, (n-best)*1000//n, best*1000//n,
++            ((1 << w)-n)*1000//(1 << w), (best-baseline)*1000//n,
++            min(1000, max(0, body_nodes-(1+prim.arity)))), context='library')
++        score = sched.score_abstraction_features(features)
++        decisions.append(dict(name=prim.name, index=idx, features=features, score=score,
++                              observed_matches=best, observed_rows=n, selected=False))
++    selected = sorted((d for d in decisions if d['score'] > 0), key=lambda d: (-d['score'], d['index']))[:limit]
++    for d in selected:
++        d['selected'] = True
++    return ActiveLibrary(retained, tuple(d['name'] for d in selected)), decisions
+--- a/rsi_r_2/meta_search.py
++++ b/rsi_r_2/meta_search.py
+@@ -514,8 +514,18 @@
+     transactional=False,
+     escape_mode="off",
+     escape_tried_sigs=(),
++    active_limit=None,
++    freeze_meta=False,
+ ):
+     """Synthesize and validate a 1st- or 2nd-order policy upgrade with zero hidden-row leakage."""
++    # New preflight route; the historical evaluator is called unchanged.
++    if active_limit is None:
++        eval_bank = evaluate
++    else:
++        def eval_bank(*args, **kwargs):
++            return evaluate(*args, active_limit=active_limit, **kwargs)
++    if freeze_meta and (allow_second_order or roots_override is None):
++        raise ValueError("frozen meta requires explicit object roots and disabled second-order assays")
+     start_ns = time.process_time_ns()
+     lib = EMPTY_LIBRARY if dual_library is None else dual_library
+     bound_incumbent = lib.bind_policy(incumbent, compress=False)
+@@ -531,7 +541,7 @@
+     if incumbent_dev_summary is not None and isinstance(incumbent_dev_summary.get('traces'), dict):
+         inc_dev = incumbent_dev_summary
+     else:
+-        inc_dev = evaluate(
++        inc_dev = eval_bank(
+             bound_incumbent,
+             development_bank,
+             dual_library=lib,
+@@ -547,7 +557,7 @@
+     if incumbent_val_summary is not None:
+         inc_val = incumbent_val_summary
+     else:
+-        inc_val = evaluate(
++        inc_val = eval_bank(
+             bound_incumbent,
+             validation_bank,
+             dual_library=lib,
+@@ -630,6 +640,8 @@
+         nonlocal pool_detected
+         check()
+         pol = Policy.from_body(term, extra_ops=lib.meta_extra_ops)
++        if freeze_meta and pol.meta_components != bound_incumbent.meta_components:
++            return filter_result(pol, "frozen_meta", False)
+         if not allow_meta_queue and pol.meta_queue != bound_incumbent.meta_queue:
+             return filter_result(pol, 'meta_queue_disabled', False)
+         sig = universal_signature(pol, arena=arena) if use_cegar else pol.body
+@@ -794,7 +806,7 @@
+             if escape_candidate and body==escape_body:
+                 escape_start=current().spent
+                 def esc_eval(bank,budget,traces=False):
+-                    return evaluate(cand_pol,bank,dual_library=lib,contract=contract,max_depth=task_max_depth,
++                    return eval_bank(cand_pol,bank,dual_library=lib,contract=contract,max_depth=task_max_depth,
+                         budget=budget,anytime_refine_budget=anytime_refine_budget,record_traces=traces,verify_vm=verify_vm,check=check)
+                 cand_dev=esc_eval(development_bank,task_budget,True)
+                 cand_val=None;cb=None
+@@ -804,7 +816,7 @@
+                         if bridge_ref is None:
+                             ref_start=current().spent
+                             try:
+-                                bridge_ref=evaluate(bound_incumbent,bridge_bank,dual_library=lib,contract=contract,
++                                bridge_ref=eval_bank(bound_incumbent,bridge_bank,dual_library=lib,contract=contract,
+                                     max_depth=task_max_depth,budget=bridge_budget,anytime_refine_budget=anytime_refine_budget,
+                                     record_traces=False,verify_vm=verify_vm,check=check)
+                             finally:
+@@ -864,7 +876,7 @@
+             obj_evals_used += 1
+ 
+             # Stage 1: Evaluate on `development_bank`
+-            cand_dev = evaluate(
++            cand_dev = eval_bank(
+                 cand_pol,
+                 development_bank,
+                 dual_library=lib,
+@@ -894,7 +906,7 @@
+                 continue
+ 
+             # Stage 2: Evaluate on `validation_bank`
+-            cand_val = evaluate(
++            cand_val = eval_bank(
+                 cand_pol,
+                 validation_bank,
+                 dual_library=lib,
+@@ -911,7 +923,7 @@
+             bridge = None
+             if comp_val.accepted and bridge_bank:
+                 def bridge_eval(pol):
+-                    return evaluate(pol, bridge_bank, dual_library=lib, contract=contract,
++                    return eval_bank(pol, bridge_bank, dual_library=lib, contract=contract,
+                         max_depth=task_max_depth, budget=bridge_budget,
+                         anytime_refine_budget=anytime_refine_budget, record_traces=False,
+                         verify_vm=verify_vm, check=check)
+@@ -967,7 +979,7 @@
+             if cand_accepted and not batch:
+                 # Re-evaluate promoted winner on `development_bank` with `record_traces=True`
+                 # so downstream generations / audits have complete traces!
+-                winner_dev = evaluate(
++                winner_dev = eval_bank(
+                     cand_pol,
+                     development_bank,
+                     dual_library=lib,
+@@ -1017,7 +1029,7 @@
+                     if transactional and current() is not None and current().limit is not None:
+                         current().reserve_commit(min(250_000_000, current().limit // 10))
+                     try:
+-                        winner_dev = evaluate(winner_pol, development_bank, dual_library=lib, contract=contract,
++                        winner_dev = eval_bank(winner_pol, development_bank, dual_library=lib, contract=contract,
+                             max_depth=task_max_depth, budget=task_budget, anytime_refine_budget=anytime_refine_budget,
+                             record_traces=True, verify_vm=verify_vm, check=check)
+                     except BudgetExhausted:
+--- /dev/null
++++ b/rsi_r_2/phase_law.py
+@@ -0,0 +1,41 @@
++"""Exact Sprint 2 amortization accounting for matched episodes.
++
++The active evaluation U includes activation; subtract it before classifying
++solver benefit, then subtract it exactly once as maintenance M. Unknown
++historical discovery cost D remains None, never silently zero.
++"""
++from fractions import Fraction
++
++
++def amortization(episodes, *, discovery_U=None, other_maintenance_U=0):
++    episodes = tuple(episodes)
++    if not episodes:
++        raise ValueError('paired observations required')
++    if discovery_U is not None and (type(discovery_U) is not int or discovery_U < 0):
++        raise ValueError('invalid discovery cost')
++    if type(other_maintenance_U) is not int or other_maintenance_U < 0:
++        raise ValueError('invalid maintenance cost')
++    ids = [e['id'] for e in episodes]
++    if len(set(ids)) != len(ids):
++        raise ValueError('duplicate episode')
++    diffs = []
++    activation = 0
++    for e in episodes:
++        ref, active, m = (e[k] for k in ('reference_U','active_U','activation_U'))
++        if any(type(x) is not int or x < 0 for x in (ref,active,m)) or m > active:
++            raise ValueError('invalid paired U values')
++        diffs.append(ref - (active-m)); activation += m
++    n = len(diffs); pos = [x for x in diffs if x > 0]; neg = [-x for x in diffs if x <= 0]
++    rho = Fraction(len(pos), n)
++    bc = Fraction(sum(pos),len(pos)) if pos else Fraction(0)
++    ac = Fraction(sum(neg),len(neg)) if neg else Fraction(0)
++    gross = n * (rho*bc - (1-rho)*ac)
++    assert gross == sum(diffs)
++    maintenance = activation + other_maintenance_U
++    net_without_D = int(gross) - maintenance
++    def ratio(x):return dict(numerator=x.numerator, denominator=x.denominator)
++    return dict(N=n, beneficial=len(pos), harmful=sum(x<0 for x in diffs), neutral=sum(x==0 for x in diffs),
++                rho=ratio(rho), B_c=ratio(bc), A_c=ratio(ac), gross_solver_saving_U=int(gross),
++                D_U=discovery_U, M_U=maintenance, activation_U=activation,
++                net_before_discovery_U=net_without_D,
++                net_U=None if discovery_U is None else net_without_D-discovery_U)
+--- /dev/null
++++ b/rsi_r_2/productivity_assay.py
+@@ -0,0 +1,137 @@
++"""Sprint 2 preflight: paired actual object-learning assays, not fixture rewards.
++
++This orchestrator is intentionally not called by historical promotion. The
++caller supplies the real learner, so no reverse dependency into meta_search
++is needed. Outer promotion integration and independent campaign audit remain
++separate work. Both arms share the same frozen starting object policy/library,
++learning banks, logical caps and expansion caps. Bridge labels are never
++passed into the learner.
++"""
++from core import C, HOLE, SCORE, paths, replace, clear_caches
++from policy import Policy
++from resource_meter import Ledger, BudgetExhausted, current, scope, WEIGHT_KINDS
++from tasks import evaluate, observational_projection, bank_u, escape_local_check
++
++
++class SubLedger(Ledger):
++    """Independent local ceiling with charge-through to the single outer ledger."""
++    def __init__(self, parent, limit):
++        if parent is None or parent.weights is None:
++            raise ValueError('metered parent required')
++        super().__init__(tuple(parent.weights[k] for k in WEIGHT_KINDS), limit)
++        self.parent = parent
++
++    def charge(self, kind, n=1):
++        if kind not in self.counts or type(n) is not int or n < 0:
++            raise ValueError('invalid logical event')
++        inc = self.weights.get(kind, 0) * n
++        ceiling = self.limit if self.work_limit is None else self.work_limit
++        if ceiling is not None and self.spent + inc > ceiling:
++            # Local denial must not mark the parent's budget exhausted.
++            return super().charge(kind, n)
++        try:
++            self.parent.charge(kind, n)
++        except BudgetExhausted:
++            self.denied = dict(self.parent.denied or {}, parent_exhausted=True)
++            raise
++        super().charge(kind, n)
++
++
++def object_mutation_roots(policy, depth):
++    if depth not in (1, 2):
++        raise ValueError('preflight object mutation depth must be 1 or 2')
++    components = list(policy.components)
++    roots = []
++    for i in range(3):
++        for path in paths(components[i]):
++            edited = components.copy()
++            edited[i] = replace(components[i], path, (HOLE, SCORE, depth))
++            roots.append(C('policy_bundle', *edited))
++    edited = components.copy()
++    edited[0] = edited[2] = (HOLE, SCORE, depth)
++    roots.append(C('policy_bundle', *edited))
++    return tuple(dict.fromkeys(roots))
++
++
++def compose_mechanism(snapshot, mechanism, lib):
++    # Expand before binding: separately learned macro namespaces cannot alias.
++    objects = snapshot.expanded_components()[:3]
++    meta = mechanism.expanded_components()[3:]
++    return lib.bind_policy(Policy(*(objects + meta)), compress=False)
++
++
++def _bank_identity(bank):
++    # Training/bridge IDs may be compared without inspecting hidden labels.
++    return tuple(str(t['id']) for t in bank)
++
++
++def run_productivity_assay(snapshot, reference, candidate, lib, dev, val, bridge, *, learner,
++                           learning_u_limit, bridge_u_limit, task_budget=100, bridge_budget=150,
++                           depth=2, meta_budget=20, meta_limit=24, max_evals=2, active_limit=2):
++    parent = current()
++    if parent is None or parent.weights is None or parent.denied:
++        raise ValueError('assay requires a healthy parent logical ledger')
++    if any(type(x) is not int or x <= 0 for x in (learning_u_limit, bridge_u_limit)):
++        raise ValueError('positive fixed assay caps required')
++    dev, val, bridge = tuple(dev), tuple(val), tuple(bridge)
++    ids = tuple(_bank_identity(b) for b in (dev,val,bridge))
++    if any(not x or len(x) != len(set(x)) for x in ids) or any(set(ids[i]) & set(ids[j]) for i in range(3) for j in range(i)):
++        raise ValueError('disjoint nonempty learning and evaluation banks required')
++    parent_before = parent.spent
++    arm_results = []
++    for label, mechanism in (('reference', reference), ('candidate', candidate)):
++        learn = SubLedger(parent, learning_u_limit)
++        with scope(learn):
++            clear_caches()
++            initial = compose_mechanism(snapshot, mechanism, lib)
++            result = None
++            try:
++                # Explicit object-only roots: no nested second-order evaluation.
++                result = learner(initial, dev, val, archive=(initial,), dual_library=lib,
++                    roots_override=object_mutation_roots(initial, depth), freeze_meta=True,
++                    allow_second_order=False, active_limit=active_limit, task_budget=task_budget,
++                    mutation_depth=depth, meta_budget=meta_budget, meta_limit=meta_limit,
++                    max_evals=max_evals, meta_frontier='slots_e1', meta_selection='batch',
++                    transactional=True, gate_mode='pareto_u', escape_mode='off')
++            except BudgetExhausted:
++                if parent.denied:
++                    raise
++            if parent.denied:
++                raise BudgetExhausted('outer budget denied during assay')
++            final = result.promoted if result is not None else initial
++            if final.meta_components != initial.meta_components:
++                raise AssertionError('frozen mechanism mutated during inner learning')
++        bridge_ledger = SubLedger(parent, bridge_u_limit)
++        bridge_result = None
++        try:
++            with scope(bridge_ledger):
++                bridge_result = observational_projection(evaluate(final, bridge, dual_library=lib,
++                    active_limit=active_limit, budget=bridge_budget, record_traces=False))
++        except BudgetExhausted:
++            if parent.denied:
++                raise
++        # Publication only, like the outer runner's record serialization; no
++        # cognitive decisions or certification take place here.
++        with scope(None):
++            initial_record, final_record = initial.record(), final.record()
++        arm_results.append(dict(arm=label, initial_policy=initial_record, final_policy=final_record,
++            learning=learn.record(), bridge_cost=bridge_ledger.record(), bridge_obs=bridge_result,
++            learning_returned=result is not None, promoted=bool(result and result.accepted),
++            reason=None if result is None else result.promotion_reason,
++            evaluated_candidates=0 if result is None else len(result.evaluated_candidates)))
++    used = parent.spent-parent_before
++    if used != sum(a['learning']['U']+a['bridge_cost']['U'] for a in arm_results):
++        raise AssertionError('parent/child U accounting mismatch')
++    ref, cand = arm_results
++    comparison = None
++    if ref['bridge_obs'] is not None and cand['bridge_obs'] is not None:
++        # Diagnostic comparison only; no promotion is triggered in preflight.
++        comp = escape_local_check(cand['bridge_obs'], ref['bridge_obs'])
++        comparison = dict(no_coverage_or_occam_regression=comp['passed'],
++            candidate_bridge_U=bank_u(cand['bridge_obs']), reference_bridge_U=bank_u(ref['bridge_obs']),
++            candidate_consistent=cand['bridge_obs']['consistent'], reference_consistent=ref['bridge_obs']['consistent'])
++    comparison_U = parent.spent-parent_before-used
++    return dict(schema='G2_preflight_real_assay_v1', learning_u_limit=learning_u_limit,
++        bridge_u_limit=bridge_u_limit, parent_U=used+comparison_U, comparison_U=comparison_U, bank_ids=ids, arms=arm_results,
++        comparison=comparison, mutation_depth=depth, meta_limit=meta_limit, meta_budget=meta_budget,
++        max_evals=max_evals, active_limit=active_limit)
+--- a/rsi_r_2/stitch.py
++++ b/rsi_r_2/stitch.py
+@@ -1225,12 +1225,17 @@
+     )
+ 
+ 
+-def policy_components_corpus(policies):
+-    """Collect distinct compound policy component ASTs across `policies`."""
++def policy_components_corpus(policies, *, preserve_occurrences=False):
++    """Collect compound ASTs, optionally retaining each actual slot occurrence.
++
++    Historical mode deduplicates whole components. Sprint 2 occurrence mode
++    counts separate slots/policies, never synthetic copies; archive deduplication
++    remains the caller's responsibility.
++    """
+     seen = []
+     for pol in policies:
+         for comp in pol.components:
+-            if isinstance(comp, tuple) and ast_nodes(comp) >= 3 and comp not in seen:
++            if isinstance(comp, tuple) and ast_nodes(comp) >= 3 and (preserve_occurrences or comp not in seen):
+                 seen.append(comp)
+     return tuple(seen)
+ 
+@@ -1245,11 +1250,12 @@
+     assay_budget=200,
+     assay_depth=2,
+     stitch_budget=400,
++    preserve_occurrences=False,
+     check=lambda: None,
+ ):
+     """Discover, measure, and micro-assay integer `mabs_k` meta-primitives via Stitch."""
+     if policies_or_asts and isinstance(policies_or_asts[0], Policy):
+-        corpus = policy_components_corpus(policies_or_asts)
++        corpus = policy_components_corpus(policies_or_asts, preserve_occurrences=preserve_occurrences)
+     else:
+         corpus = tuple(t for t in policies_or_asts if isinstance(t, tuple) and ast_nodes(t) >= 3)
+     slots = dual_library.meta_slots_remaining
+@@ -1316,6 +1322,7 @@
+     policy_corpus=(),
+     max_new_task=1,
+     max_new_meta=1,
++    preserve_occurrences=False,
+     check=lambda: None,
+ ):
+     """End-to-end Stitch dual abstraction step governed by `policy.library` in `VM`."""
+@@ -1337,7 +1344,7 @@
+             added_task_names.append(current.task_primitives[-1].name)
+ 
+     meta_cands = extract_policy_candidates(
+-        policy_corpus, current, executor=bound_policy, check=check
++        policy_corpus, current, executor=bound_policy, preserve_occurrences=preserve_occurrences, check=check
+     )
+     admitted_meta, meta_decisions, meta_calls = score_and_admit(
+         bound_policy, meta_cands, max_admit=max_new_meta, scheduler=sched,
+--- a/rsi_r_2/tasks.py
++++ b/rsi_r_2/tasks.py
+@@ -38,6 +38,7 @@
+ from search import best_first
+ from policy import Scheduler
+ from stitch import DualLibrary, EMPTY_LIBRARY, audit_dual_library
++from contextual_memory import select_active_library
+ 
+ DAG_GATE_STRIDE = 4096
+ 
+@@ -250,6 +251,7 @@
+     record_traces=False,
+     verify_vm=True,
+     check=lambda: None,
++    active_limit=None,
+ ):
+     """Evaluate `policy` + `dual_library` on `bank` with strict zero-leakage and orthogonal metrics."""
+     if current() is not None:
+@@ -259,7 +261,11 @@
+     lib = EMPTY_LIBRARY if dual_library is None else dual_library
+     bound_policy = lib.bind_policy(policy, compress=False) if policy is not None else None
+     scheduler = Scheduler(bound_policy, domain='task') if bound_policy is not None else None
+-    precomputed = _library_size_bounds_helper(lib)
++    # None preserves historical call order, costs and output schema.
++    if active_limit is not None and (type(active_limit) is not int or not 0 <= active_limit <= 2):
++        raise ValueError("active_limit must be None or an integer in 0..2")
++    precomputed = _library_size_bounds_helper(lib) if active_limit is None else None
++    active_records = {} if active_limit is not None else None
+ 
+     rows = []
+     traces = {} if record_traces else None
+@@ -271,10 +277,17 @@
+         if inferred_contract is None:
+             inferred_contract = sv['contract']
+ 
++        task_lib = lib
++        bounds = precomputed
++        if active_limit is not None:
++            activation_start = mark()
++            task_lib, decisions = select_active_library(lib, bound_policy, sv, limit=active_limit, scheduler=scheduler)
++            bounds = _library_size_bounds_helper(task_lib)
++            active_records[task["id"]] = dict(task_lib.record(), decisions=decisions, activation_cost=difference(activation_start))
+         term, st = solve_task(
+             sv,
+             scheduler=scheduler,
+-            dual_library=lib,
++            dual_library=task_lib,
+             contract=inferred_contract,
+             max_depth=max_depth,
+             budget=budget,
+@@ -286,13 +299,13 @@
+             prune_certified_refuted=prune_certified_refuted,
+             record_trace=record_traces,
+             check=check,
+-            _precomputed_bounds=precomputed,
++            _precomputed_bounds=bounds,
+         )
+         if record_traces and 'trace' in st:
+             traces[task['id']] = st.pop('trace')
+ 
+         eval_row = evaluate_circuit_on_task(
+-            term, task, extra_defs=lib.task_extra_defs, verify_vm=verify_vm
++            term, task, extra_defs=task_lib.task_extra_defs, verify_vm=verify_vm
+         )
+         eval_row['stats'] = st
+         rows.append(eval_row)
+@@ -324,6 +337,8 @@
+     )
+     if record_traces:
+         summary['traces'] = traces
++    if active_records is not None:
++        summary["contextual_memory"] = dict(schema="task_activation_v1", active_limit=active_limit, episodes=active_records)
+     measured = difference(cost_mark)
+     if measured is not None:
+         summary['resource_cost'] = measured
+@@ -1045,3 +1060,53 @@
+     elif out['u_deltas']['total']>=0:out['reason']='escape_rejected:no_aggregate_u_saving'
+     else:out.update(passed=True,reason='escape_accepted:bridge_and_total_u_gain')
+     return out
++
++
++def audit_contextual_evaluation(summary, bank, policy, *, dual_library):
++    """Independent episode-level replay of activation plus existing circuit audit.
++
++    This is a preflight auditor for the new optional evaluate mode. It is not yet
++    connected to audit_meta_search or audit_campaign. Retained definitions are
++    certified separately; visible grammar use is checked in all recorded nodes.
++    """
++    from contextual_memory import calls
++    from core import BASE_OPERATOR_CODES
++    import json
++    memory = summary.get('contextual_memory')
++    if not isinstance(memory, dict) or memory.get('schema') != 'task_activation_v1':
++        raise ValueError('missing contextual memory schema')
++    bank = tuple(bank)
++    episodes = memory['episodes']
++    if set(episodes) != {t['id'] for t in bank}:
++        raise ValueError('contextual episode IDs mismatch')
++    bound = dual_library.bind_policy(policy, compress=False) if policy is not None else None
++    if summary['policy_id'] != (bound.key if bound is not None else None):
++        raise ValueError('contextual policy ID mismatch')
++    checks = audit_evaluation(summary, bank, dual_library=dual_library)
++    rows = {r['id']: r for r in summary['rows']}
++    for t in bank:
++        tid = t['id']
++        view, decisions = select_active_library(dual_library, bound, solver_view(t), limit=memory['active_limit'])
++        expected = dict(view.record(), decisions=decisions)
++        reported = {k:v for k,v in episodes[tid].items() if k != 'activation_cost'}
++        if json.dumps(expected, sort_keys=True) != json.dumps(reported, sort_keys=True):
++            raise ValueError('contextual selection mismatch')
++        visible = set(BASE_OPERATOR_CODES) | set(view.visible_names)
++        terms = [rows[tid]['term']]
++        if summary.get('traces') is not None:
++            terms += [v[8] for v in summary['traces'][tid]['nodes'].values()]
++        for term in terms:
++            if not calls(term) <= visible:
++                raise ValueError('non-visible macro used in search AST')
++        cost = episodes[tid].get('activation_cost')
++        if cost is not None:
++            from resource_meter import KINDS, WEIGHT_KINDS, VERSION
++            if cost['version'] != VERSION or any(type(cost[k]) is not int or cost[k] < 0 for k in KINDS):
++                raise ValueError('invalid activation resource counters')
++            if cost['U'] is not None:
++                # Sprint 2 is defined in frozen F0 tariff; arbitrary weights are
++                # not accepted as Sprint 2 experimental evidence.
++                if cost['U'] != sum(cost[k]*w for k,w in zip(WEIGHT_KINDS,(576,373,635))):
++                    raise ValueError('activation tariff mismatch')
++        checks += len(terms) + 1
++    return checks
+--- a/rsi_r_2/tests/test_3_3_3c_point3_closure.py
++++ b/rsi_r_2/tests/test_3_3_3c_point3_closure.py
+@@ -48,7 +48,7 @@
+     'tasks.py': {
+         'core', 'circuit', 'task_families', 'reachability',
+         'search', 'policy', 'stitch',
+-    },
++     'contextual_memory'},
+ }
+ 
+ 
+--- a/rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py
++++ b/rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py
+@@ -46,7 +46,7 @@
+     'tasks.py': {'resource_meter', 
+         'core', 'circuit', 'task_families', 'reachability',
+         'search', 'policy', 'stitch',
+-    },
++     'contextual_memory'},
+     'hindsight.py': {
+         'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks',
+     },
+--- a/rsi_r_2/tests/test_4_3_2b_trajectory_digest.py
++++ b/rsi_r_2/tests/test_4_3_2b_trajectory_digest.py
+@@ -53,7 +53,7 @@
+     'tasks.py': {'resource_meter', 
+         'core', 'circuit', 'task_families', 'reachability',
+         'search', 'policy', 'stitch',
+-    },
++     'contextual_memory'},
+     'hindsight.py': {
+         'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks',
+     },
+--- a/rsi_r_2/tests/test_4_3_2c_run_campaign.py
++++ b/rsi_r_2/tests/test_4_3_2c_run_campaign.py
+@@ -30,7 +30,7 @@
+     'task_families.py': {'core', 'circuit'}, 'baselines.py': {'core', 'circuit', 'task_families'},
+     'reachability.py': {'resource_meter', 'core'}, 'search.py': {'resource_meter', 'core', 'meta_frontier'}, 'policy.py': {'vm', 'core', 'meta_cegar'},
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+-    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
++    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+     'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+--- a/rsi_r_2/tests/test_4_3_3a_generation_audit.py
++++ b/rsi_r_2/tests/test_4_3_3a_generation_audit.py
+@@ -26,7 +26,7 @@
+     'task_families.py': {'core', 'circuit'}, 'baselines.py': {'core', 'circuit', 'task_families'},
+     'reachability.py': {'resource_meter', 'core'}, 'search.py': {'resource_meter', 'core', 'meta_frontier'}, 'policy.py': {'vm', 'core', 'meta_cegar'},
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+-    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
++    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+     'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+--- a/rsi_r_2/tests/test_4_3_3b_campaign_audit.py
++++ b/rsi_r_2/tests/test_4_3_3b_campaign_audit.py
+@@ -25,7 +25,7 @@
+     'task_families.py': {'core', 'circuit'}, 'baselines.py': {'core', 'circuit', 'task_families'},
+     'reachability.py': {'resource_meter', 'core'}, 'search.py': {'resource_meter', 'core', 'meta_frontier'}, 'policy.py': {'vm', 'core', 'meta_cegar'},
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+-    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
++    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+     'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+--- a/rsi_r_2/tests/test_4_4_cli_ablation.py
++++ b/rsi_r_2/tests/test_4_4_cli_ablation.py
+@@ -20,6 +20,9 @@
+ )
+ 
+ FINAL_23_MODULE_DAG = {
++    'contextual_memory.py': {'algebra', 'core', 'policy', 'resource_meter', 'stitch'},
++    'productivity_assay.py': {'core', 'policy', 'resource_meter', 'tasks'},
++    'phase_law.py': set(),
+     'resource_meter.py': set(),
+     'meta_frontier.py': set(), 'meta_selection.py': set(),
+     '__init__.py': set(), 'vm.py': {'resource_meter'}, 'core.py': {'resource_meter', 'vm'}, 'qf_lia.py': {'resource_meter', 'core'},
+@@ -28,7 +31,7 @@
+     'task_families.py': {'core', 'circuit'}, 'baselines.py': {'core', 'circuit', 'task_families'},
+     'reachability.py': {'resource_meter', 'core'}, 'search.py': {'resource_meter', 'core', 'meta_frontier'}, 'policy.py': {'vm', 'core', 'meta_cegar'},
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+-    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
++    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+     'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+@@ -54,7 +57,7 @@
+         arch = verify_package_architecture(ROOT)
+         self.assertTrue(arch['acyclic'])
+         self.assertTrue(arch['clean_hygiene'])
+-        self.assertEqual(arch['module_count'], 24)
++        self.assertEqual(arch['module_count'], 27)
+         self.assertEqual(arch['isolated_modules'], list(ISOLATED_SYNTH_MODULES))
+ 
+         local_stems = {n[:-3] for n in pkg_files}
+@@ -94,7 +97,7 @@
+                 in_deg[v] -= 1
+                 if in_deg[v] == 0:
+                     q.append(v)
+-        self.assertEqual(len(topo), 24)
++        self.assertEqual(len(topo), 27)
+ 
+         test_files = sorted((ROOT / 'tests').glob('test_*.py'))
+         self.assertGreaterEqual(len(test_files), 35)
+@@ -147,7 +150,7 @@
+             self.assertEqual(p_self.returncode, EXIT_OK, p_self.stderr)
+             self_doc = json.loads(p_self.stdout)
+             self.assertTrue(self_doc['valid'])
+-            self.assertEqual(self_doc['architecture']['module_count'], 24)
++            self.assertEqual(self_doc['architecture']['module_count'], 27)
+ 
+             camp_path = out_dir / 'camp.json'
+             p_run = subprocess.run(
+--- a/rsi_r_2/tests/test_4_4a_ablation_matrix.py
++++ b/rsi_r_2/tests/test_4_4a_ablation_matrix.py
+@@ -28,7 +28,7 @@
+     'task_families.py': {'core', 'circuit'}, 'baselines.py': {'core', 'circuit', 'task_families'},
+     'reachability.py': {'resource_meter', 'core'}, 'search.py': {'resource_meter', 'core', 'meta_frontier'}, 'policy.py': {'vm', 'core', 'meta_cegar'},
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+-    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
++    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+     'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+--- a/rsi_r_2/tests/test_4_4b_cli_commands.py
++++ b/rsi_r_2/tests/test_4_4b_cli_commands.py
+@@ -29,7 +29,7 @@
+     'task_families.py': {'core', 'circuit'}, 'baselines.py': {'core', 'circuit', 'task_families'},
+     'reachability.py': {'resource_meter', 'core'}, 'search.py': {'resource_meter', 'core', 'meta_frontier'}, 'policy.py': {'vm', 'core', 'meta_cegar'},
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+-    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch'},
++    'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+     'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+     'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},

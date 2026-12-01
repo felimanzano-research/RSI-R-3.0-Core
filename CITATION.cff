@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the tagged research archive and its accompanying manuscript."
+title: "RSI-R-3.0-Core: Boolean Synthesis Experimental Study"
+type: software
+authors:
+  - family-names: "Manzano Casas"
+    given-names: "Feliciano"
+repository-code: "https://github.com/felimanzano-research/RSI-R-3.0-Core"
+version: "V22"
+license: Apache-2.0

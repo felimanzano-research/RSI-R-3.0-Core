@@ -1,0 +1,172 @@
+--- a/diagnostics/run_G2_memory_preflight.py
++++ b/diagnostics/run_G2_memory_preflight.py
+@@ -2,7 +2,7 @@
+ """One fixed diagnostic acquisition from F_escape/60332 and paired bridge episodes.
+ Not a population run; the external admission policy is not a learned mechanism.
+ """
+-import gzip,json,sys
++import argparse,gzip,json,sys
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
+ from core import V,tuples
+@@ -15,7 +15,11 @@
+ from campaign import strip_timing_fields
+ from run_capped_population import WEIGHTS
+ 
+-SEED=60332
++parser=argparse.ArgumentParser()
++parser.add_argument('--seed',type=int,choices=(60332,60336,60348),default=60332)
++args=parser.parse_args()
++SEED=args.seed
++(ROOT/'logs/G2_A1').mkdir(exist_ok=True)
+ # Fixed before discovery; the reference policy's object slots are inherited.
+ h=json.load(gzip.open(ROOT/f'results_F_escape/F_escape/{SEED}/campaign.json.gz','rt'))
+ st=h['transitions'][-1]['state'];base=Policy.from_record(st['policy']);corpus=tuple(tuples(x) for x in st['corpus'])
+@@ -49,8 +53,8 @@
+     # The global baseline uses the same discovered catalog, so D cancels.
+     comparisons[ref]=amortization(pairs,discovery_U=D if ref=='no_memory' else 0)
+ report=dict(schema='G2_preflight_real_discovery_v1',seed=SEED,source_policy=base.record(),external_library_policy=pol.record(),corpus_size=len(corpus),D_U=D,discovery=discovery.record(),retained_library=lib_record,cert_checks=cert_checks,candidates=candidate_records,admission_decisions=decisions,episodes=results,amortization=comparisons,
+-    note='One diagnostic seed, external library policy, real corpus and bank; no population, no Gate 2 inference. D is charged once against no-memory and cancels against global with the same catalog.')
+-(ROOT/'logs/G2_preflight/discovery_and_activation.json').write_text(json.dumps(report,indent=2))
++    note='Precommitted diagnostic seed, external library policy, real corpus and bank; no population, no Gate 2 inference. D is charged once against no-memory and cancels against global with the same catalog.')
++(ROOT/f'logs/G2_A1/memory_{SEED}.json').write_text(json.dumps(report,indent=2))
+ print('D',D,'retained',[(p.name,p.arity) for p in retained.task_primitives],'candidates',len(candidates),'checks',cert_checks)
+ for r in results:print(r['id'],[(k,v['U'],v['consistent'],v['active']) for k,v in r['arms'].items()])
+ for ref,comparison in comparisons.items():print(ref,comparison)
+--- a/rsi_r_2/contextual_memory.py
++++ b/rsi_r_2/contextual_memory.py
+@@ -166,12 +166,20 @@
+     for j in range(w):
+         charge('obs_ops', 2 * n)
+         m = sum(((i >> (w - 1 - j)) & 1) == b for i, b in rows)
+-        baseline = max(baseline, m, n-m)
++        baseline = max(baseline, m)
+     ones = sum(b for _, b in rows)
+     charge('obs_ops', n)
+     baseline = max(baseline, ones, n-ones)
+     decisions = []
+     for idx, prim in enumerate(retained.task_primitives):
++        # contextual_v1: bound projection enumeration to arity <= 2.
++        # High-arity definitions remain retained and executable dependencies.
++        charge('obs_ops')
++        if prim.arity > 2:
++            decisions.append(dict(name=prim.name, index=idx, features=None, score=0,
++                                  observed_matches=None, observed_rows=n, selected=False,
++                                  reason='projection_arity_cap'))
++            continue
+         best = _best_fit(prim, w, rows)
+         body_nodes = ast_nodes(prim.body)
+         features = clamp_features((body_nodes, prim.arity, body_nodes, prim.arity,
+--- a/rsi_r_2/productivity_assay.py
++++ b/rsi_r_2/productivity_assay.py
+@@ -7,10 +7,11 @@
+ learning banks, logical caps and expansion caps. Bridge labels are never
+ passed into the learner.
+ """
+-from core import C, HOLE, SCORE, paths, replace, clear_caches
++from core import C, HOLE, SCORE, paths, replace, clear_caches, tuples
+ from policy import Policy
+-from resource_meter import Ledger, BudgetExhausted, current, scope, WEIGHT_KINDS
++from resource_meter import Ledger, BudgetExhausted, current, scope, WEIGHT_KINDS, mark, difference
+ from tasks import evaluate, observational_projection, bank_u, escape_local_check
++from stitch import extract_task_candidates, score_and_admit
+ 
+ 
+ class SubLedger(Ledger):
+@@ -65,9 +66,43 @@
+     return tuple(str(t['id']) for t in bank)
+ 
+ 
++def contextual_acquisition_step(policy, lib, dev_obs, val, *, task_budget, active_limit):
++    """Diagnostic A.2 contract: discover from real inner corpus, guard on inner val.
++
++    This is not yet a production promotion rule. Both arms use the same rule;
++    any failed or truncated proposal leaves the input library unchanged.
++    """
++    before = mark()
++    corpus = tuple(tuples(r['term']) for r in dev_obs['rows']
++                   if r.get('consistent') and r.get('term') is not None)
++    candidates = extract_task_candidates(corpus, lib, policy=policy, max_candidates=6, assay_tasks=())
++    selected, decisions, _ = score_and_admit(policy, candidates, max_admit=1)
++    proposed = lib
++    for c in selected:
++        proposed = proposed.add_task_candidate(c)
++    discovery_cost = difference(before)
++    report = dict(corpus_size=len(corpus), candidates=[c.record() for c in candidates],
++                  decisions=decisions, proposed_names=[p.name for p in proposed.task_primitives[len(lib.task_primitives):]],
++                  accepted=False, reason='no_proposal', discovery_cost=discovery_cost)
++    if proposed != lib:
++        ref = observational_projection(evaluate(policy, val, dual_library=lib, active_limit=active_limit,
++                                      budget=task_budget, record_traces=False))
++        cand = observational_projection(evaluate(policy, val, dual_library=proposed, active_limit=active_limit,
++                                       budget=task_budget, record_traces=False))
++        comp = escape_local_check(cand, ref)
++        accepted = comp['passed'] and bank_u(cand) < bank_u(ref) and cand['total_expansions'] <= ref['total_expansions']
++        report.update(accepted=accepted, reason='contextual_val_gain' if accepted else 'contextual_val_rejected',
++                      val_reference=ref, val_candidate=cand, comparison=comp)
++        if accepted:
++            lib = proposed
++    report['total_cost'] = difference(before)
++    return lib, report
++
++
+ def run_productivity_assay(snapshot, reference, candidate, lib, dev, val, bridge, *, learner,
+                            learning_u_limit, bridge_u_limit, task_budget=100, bridge_budget=150,
+-                           depth=2, meta_budget=20, meta_limit=24, max_evals=2, active_limit=2):
++                           depth=2, meta_budget=20, meta_limit=24, max_evals=2, active_limit=2,
++                           acquire_library=False):
+     parent = current()
+     if parent is None or parent.weights is None or parent.denied:
+         raise ValueError('assay requires a healthy parent logical ledger')
+@@ -81,6 +116,8 @@
+     arm_results = []
+     for label, mechanism in (('reference', reference), ('candidate', candidate)):
+         learn = SubLedger(parent, learning_u_limit)
++        arm_lib = lib
++        acquisition = None
+         with scope(learn):
+             clear_caches()
+             initial = compose_mechanism(snapshot, mechanism, lib)
+@@ -101,11 +138,26 @@
+             final = result.promoted if result is not None else initial
+             if final.meta_components != initial.meta_components:
+                 raise AssertionError('frozen mechanism mutated during inner learning')
++            if acquire_library:
++                # Equal acquisition opportunity, even when only one arm proposes a macro.
++                a_start = mark()
++                if result is None:
++                    acquisition = dict(accepted=False, reason='no_completed_learning', total_cost=difference(a_start))
++                else:
++                    try:
++                        arm_lib, acquisition = contextual_acquisition_step(final, lib,
++                            observational_projection(result.promoted_dev), val,
++                            task_budget=task_budget, active_limit=active_limit)
++                    except BudgetExhausted:
++                        if parent.denied:
++                            raise
++                        acquisition = dict(accepted=False, reason='truncated_acquisition', total_cost=difference(a_start))
++                        arm_lib = lib
+         bridge_ledger = SubLedger(parent, bridge_u_limit)
+         bridge_result = None
+         try:
+             with scope(bridge_ledger):
+-                bridge_result = observational_projection(evaluate(final, bridge, dual_library=lib,
++                bridge_result = observational_projection(evaluate(final, bridge, dual_library=arm_lib,
+                     active_limit=active_limit, budget=bridge_budget, record_traces=False))
+         except BudgetExhausted:
+             if parent.denied:
+@@ -114,11 +166,13 @@
+         # cognitive decisions or certification take place here.
+         with scope(None):
+             initial_record, final_record = initial.record(), final.record()
++            acquired_record = arm_lib.record() if acquire_library else None
+         arm_results.append(dict(arm=label, initial_policy=initial_record, final_policy=final_record,
+             learning=learn.record(), bridge_cost=bridge_ledger.record(), bridge_obs=bridge_result,
+             learning_returned=result is not None, promoted=bool(result and result.accepted),
+             reason=None if result is None else result.promotion_reason,
+-            evaluated_candidates=0 if result is None else len(result.evaluated_candidates)))
++            evaluated_candidates=0 if result is None else len(result.evaluated_candidates),
++            **({'acquisition': acquisition, 'result_library': acquired_record} if acquire_library else {})))
+     used = parent.spent-parent_before
+     if used != sum(a['learning']['U']+a['bridge_cost']['U'] for a in arm_results):
+         raise AssertionError('parent/child U accounting mismatch')

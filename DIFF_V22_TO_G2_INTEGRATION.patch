@@ -1,0 +1,1579 @@
+--- a/checkpoint_manager.py
++++ b/checkpoint_manager.py
+@@ -34,10 +34,13 @@
+ 
+ 
+ def identity(cfg, gen_limit, cam_limit, version, weights):
+-    return dict(config=cfg.record(), generation_u_limit=gen_limit, campaign_u_limit=cam_limit,
++    result=dict(config=cfg.record(), generation_u_limit=gen_limit, campaign_u_limit=cam_limit,
+                 meter_version=version, weights=list(weights), sources=source_identity(),
+                 python_implementation=sys.implementation.name,
+                 python_version=list(sys.version_info[:3]))
++    if cfg.second_order_mode!='legacy' or cfg.freeze_meta or cfg.meta_stitch_mode!='off':
++        result['g2_identity']={k:getattr(cfg,k) for k in ('second_order_mode','freeze_meta','meta_stitch_mode','preserve_policy_occurrences','meta_mutation_depth')}
++    return result
+ 
+ 
+ def sync_directory(directory):
+--- a/rsi_r_2/campaign.py
++++ b/rsi_r_2/campaign.py
+@@ -41,11 +41,12 @@
+     audit_evaluation, audit_observational_summary, observational_projection, bridge_comparison,
+ )
+ from meta_search import audit_meta_search
++from productivity_assay import audit_real_v1_assay
+ from rsi import (
+     GenerationResult, LineageEntry, RSIConfig,
+     _resolve_holdout_banks, _resolve_learning_banks, make_val_bridge,
+     check_library_val_guard, evaluate_frozen_holdouts, evolve_generation,
+-    update_dev_corpus, update_policy_archive, verify_lineage_chain,
++    update_dev_corpus, update_policy_archive, verify_lineage_chain, provision_real_v1_banks, bind_meta_stitch_policy,
+ )
+ 
+ STEP_PROMOTION_KINDS = (
+@@ -90,6 +91,7 @@
+     'allow_second_order',
+     'meta_frontier',
+     'meta_selection', 'gate_mode', 'use_val_bridge', 'stitch_guard_mode', 'transactional', 'escape_mode',
++    'second_order_mode','freeze_meta','meta_stitch_mode','preserve_policy_occurrences','meta_mutation_depth',
+ )
+ 
+ _TRAJECTORY_POINT_KEYS = (
+@@ -1557,7 +1559,9 @@
+         generations_out.append(gen_res)
+         lineage_out.append(gen_res.lineage_entry)
+ 
+-        if cfg.escape_mode!='off':escape_tried_sigs=tuple(gen_res.meta_search.search_stats['escape_telemetry']['tried_sigs_after'])
++        if cfg.escape_mode!='off':
++            escape_tried_sigs=tuple(gen_res.meta_search.search_stats['escape_telemetry']['tried_sigs_after'])
++            if cfg.meta_stitch_mode!='off' and gen_res.library_step.admitted_meta:escape_tried_sigs=()
+         cur_policy = gen_res.policy
+         cur_lib = gen_res.dual_library
+         cur_archive = gen_res.policy_archive
+@@ -1803,6 +1807,7 @@
+     if bridge_b and bids.get('val_bridge') != tuple(str(t['id']) for t in bridge_b):
+         raise ValueError('bridge bank IDs mismatch')
+     bridge_keys = {'val_bridge'} if bridge_b else set()
++    assay_banks=provision_real_v1_banks(cfg,gen_idx,bridge_b) if cfg.second_order_mode=='real_v1' else None
+     if holdout_eval:
+         held_b, trans_b = _resolve_holdout_banks(
+             gen_idx,
+@@ -1852,7 +1857,7 @@
+     added_m_names = tuple(p.name for p in dual_lib.meta_primitives[n_init_m:])
+     if len(added_t_names) > cfg.max_new_task_per_gen:
+         raise ValueError(f'Generation {gen_idx} admitted {len(added_t_names)} > {cfg.max_new_task_per_gen} task primitives')
+-    eff_max_meta = cfg.max_new_meta_per_gen if cfg.allow_second_order else 0
++    eff_max_meta = cfg.max_new_meta_per_gen if cfg.allow_second_order and not cfg.freeze_meta else 0
+     if len(added_m_names) > eff_max_meta:
+         raise ValueError(f'Generation {gen_idx} admitted {len(added_m_names)} > {eff_max_meta} meta primitives')
+     checks += 2
+@@ -1897,7 +1902,10 @@
+         use_occam_gate=cfg.use_occam_gate,
+         min_effort_gain_ratio=cfg.min_effort_gain_ratio,
+         gate_mode=cfg.gate_mode, bridge_bank=bridge_b,
++        second_order_mode=cfg.second_order_mode,freeze_meta=cfg.freeze_meta,assay_banks=assay_banks,
+     )
++    if cfg.freeze_meta and (pol.meta_components!=inc_pol.meta_components or dual_lib.meta_primitives!=init_lib.meta_primitives):
++        raise ValueError('frozen_meta changed retained mechanism')
+ 
+     lib_step = rec['library_step']
+     rec_adm_t = tuple(str(x) for x in lib_step.get('admitted_task', ()))
+@@ -1922,7 +1930,32 @@
+             f'Generation {gen_idx} library_step.admitted_meta {rec_adm_m} != DualLibrary delta {added_m_names}'
+         )
+ 
+-    if not cfg.use_stitch:
++    if cfg.meta_stitch_mode=='mabs_real_v1':
++        if cfg.freeze_meta or proposed_t or added_t_names or reverted_t or val_comp is not None or tel.get('added_task')!=[]:
++            raise ValueError('invalid meta-only Stitch state')
++        if tel.get('budget_rollback'):
++            if added_m_names or comp_flag or not guard_ok or guard_reason!='u_budget:library_rollback' or 'real_v1_assay' in tel:
++                raise ValueError('invalid meta Stitch rollback')
++        elif 'real_v1_assay' in tel:
++            if m_rec['promoted_dev_obs']['consistent']<=0:raise ValueError('meta Stitch assay on zero coverage')
++            trial=DualLibrary.from_record(tel['trial_library']);checks+=audit_dual_library(tel['trial_library'])
++            if trial.task_primitives!=init_lib.task_primitives or trial.meta_primitives[:n_init_m]!=init_lib.meta_primitives or len(trial.meta_primitives)!=n_init_m+1:
++                raise ValueError('invalid meta Stitch trial library')
++            proposed_m=tuple(p.name for p in trial.meta_primitives[n_init_m:])
++            trial_policy=bind_meta_stitch_policy(meta_prom,trial,proposed_m)
++            if trial_policy!=Policy.from_record(tel['trial_policy']):raise ValueError('meta Stitch trial policy mismatch')
++            assay=tel['real_v1_assay'];checks+=audit_real_v1_assay(assay,assay_banks,meta_prom,meta_prom,trial_policy,init_lib,candidate_lib=trial)
++            if guard_ok!=assay['accepted'] or guard_reason!=assay['reason'] or (dual_lib!=trial if guard_ok else dual_lib!=init_lib):
++                raise ValueError('meta Stitch admission mismatch')
++            if added_m_names!=(proposed_m if guard_ok else ()):
++                raise ValueError('meta Stitch library delta mismatch')
++        else:
++            if added_m_names or comp_flag or not guard_ok or dual_lib!=init_lib or guard_reason not in ('real_v1:skipped_zero_dev_coverage','meta_stitch:no_capacity','meta_stitch:no_candidate'):
++                raise ValueError('invalid idle meta Stitch state')
++            if (guard_reason=='real_v1:skipped_zero_dev_coverage') != (m_rec['promoted_dev_obs']['consistent']<=0):
++                raise ValueError('invalid zero-coverage meta Stitch skip')
++        if tuple(tel.get('added_meta',()))!=added_m_names:raise ValueError('meta Stitch telemetry mismatch')
++    elif not cfg.use_stitch:
+         if (guard_reason != 'stitch_disabled'
+                 or not guard_ok
+                 or reverted_t
+@@ -2004,7 +2037,8 @@
+                     f'Generation {gen_idx} guard_reason {guard_reason!r} != {exp_idle_reason!r}'
+                 )
+ 
+-    expected_bound_pol = dual_lib.bind_policy(meta_prom, compress=cfg.use_stitch and not tel.get("budget_rollback", False))
++    expected_bound_pol = (bind_meta_stitch_policy(meta_prom,dual_lib,added_m_names) if cfg.meta_stitch_mode=='mabs_real_v1' and added_m_names
++                          else dual_lib.bind_policy(meta_prom, compress=cfg.use_stitch and not tel.get("budget_rollback", False)))
+     if pol != expected_bound_pol:
+         raise ValueError(f'Generation {gen_idx} final policy disagrees with deterministic bind_policy output')
+ 
+@@ -2283,6 +2317,7 @@
+             tel=gen_records[g]['meta_search']['escape_telemetry']
+             if tel['tried_sigs_before']!=escape_tried:raise ValueError('escape campaign memory mismatch')
+             escape_tried=tel['tried_sigs_after']
++            if cfg.meta_stitch_mode!='off' and gen_records[g]['library_step']['admitted_meta']:escape_tried=[]
+         v_g = _extract_generation_view(gen_records[g], expected_gen=g)
+         if v_g['lineage_entry'] != camp.lineage[g + 1]:
+             raise ValueError(f'Generation {g} lineage_entry disagrees with campaign lineage[{g + 1}]')
+--- a/rsi_r_2/meta_search.py
++++ b/rsi_r_2/meta_search.py
+@@ -44,6 +44,7 @@
+     evaluate, observational_projection, paired_obs_comparison, bridge_comparison,
+     escape_local_check, escape_3bank_comparison,
+ )
++from productivity_assay import run_meta_productivity_assay_shared, real_v1_skip_reason, audit_real_v1_assay
+ from hindsight import (
+     HindsightFilter, TraceConflict, audit_hindsight,
+     build_conflict_features, curate_conflicts, extract_bank_conflicts,
+@@ -516,16 +517,31 @@
+     escape_tried_sigs=(),
+     active_limit=None,
+     freeze_meta=False,
++    second_order_mode="legacy",
++    meta_mutation_depth=1,
++    assay_banks=None,
+ ):
+     """Synthesize and validate a 1st- or 2nd-order policy upgrade with zero hidden-row leakage."""
++    if second_order_mode not in ('legacy','real_v1') or meta_mutation_depth not in (1,2):
++        raise ValueError('invalid second-order mode or meta mutation depth')
++    real_mode = second_order_mode == 'real_v1'
++    if real_mode and (freeze_meta or not transactional or meta_selection != 'batch' or assay_banks is None or not allow_second_order):
++        raise ValueError('real_v1 requires unfrozen transactional batch and provisioned inner banks')
++    if real_mode:
++        inner_ids=[str(t['id']) for b in assay_banks for t in b]
++        outer_ids={str(t['id']) for b in (development_bank,validation_bank,bridge_bank) for t in b}
++        if len(inner_ids)!=6 or len(set(inner_ids))!=6 or outer_ids.intersection(inner_ids):
++            raise ValueError('overlapping real_v1 inner banks')
++    if not real_mode and meta_mutation_depth != 1:
++        raise ValueError('depth 2 meta roots require real_v1')
+     # New preflight route; the historical evaluator is called unchanged.
+     if active_limit is None:
+         eval_bank = evaluate
+     else:
+         def eval_bank(*args, **kwargs):
+             return evaluate(*args, active_limit=active_limit, **kwargs)
+-    if freeze_meta and (allow_second_order or roots_override is None):
+-        raise ValueError("frozen meta requires explicit object roots and disabled second-order assays")
++    if freeze_meta and allow_second_order:
++        raise ValueError("frozen meta requires disabled second-order assays")
+     start_ns = time.process_time_ns()
+     lib = EMPTY_LIBRARY if dual_library is None else dual_library
+     bound_incumbent = lib.bind_policy(incumbent, compress=False)
+@@ -651,6 +667,8 @@
+         if delta.kind == 'identical':
+             seen_cand_sigs.add(sig)
+             return filter_result(pol, 'identical', False)
++        if real_mode and not delta.meta_changed and pol.meta_components!=bound_incumbent.meta_components:
++            return filter_result(pol,'real_v1:uncertified_meta_representation_change',False)
+         if not allow_second_order and delta.kind == 'meta_only':
+             return filter_result(pol, 'second_order_disabled', False)
+         if use_hindsight and curated_conflicts:
+@@ -700,11 +718,18 @@
+             + mutation_roots(bound_archive, depth=mutation_depth, include_coadaptation=include_coadaptation)
+         ))
+ 
++    if real_mode and meta_mutation_depth == 2 and roots_override is None:
++        def has_hole(term):
++            return isinstance(term,tuple) and bool(term) and (term[0]==HOLE or any(has_hole(x) for x in term[1:]))
++        deep_meta = tuple(r for r in mutation_roots(bound_archive,depth=2,include_coadaptation=include_coadaptation)
++                          if r[:2]==('call','policy_bundle') and any(has_hole(c) for c in r[5:]))
++        roots = tuple(dict.fromkeys(roots + deep_meta))
++
+     terms, search_stats = best_first(
+         policy_program(lib.meta_extra_ops),
+         'candidate_policy',
+         lib.meta_weights,
+-        depth=mutation_depth + 1,
++        depth=max(mutation_depth, meta_mutation_depth) + 1,
+         limit=max(1, int(meta_limit)),
+         budget=max(1, int(meta_budget)),
+         grammar=lib.meta_grammar,
+@@ -793,6 +818,14 @@
+         eval_terms = [(0,escape_body) if i==escape_index else terms[i] for i in planned]
+     else:
+         eval_terms = terms
++    def real_assay(cand, delta):
++        skip = real_v1_skip_reason(inc_dev, delta.changed_slots)
++        if skip is not None:
++            return dict(schema='G2_meta_real_v1_skipped', reason=skip, accepted=False,
++                        assay_complete=False, informative=False, parent_U=0)
++        return run_meta_productivity_assay_shared(bound_incumbent,bound_incumbent,cand,lib,
++                                                  *assay_banks,learner=evolve_policy)
++
+     candidate_results = {}
+     completed_dev = {}
+     exhausted = False
+@@ -837,6 +870,13 @@
+             if delta.kind == 'meta_only':
+                 if not allow_second_order:
+                     continue
++                if real_mode:
++                    ra=real_assay(cand_pol,delta)
++                    evaluated_logs.append(dict(policy=cand_pol.record(),delta=delta.record(),
++                        hindsight_verdict=h_verdict.record(),second_order_assay=None,
++                        real_v1_assay=ra,dev_comparison=None,val_comparison=None,
++                        accepted=ra['accepted'],reason=ra['reason']))
++                    continue
+                 so_assay = evaluate_second_order_gain(
+                     cand_pol,
+                     bound_incumbent,
+@@ -932,8 +972,12 @@
+                 bridge = bridge_comparison(bridge_eval(cand_pol), bridge_ref)
+             bridge_ok = bridge is None or bridge['passed']
+             so_assay = None
++            ra = None
+             joint_ok = True
+-            if comp_val.accepted and bridge_ok and delta.kind == 'joint':
++            if comp_val.accepted and bridge_ok and delta.kind == 'joint' and real_mode:
++                ra=real_assay(cand_pol,delta)
++                joint_ok=ra['accepted']
++            elif comp_val.accepted and bridge_ok and delta.kind == 'joint':
+                 so_assay = evaluate_second_order_gain(
+                     cand_pol,
+                     bound_incumbent,
+@@ -954,7 +998,7 @@
+             elif not bridge_ok:
+                 reason_str = "bridge_rejected:non_regression"
+             elif not joint_ok:
+-                reason_str = f'joint_meta_rejected:{so_assay.reason}'
++                reason_str = f'joint_meta_rejected:{ra["reason"] if ra is not None else so_assay.reason}'
+             else:
+                 reason_str = f'val_accepted:{comp_val.reason}'
+ 
+@@ -963,6 +1007,7 @@
+                 delta=delta.record(),
+                 hindsight_verdict=h_verdict.record(),
+                 second_order_assay=None if so_assay is None else so_assay.record(),
++                **({'real_v1_assay':ra} if ra is not None else {}),
+                 dev_comparison=comp_dev.record(),
+                 val_comparison=comp_val.record(),
+                 cand_dev_obs={k:v for k,v in observational_projection(cand_dev).items() if k != "traces"},
+@@ -1011,7 +1056,7 @@
+         current().release_commit()
+ 
+     if batch:
+-        winner_idx = select_winner(evaluated_logs, prefer_meta, object_ranking_mode="three_bank_u" if escape else "val_legacy")
++        winner_idx = select_winner(evaluated_logs, prefer_meta, object_ranking_mode="three_bank_u" if escape else "val_legacy", second_order_mode=second_order_mode)
+         for i, entry in enumerate(evaluated_logs):
+             entry['selected'] = i == winner_idx
+         if winner_idx is not None:
+@@ -1111,6 +1156,9 @@
+     min_effort_gain_ratio=0.02,
+     gate_mode="legacy",
+     bridge_bank=(),
++    second_order_mode='legacy',
++    freeze_meta=False,
++    assay_banks=None,
+ ):
+     """Independently verify a `MetaSearchResult.record()` (or JSON dict) end-to-end."""
+     rec = meta_record.record() if hasattr(meta_record, 'record') else dict(meta_record)
+@@ -1235,6 +1283,17 @@
+ 
+     batch_info = rec.get('search_stats', {}).get('batch_selection')
+     escape_tel=rec.get('escape_telemetry')
++    real_mode=second_order_mode=='real_v1'
++    if real_mode and assay_banks is None:raise ValueError('real_v1 audit requires provisioned banks')
++    if freeze_meta and (prom_pol.meta_components!=inc_pol.meta_components or prom_pol.extra_ops!=inc_pol.extra_ops):
++        raise ValueError('frozen_meta promoted a changed mechanism')
++    def audit_real(entry,cand,delta):
++        if not real_mode or entry.get('second_order_assay') is not None or 'real_v1_assay' not in entry:
++            raise ValueError('real_v1 assay missing or fixtures present')
++        a=entry['real_v1_assay']
++        n=audit_real_v1_assay(a,assay_banks,inc_pol,inc_pol,cand,search_lib,
++            skip_reason=real_v1_skip_reason(inc_dev_obs,delta.changed_slots))
++        return a['accepted'],n
+     seen_eval_cids = set()
+     any_entry_accepted = False
+     for entry in rec.get('evaluated_candidates', ()):
+@@ -1247,6 +1306,11 @@
+         seen_eval_cids.add(c_delta.candidate_cids)
+         if c_delta.kind != entry['delta']['kind']:
+             raise ValueError('Candidate delta kind mismatch in evaluated_candidates')
++        if freeze_meta and (cand_pol.meta_components!=inc_pol.meta_components or c_delta.meta_changed):
++            raise ValueError('frozen_meta evaluated a changed mechanism')
++        if real_mode and entry.get('second_order_assay') is not None:raise ValueError('fixtures used in real_v1')
++        if not real_mode and 'real_v1_assay' in entry:raise ValueError('unexpected real_v1 assay in legacy')
++        if real_mode and cand_pol.meta_components!=inc_pol.meta_components and not c_delta.meta_changed:raise ValueError('uncertified meta representation change')
+         if entry.get('acceptance_route')=='escape':
+             v=entry['hindsight_verdict']
+             if escape_tel is None or c_delta.kind!='object_only' or cand_pol.meta_components!=inc_pol.meta_components or v['passed'] or v['reason']!='insufficient_resolution' or v['premature_ancestor_deferrals']!=0:
+@@ -1262,6 +1326,10 @@
+                 raise ValueError('escape comparison mismatch')
+             if (val is not None)!=exp['dev']['passed'] or bool(b)!=bool(exp.get('val',{}).get('passed')):
+                 raise ValueError('escape short circuit mismatch')
++        elif c_delta.kind == 'meta_only' and real_mode:
++            ok,n=audit_real(entry,cand_pol,c_delta);checks+=n
++            if entry['accepted']!=ok or entry['reason']!=entry['real_v1_assay']['reason']:
++                raise ValueError('real_v1 meta promotion mismatch')
+         elif c_delta.kind == 'meta_only':
+             re_so = evaluate_second_order_gain(
+                 cand_pol, inc_pol, changed_slots=c_delta.changed_slots, dual_library=search_lib,
+@@ -1307,7 +1375,9 @@
+                     if bridge_comparison(bridge['candidate_obs'],bridge['reference_obs']) != bridge:
+                         raise ValueError('bridge comparison mismatch')
+                     expected_acc = expected_acc and bridge['passed']
+-                if expected_acc and c_delta.kind == 'joint':
++                if expected_acc and c_delta.kind == 'joint' and real_mode:
++                    expected_acc,n=audit_real(entry,cand_pol,c_delta);checks+=n
++                elif expected_acc and c_delta.kind == 'joint':
+                     re_so = evaluate_second_order_gain(
+                         cand_pol, inc_pol, changed_slots=c_delta.changed_slots, dual_library=search_lib,
+                         library_candidates=get_audit_library_candidates() if 3 in c_delta.changed_slots else (),
+@@ -1348,6 +1418,8 @@
+         scanned_bodies = [tuples(e['body']) for e in events if e['stage'] == 'scanned']
+         if scanned_bodies != [tuples(e['body']) for e in decisions]:
+             raise ValueError('Candidate diagnostic filter order mismatch')
++        if freeze_meta and any(e['passed'] and Policy.from_body(e['body'],extra_ops=search_lib.meta_extra_ops).meta_components!=inc_pol.meta_components for e in decisions):
++            raise ValueError('frozen_meta filter passed a changed mechanism')
+         if sum(not e['passed'] for e in decisions) != stats['filtered']:
+             raise ValueError('Candidate diagnostic filter count mismatch')
+         if [tuples(e['body']) for e in dispositions] != [tuples(e['body']) for e in events if e['stage'] == 'returned']:
+@@ -1414,7 +1486,7 @@
+             raise ValueError('truncated batch indices mismatch')
+         if batch_info['planned'] != expected or [bodies[i] for i in completed] != [tuples(e['policy']['body']) for e in logs]:
+             raise ValueError('Batch evaluation order mismatch')
+-        win=select_winner(logs,batch_info['prefer_meta'],object_ranking_mode='three_bank_u' if escape_tel is not None else 'val_legacy')
++        win=select_winner(logs,batch_info['prefer_meta'],object_ranking_mode='three_bank_u' if escape_tel is not None else 'val_legacy',second_order_mode=second_order_mode)
+         if batch_info['selected_log_index'] != win or [i for i,e in enumerate(logs) if e['selected']] != ([] if win is None else [win]):
+             raise ValueError('Batch winner mismatch')
+         selected={tuples(e['policy']['body']) for e in logs if e['selected'] and e.get('acceptance_route')!='escape'}
+--- a/rsi_r_2/meta_selection.py
++++ b/rsi_r_2/meta_selection.py
+@@ -25,7 +25,7 @@
+     return result
+ 
+ 
+-def select_winner(logs, prefer_meta=False, *, object_ranking_mode="val_legacy"):
++def select_winner(logs, prefer_meta=False, *, object_ranking_mode="val_legacy", second_order_mode="legacy"):
+     """Rank only gate-passing candidates. Alternate order precedence; within
+     object order rank coverage, effort, compactness; within meta order rank
+     improved slot count. Stable evaluation index breaks ties."""
+@@ -34,7 +34,13 @@
+     def key(pair):
+         i,e=pair; meta=e['delta']['kind']=='meta_only'
+         if meta:
+-            a=e['second_order_assay']; score=(-len(a['improved_slots']),0,0,0)
++            if second_order_mode == 'real_v1':
++                a=e['real_v1_assay']['comparison']
++                score=(-a['cand_consistent'],a['delta_U'],a['cand_U'],e['policy']['nodes'])
++            elif second_order_mode == 'legacy':
++                a=e['second_order_assay']; score=(-len(a['improved_slots']),0,0,0)
++            else:
++                raise ValueError('unknown second-order ranking')
+         elif object_ranking_mode == 'three_bank_u':
+             b=e['bridge_comparison'];v=e['cand_val_obs'];d=e['cand_dev_obs']
+             score=(-b['cand_consistent'],-v['consistent'],d['resource_cost']['U']+v['resource_cost']['U']+b['cand_U'],v['total_expansions'],e['policy']['nodes'])
+--- a/rsi_r_2/productivity_assay.py
++++ b/rsi_r_2/productivity_assay.py
+@@ -295,18 +295,67 @@
+                 comparison=dict(ref_consistent=cr,cand_consistent=cc,ref_U=ur,cand_U=uc,delta_U=uc-ur))
+ 
+ 
+-def run_meta_productivity_assay_shared(snapshot, reference, candidate, lib, dev, val, bridge, *, learner):
+-    """V22 isolated diagnostic. 190M shared + 2*(300M+205M) <= 1.2B.
+-
+-    Sharing only with identical executable object code, same library, no learned
+-    macros. This is not yet a production promotion or campaign auditor.
++def executable_meta_closure(components, extra_ops):
++    """Structural dependency closure, preserving definitions rather than inlining."""
++    defs = {n: (n, tuple(ps), tuples(body)) for n, ps, body in extra_ops}
++    seen = set()
++    def visit(node):
++        if not isinstance(node, tuple) or not node:
++            return
++        if node[0] in ('v', 'q', HOLE):
++            return
++        if node[0] == 'call' and node[1] in defs:
++            name = node[1]
++            if name not in seen:
++                seen.add(name)
++                visit(defs[name][2])
++        for child in node[2:] if node[0] in ('call', 'partial') else node[1:]:
++            visit(child)
++    for comp in components:
++        visit(comp)
++    return tuple(defs[n] for n in sorted(seen))
++
++
++def compose_mechanism_executable(snapshot, mechanism, lib):
++    """Keep the original AST and executable namespace, never inline mabs."""
++    # The mechanism must refer to the definitions it was created with. An
++    # unrelated library with colliding names is not a valid transplant.
++    if executable_meta_closure(mechanism.meta_components, mechanism.extra_ops) != executable_meta_closure(mechanism.meta_components, lib.meta_extra_ops):
++        raise ValueError('mechanism/library executable definitions disagree')
++    return lib.bind_policy(Policy(*(snapshot.object_components + mechanism.meta_components),
++                                  extra_ops=lib.meta_extra_ops), compress=False)
++
++
++def shareable_object_reference(left, right, lib_left, lib_right):
++    """Reference sharing in global object mode; no learned object activation."""
++    return (left.object_components == right.object_components
++            and lib_left.task_primitives == lib_right.task_primitives
++            and executable_meta_closure(left.object_components, left.extra_ops)
++                == executable_meta_closure(right.object_components, right.extra_ops))
++
++
++def real_v1_skip_reason(inc_dev, changed_slots, *, object_acquisition=False):
++    if inc_dev['consistent'] <= 0:
++        return 'real_v1:skipped_zero_dev_coverage'
++    if not object_acquisition and tuple(changed_slots) == (3,):
++        return 'real_v1:inactive_library_slot'
++    return None
++
++
++def run_meta_productivity_assay_shared(snapshot, reference, candidate, lib, dev, val, bridge, *, learner, candidate_lib=None):
++    """Paired real assay with a single charged reference subaccount.
++
++    Equal executable object views share observations; otherwise evaluate both
++    references separately within the same 190M total reference ceiling. No
++    additional budget is created by fallback. The active object mode is global
++    (G2 keeps object acquisition disabled).
+     """
+     import copy
+     parent = current()
+     if parent is None or parent.weights is None or parent.denied:
+         raise ValueError('healthy metered parent required')
+-    if lib.task_primitives or lib.meta_primitives:
+-        raise ValueError('shared diagnostic requires empty learned libraries; macro-preserving sharing not validated')
++    trial_lib = lib if candidate_lib is None else candidate_lib
++    libs = (lib, trial_lib)
+     dev, val, bridge = tuple(dev), tuple(val), tuple(bridge)
+     ids = tuple(_bank_identity(b) for b in (dev,val,bridge))
+     if tuple(map(len, ids)) != (2,2,2) or len(set(sum(ids, ()))) != 6:
+@@ -314,28 +363,34 @@
+     if any(t['width'] != w for b,w in zip((dev,val,bridge),(3,3,4)) for t in b):
+         raise ValueError('wrong bank width')
+     start = mark(); shared = SubLedger(parent,190_000_000); arms = []; shared_obs = None
++    refs = []
+     with scope(shared):
+         try:
+             clear_caches()
+-            initial = tuple(compose_mechanism(snapshot,m,lib) for m in (reference,candidate))
+-            if initial[0].object_components != initial[1].object_components or initial[0].extra_ops != initial[1].extra_ops:
+-                raise ValueError('shared reference requires identical object executable code')
+-            inc_dev = observational_projection(evaluate(initial[0],dev,dual_library=lib,budget=150,
+-                                  anytime_refine_budget=40,record_traces=True))
+-            inc_val = observational_projection(evaluate(initial[0],val,dual_library=lib,budget=150,
+-                                  anytime_refine_budget=40,record_traces=False))
+-            shared_obs = dict(dev=inc_dev,val=inc_val)
++            initial = tuple(compose_mechanism_executable(snapshot,m,l) for m,l in zip((reference,candidate),libs))
++            can_share = shareable_object_reference(*initial,*libs)
++            for pol, arm_lib in zip(initial[:1] if can_share else initial, libs):
++                d = observational_projection(evaluate(pol,dev,dual_library=arm_lib,budget=150,
++                                      anytime_refine_budget=40,record_traces=True))
++                v = observational_projection(evaluate(pol,val,dual_library=arm_lib,budget=150,
++                                      anytime_refine_budget=40,record_traces=False))
++                refs.append(dict(dev=d,val=v))
++            if can_share:
++                refs.append(refs[0])
++            shared_obs = refs[0] if can_share else None
+         except BudgetExhausted:
+             if parent.denied: raise
+-    if shared_obs is not None:
+-        for label, pol in zip(('reference','candidate'),initial):
++    if len(refs) == 2 and shared.denied is None:
++        for label, pol, arm_lib, ref in zip(('reference','candidate'),initial,libs,refs):
+             learn = SubLedger(parent,300_000_000); result = None
+             with scope(learn):
+                 try:
+                     clear_caches()
+-                    d,v = copy.deepcopy(inc_dev),copy.deepcopy(inc_val)
+-                    d['policy_id']=v['policy_id']=pol.key
+-                    result = learner(pol,dev,val,archive=(pol,),dual_library=lib,
++                    d,v = copy.deepcopy(ref['dev']),copy.deepcopy(ref['val'])
++                    for obs in (d,v):
++                        obs['policy_id']=pol.key
++                        obs['library_meta_primitives']=[p.name for p in arm_lib.meta_primitives]
++                    result = learner(pol,dev,val,archive=(pol,),dual_library=arm_lib,
+                         incumbent_dev_summary=d,incumbent_val_summary=v,
+                         roots_override=object_mutation_roots(pol,2),freeze_meta=True,
+                         allow_second_order=False,task_budget=150,anytime_refine_budget=40,
+@@ -352,7 +407,7 @@
+             if result is not None and not truncated:
+                 try:
+                     with scope(eval_led):
+-                        obs = observational_projection(evaluate(final,bridge,dual_library=lib,
++                        obs = observational_projection(evaluate(final,bridge,dual_library=arm_lib,
+                             budget=350,anytime_refine_budget=40,record_traces=False))
+                 except BudgetExhausted:
+                     if parent.denied: raise
+@@ -373,5 +428,85 @@
+                   parent_U=cost['U'],shared_limit=190_000_000,learning_u_limit=300_000_000,
+                   bridge_u_limit=205_000_000,task_budget=150,bridge_budget=350,
+                   anytime_refine_budget=40,depth=2,meta_budget=20,meta_limit=24,max_evals=2)
++    if candidate_lib is not None or lib.meta_primitives or lib.task_primitives:
++        record['reference_mode'] = 'shared' if len(refs)==2 and shared_obs is not None else 'separate_or_truncated'
++        if shared_obs is None: record['separate_obs'] = refs
+     record.update(real_v1_verdict(record))
+     return record
++
++
++def audit_real_v1_assay(record, banks, snapshot, reference, candidate, lib, *, candidate_lib=None, skip_reason=None):
++    """Independent arithmetic, observational and mechanism-preservation checks.
++
++    This is a record audit, not a repeat of the full inner search. The external
++    caller reconstructs the isolated inner banks before passing them here.
++    """
++    from tasks import audit_observational_summary
++    from resource_meter import KINDS
++    if skip_reason is not None:
++        expected=dict(schema='G2_meta_real_v1_skipped',reason=skip_reason,accepted=False,
++                      assay_complete=False,informative=False,parent_U=0)
++        if record!=expected: raise ValueError('invalid zero-cost real_v1 skip')
++        return 1
++    if record.get('schema')!='G2_meta_real_v1_shared_diagnostic':
++        raise ValueError('invalid real_v1 assay schema')
++    if tuple(tuple(b) for b in record['bank_ids'])!=tuple(_bank_identity(b) for b in banks):
++        raise ValueError('real_v1 bank identity mismatch')
++    limits=dict(shared_limit=190_000_000,learning_u_limit=300_000_000,bridge_u_limit=205_000_000,
++                task_budget=150,bridge_budget=350,anytime_refine_budget=40,depth=2,
++                meta_budget=20,meta_limit=24,max_evals=2)
++    if any(record.get(k)!=v for k,v in limits.items()):raise ValueError('real_v1 configuration mismatch')
++    def cost_check(cost,limit):
++        if any(type(cost.get(k)) is not int or cost[k]<0 for k in KINDS+('U',)):
++            raise ValueError('invalid real_v1 counter')
++        if cost['U']!=sum(cost[k]*w for k,w in zip(WEIGHT_KINDS,(576,373,635))) or cost['U']>limit:
++            raise ValueError('invalid real_v1 U or cap')
++    cost_check(record['shared'],limits['shared_limit'])
++    if record['shared'].get('limit')!=limits['shared_limit']:raise ValueError('real_v1 reference limit mismatch')
++    cost_check(record['parent_cost'],1_200_000_000)
++    libs=(lib,lib if candidate_lib is None else candidate_lib)
++    initial=tuple(compose_mechanism_executable(snapshot,m,l) for m,l in zip((reference,candidate),libs))
++    can_share=shareable_object_reference(*initial,*libs)
++    checks=3
++    shared_obs=record['shared_obs']
++    if shared_obs is not None:
++        if not can_share:raise ValueError('incompatible shared reference')
++        for k,b in zip(('dev','val'),banks[:2]):
++            checks+=audit_observational_summary(shared_obs[k],b,dual_library=lib)
++            if shared_obs[k]['policy_id']!=initial[0].key:raise ValueError('shared reference policy mismatch')
++    separate=record.get('separate_obs',())
++    if separate:
++        if can_share or len(separate)>2:raise ValueError('invalid separate reference')
++        for idx,r in enumerate(separate):
++            for k,b in zip(('dev','val'),banks[:2]):
++                checks+=audit_observational_summary(r[k],b,dual_library=libs[idx])
++                if r[k]['policy_id']!=initial[idx].key:raise ValueError('separate reference policy mismatch')
++    arms=record['arms']
++    if len(arms) not in (0,2):raise ValueError('invalid number of real_v1 arms')
++    if arms and (record['shared']['denied'] is not None or (shared_obs is None and len(separate)!=2)):
++        raise ValueError('real_v1 arms without complete initial reference')
++    for i,a in enumerate(arms):
++        if a['arm']!=('reference','candidate')[i]:raise ValueError('real_v1 arm ordering mismatch')
++        start=Policy.from_record(a['initial_policy']);final=Policy.from_record(a['final_policy'])
++        if start!=initial[i] or final.meta_components!=start.meta_components or final.extra_ops!=start.extra_ops:
++            raise ValueError('real_v1 inner mechanism changed')
++        if type(a['evaluated_candidates']) is not int or not 0<=a['evaluated_candidates']<=2:raise ValueError('real_v1 evaluation cap')
++        for field,limit in (('learning',300_000_000),('bridge_cost',205_000_000)):
++            cost_check(a[field],limit)
++            if a[field].get('limit')!=limit:raise ValueError('real_v1 subaccount limit mismatch')
++        if a['learning']['denied'] is not None and not a['learning_truncated']:raise ValueError('hidden learning truncation')
++        if a['bridge_obs'] is not None:
++            if a['learning_truncated'] or not a['learning_returned'] or a['bridge_cost']['denied'] is not None:
++                raise ValueError('bridge after incomplete inner learning')
++            if a['bridge_obs']['policy_id']!=final.key:raise ValueError('real_v1 bridge policy mismatch')
++            checks+=audit_observational_summary(a['bridge_obs'],banks[2],dual_library=libs[i])
++            if any(a['bridge_obs']['resource_cost'][k]!=a['bridge_cost'][k] for k in KINDS+('U',)):
++                raise ValueError('real_v1 bridge cost mismatch')
++    for k in KINDS+('U',):
++        if record['parent_cost'][k]!=record['shared'][k]+sum(a['learning'][k]+a['bridge_cost'][k] for a in arms):
++            raise ValueError('real_v1 parent counter mismatch')
++    if record['parent_U']!=record['parent_cost']['U']:raise ValueError('real_v1 parent U mismatch')
++    verdict=real_v1_verdict(record)
++    if any(record.get(k)!=v for k,v in verdict.items()) or ('comparison' in record)!=('comparison' in verdict):
++        raise ValueError('real_v1 verdict mismatch')
++    return checks+len(arms)*3+2
+--- a/rsi_r_2/rsi.py
++++ b/rsi_r_2/rsi.py
+@@ -20,7 +20,7 @@
+ 
+ from core import ast_nodes, is_ground_term, tuples, clear_caches
+ from meta_cegar import BundleQuotientArena
+-from task_families import MODULAR_FAMILIES, banks, validate_contract_name, make_val_bridge
++from task_families import MODULAR_FAMILIES, banks, validate_contract_name, make_val_bridge, provision_g2_inner_banks
+ from circuit import CircuitDAG, verify_task_mask_hygiene
+ from policy import (
+     ANCESTOR, BUNDLE_ARITY, Policy, SLOT_NAMES,
+@@ -28,12 +28,13 @@
+ )
+ from stitch import (
+     DualLibrary, EMPTY_LIBRARY, canonicalize_task_ast,
+-    evolve_dual_library, expand_helper, rewrite_ast,
++    evolve_dual_library, expand_helper, rewrite_ast, extract_policy_candidates,
+ )
+ from tasks import (
+     evaluate, observational_projection, paired_obs_comparison, bank_u, bridge_comparison,
+ )
+ from meta_search import evolve_policy
++from productivity_assay import run_meta_productivity_assay_shared
+ 
+ ABLATION_PRESETS = (
+     'full',
+@@ -90,6 +91,11 @@
+     stitch_guard_mode: str = "legacy"
+     transactional: bool = False
+     escape_mode: str = "off"
++    second_order_mode: str = 'legacy'
++    freeze_meta: bool = False
++    meta_stitch_mode: str = 'off'
++    preserve_policy_occurrences: bool = False
++    meta_mutation_depth: int = 1
+     meta_budget: int = 400
+     max_evals: int = 8
+     max_conflicts: int = 16
+@@ -171,6 +177,21 @@
+         _strict_bool(self.transactional, "transactional")
+         if self.escape_mode not in ('off','heuristic_v1') or (self.escape_mode!='off' and not (self.gate_mode=='pareto_u' and self.use_val_bridge and self.transactional and self.meta_selection=='batch' and not self.use_stitch)):
+             raise ValueError('invalid escape config')
++        _strict_bool(self.freeze_meta,'freeze_meta')
++        _strict_bool(self.preserve_policy_occurrences,'preserve_policy_occurrences')
++        if self.second_order_mode not in ('legacy','real_v1') or self.meta_stitch_mode not in ('off','mabs_real_v1') or _strict_int(self.meta_mutation_depth,'meta_mutation_depth') not in (1,2):
++            raise ValueError('invalid G2 config')
++        new_mode = self.second_order_mode!='legacy' or self.freeze_meta or self.meta_stitch_mode!='off' or self.preserve_policy_occurrences or self.meta_mutation_depth!=1
++        if new_mode and not (self.escape_mode=='heuristic_v1' and self.width==3 and not self.use_stitch):
++            raise ValueError('G2 requires F_escape base, width 3, no object Stitch')
++        if self.freeze_meta and (self.second_order_mode!='legacy' or self.meta_stitch_mode!='off' or self.preserve_policy_occurrences or self.meta_mutation_depth!=1):
++            raise ValueError('frozen_meta config cannot evolve meta')
++        if self.second_order_mode=='real_v1' and not self.allow_second_order:
++            raise ValueError('real_v1 requires second order enabled')
++        if self.meta_mutation_depth!=1 and self.second_order_mode!='real_v1':raise ValueError('meta depth requires real_v1')
++        if self.meta_stitch_mode!='off' and not (self.second_order_mode=='real_v1' and self.preserve_policy_occurrences):
++            raise ValueError('meta Stitch requires real_v1 and occurrence preservation')
++        if self.preserve_policy_occurrences and self.meta_stitch_mode=='off':raise ValueError('occurrences require meta Stitch')
+         if self.stitch_guard_mode == "strict_u" and not self.use_val_bridge:
+             raise ValueError("strict_u requires val_bridge")
+         m_lim = _strict_int(self.meta_limit, 'meta_limit')
+@@ -287,6 +308,11 @@
+             **({"stitch_guard_mode":self.stitch_guard_mode} if self.stitch_guard_mode != "legacy" else {}),
+             **({"transactional":True} if self.transactional else {}),
+             **({"escape_mode":self.escape_mode} if self.escape_mode!="off" else {}),
++            **({"second_order_mode":self.second_order_mode} if self.second_order_mode!='legacy' else {}),
++            **({"freeze_meta":True} if self.freeze_meta else {}),
++            **({"meta_stitch_mode":self.meta_stitch_mode} if self.meta_stitch_mode!='off' else {}),
++            **({"preserve_policy_occurrences":True} if self.preserve_policy_occurrences else {}),
++            **({"meta_mutation_depth":self.meta_mutation_depth} if self.meta_mutation_depth!=1 else {}),
+             meta_budget=self.meta_budget,
+             max_evals=self.max_evals,
+             max_conflicts=self.max_conflicts,
+@@ -768,6 +794,67 @@
+     return tuple(out)
+ 
+ 
++def bind_meta_stitch_policy(policy, lib, added_names):
++    """Compress only meta slots with newly certified metaprimitives."""
++    comps=list(policy.components)
++    for prim in lib.meta_primitives:
++        if prim.name in added_names:
++            for i in range(3,6):
++                comps[i],_ = rewrite_ast(comps[i],prim.name,prim.params,prim.body)
++    out=Policy(*comps,extra_ops=lib.meta_extra_ops)
++    if not are_policies_equivalent(out,policy):raise ValueError('meta Stitch changed universal behavior')
++    return out
++
++
++def provision_real_v1_banks(cfg,generation,bridge_bank):
++    """Outside learner scope: provision only inner banks from the fixed splits."""
++    outer=banks(cfg.seed,generation,cfg.bank_size,cfg.width,cfg.task_max_depth,cfg.contract,cfg.family)
++    return provision_g2_inner_banks(cfg.seed,generation,outer,bridge_bank,
++        family=cfg.family,max_depth=cfg.task_max_depth,contract=cfg.contract)
++
++
++def guarded_meta_stitch_step(active_policy,lib_before,pre_archive,clean_corpus,baseline_val_summary,
++                            baseline_dev_summary,cfg,assay_banks,check,start_ns):
++    """A single bounded real-assay acquisition of mabs; no object discovery."""
++    if cfg.freeze_meta or cfg.use_stitch or cfg.meta_stitch_mode!='mabs_real_v1':raise ValueError('invalid meta Stitch route')
++    if baseline_dev_summary is None or assay_banks is None:raise ValueError('meta Stitch requires real dev and inner banks')
++    tel=dict(added_task=[],added_meta=[],task_candidates=[],task_decisions=[],meta_candidates=[],meta_decisions=[],vm_library_calls=0)
++    final_lib=lib_before;final_policy=active_policy;final_archive=pre_archive;added=();ok=True
++    if baseline_dev_summary['consistent']<=0:
++        reason='real_v1:skipped_zero_dev_coverage'
++    elif cfg.max_new_meta_per_gen<=0 or lib_before.meta_slots_remaining<=0:
++        reason='meta_stitch:no_capacity'
++    else:
++        candidates=extract_policy_candidates(pre_archive,lib_before,executor=active_policy,assay_targets=(),
++            max_candidates=2,preserve_occurrences=cfg.preserve_policy_occurrences,check=check)
++        tel['meta_candidates']=[c.record() for c in candidates]
++        trial=None
++        for candidate in candidates:
++            proposed=lib_before.add_meta_candidate(candidate)
++            if proposed!=lib_before:
++                trial=proposed
++                break
++        if trial is None:
++            reason='meta_stitch:no_candidate'
++        else:
++            proposed_names=tuple(p.name for p in trial.meta_primitives[len(lib_before.meta_primitives):])
++            trial_policy=bind_meta_stitch_policy(active_policy,trial,proposed_names)
++            # Charge certification before the independent inner assay. Retain
++            # the full trial definition even on rejection for cold audit.
++            tel['trial_library']=trial.record();tel['trial_policy']=trial_policy.record()
++            assay=run_meta_productivity_assay_shared(active_policy,active_policy,trial_policy,lib_before,
++                *assay_banks,learner=evolve_policy,candidate_lib=trial)
++            tel['real_v1_assay']=assay;ok=assay['accepted'];reason=assay['reason']
++            if ok:
++                final_lib=trial;final_policy=trial_policy;added=proposed_names;tel['added_meta']=list(added)
++                final_archive=update_policy_archive(pre_archive,candidate_policies=(final_policy,),dual_library=final_lib,
++                    compress=False,max_archive_size=cfg.max_archive_size)
++    return LibraryStepResult(policy=final_policy,dual_library=final_lib,policy_archive=final_archive,dev_corpus=clean_corpus,
++        admitted_task=(),admitted_meta=added,proposed_task=(),reverted_task=False,
++        compressed_policy=ast_nodes(final_policy.body)<ast_nodes(active_policy.body),guard_passed=ok,guard_reason=reason,
++        validation_summary=baseline_val_summary,validation_comparison=None,stitch_telemetry=tel,cpu_ns=time.process_time_ns()-start_ns)
++
++
+ def guarded_library_step(
+     policy,
+     dual_library=EMPTY_LIBRARY,
+@@ -778,6 +865,8 @@
+     bridge_bank=(),
+     policy_archive=(),
+     baseline_val_summary=None,
++    baseline_dev_summary=None,
++    assay_banks=None,
+     config=None,
+     use_stitch=None,
+     use_occam_gate=None,
+@@ -843,6 +932,9 @@
+         arena=arena,
+     )
+ 
++    if cfg is not None and cfg.meta_stitch_mode=='mabs_real_v1' and use_stitch is None:
++        return guarded_meta_stitch_step(active_policy,lib_before,pre_archive,clean_corpus,baseline_val_summary,
++                                        baseline_dev_summary,cfg,assay_banks,check,start_ns)
+     if not eff_stitch:
+         empty_tel = dict(
+             added_task=[],
+@@ -1444,6 +1536,7 @@
+     )
+ 
+     provision_start = time.process_time_ns()
++    assay_banks=None
+     # External task generation is not a cognitive operation; its CPU is reported separately.
+     with scope(None):
+         dev_b, val_b = _resolve_learning_banks(
+@@ -1459,6 +1552,8 @@
+             seen_truth = {tuple(t['expected']) for t in (*dev_b, *val_b)}
+             if any(t['id'] in seen_ids or tuple(t['expected']) in seen_truth for t in bridge_b):
+                 raise ValueError('bridge conflicts with learning bank')
++        if cfg.second_order_mode=='real_v1':
++            assay_banks=provision_real_v1_banks(cfg,gen,bridge_b)
+     provision_cpu_ns = time.process_time_ns() - provision_start
+ 
+     # A finite commit escrow is an explicit part of the experimental capped policy.
+@@ -1500,7 +1595,11 @@
+         use_hindsight=cfg.use_hindsight,
+         use_occam_gate=cfg.use_occam_gate,
+         allow_meta_queue=cfg.allow_meta_queue,
+-        allow_second_order=cfg.allow_second_order,
++        allow_second_order=cfg.allow_second_order and not cfg.freeze_meta,
++        freeze_meta=cfg.freeze_meta,
++        second_order_mode=cfg.second_order_mode,
++        meta_mutation_depth=cfg.meta_mutation_depth,
++        assay_banks=assay_banks,
+         extra_roots=extra_roots,
+         roots_override=roots_override,
+         verify_vm=cfg.verify_vm,
+@@ -1532,7 +1631,7 @@
+     # All cognitive checkpoint work is charged. On exhaustion the library
+     # transaction is discarded and the already-certified policy survives.
+     checkpoint = None
+-    if cfg.transactional and cfg.use_stitch:
++    if cfg.transactional and (cfg.use_stitch or cfg.meta_stitch_mode!='off'):
+         idle = guarded_library_step(mid_policy, init_lib, dev_corpus=accum_corpus,
+             development_bank=dev_b, validation_bank=val_b, policy_archive=mid_archive,
+             baseline_val_summary=mid_val_summary, config=cfg, use_stitch=False, check=check)
+@@ -1543,7 +1642,7 @@
+             _sync_summary_metadata(mid_val_summary, idle.policy, idle.dual_library),
+             idle.dev_corpus, idle_lineage)
+     if cfg.transactional and current() is not None:
+-        current().phase = "library_commit" if cfg.use_stitch else "policy_commit"
++        current().phase = "library_commit" if cfg.use_stitch or cfg.meta_stitch_mode!='off' else "policy_commit"
+     try:
+         if checkpoint is not None and current() is not None and current().denied:
+             raise BudgetExhausted('skip new library work after prior budget denial')
+@@ -1557,6 +1656,8 @@
+             bridge_bank=bridge_b,
+             policy_archive=mid_archive,
+             baseline_val_summary=mid_val_summary,
++            baseline_dev_summary=mid_dev_summary,
++            assay_banks=assay_banks,
+             config=cfg,
+             check=check,
+         )
+--- a/rsi_r_2/task_families.py
++++ b/rsi_r_2/task_families.py
+@@ -467,3 +467,26 @@
+     if any(t['id'] in ids or tuple(t['expected']) in truth for t in bridge):
+         raise ValueError('val_bridge contamination')
+     return tuple(bridge)
++
++
++def provision_g2_inner_banks(seed, generation, outer_banks, outer_bridge, *, family='modular', max_depth=3, contract='hybrid'):
++    """External provisioner: full truth tables used only to exclude collisions.
++
++    Returns new training/validation/bridge tasks; never return outer holdouts
++    to a learner. Call before entering the metered decision scope.
++    """
++    required = ('development','validation','held','transfer')
++    outer = tuple(t for name in required for t in outer_banks[name]) + tuple(outer_bridge)
++    excluded = [t['expected'] for t in outer]
++    seen_ids = {t['id'] for t in outer}
++    salt = f'g2_meta_inner_v1:{seed}:{generation}'
++    result = []
++    for label,width in (('dev',3),('val',3),('bridge',4)):
++        bank = make_bank(f'{salt}:{label}', 2, width, excluded=excluded,
++                         family=family, max_depth=max_depth, contract=contract)
++        if any(t['id'] in seen_ids for t in bank):
++            raise ValueError('inner bank ID collision')
++        seen_ids.update(t['id'] for t in bank)
++        excluded.extend(t['expected'] for t in bank)
++        result.append(tuple(bank))
++    return tuple(result)
+--- a/rsi_r_2/tests/test_3_3_1_task_eval.py
++++ b/rsi_r_2/tests/test_3_3_1_task_eval.py
+@@ -20,7 +20,7 @@
+ 
+ class Step3Subpoint3Part1TaskEvalTests(unittest.TestCase):
+     def test_portability_clean_layer_imports_and_zero_penalty_constants(self):
+-        layer_tasks = {
++        layer_tasks = {'contextual_memory', 
+             'core', 'circuit', 'task_families', 'reachability',
+             'search', 'policy', 'stitch', 'resource_meter',
+         }
+--- a/rsi_r_2/tests/test_3_3_3a_audit_eval.py
++++ b/rsi_r_2/tests/test_3_3_3a_audit_eval.py
+@@ -21,7 +21,7 @@
+ 
+ class Step3Subpoint3Part3aAuditEvalTests(unittest.TestCase):
+     def test_portability_and_strict_layer_hygiene(self):
+-        layer_tasks = {
++        layer_tasks = {'contextual_memory', 
+             'core', 'circuit', 'task_families', 'reachability',
+             'search', 'policy', 'stitch', 'resource_meter',
+         }
+--- a/rsi_r_2/tests/test_4_2_meta_search.py
++++ b/rsi_r_2/tests/test_4_2_meta_search.py
+@@ -23,7 +23,7 @@
+ 
+ class Step4Subpoint2MetaSearchTests(unittest.TestCase):
+     def test_portability_and_acyclic_point_4_2_architecture(self):
+-        expected_meta_search_deps = {
++        expected_meta_search_deps = {'productivity_assay', 
+             'resource_meter', 'core', 'meta_cegar', 'task_families', 'search',
+             'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection',
+         }
+--- a/rsi_r_2/tests/test_4_3_1c3a_holdout_banks.py
++++ b/rsi_r_2/tests/test_4_3_1c3a_holdout_banks.py
+@@ -24,7 +24,7 @@
+ 
+ class Step4Subpoint3Part1c3aHoldoutBanksTests(unittest.TestCase):
+     def test_portability_and_acyclic_point_4_3_1c3a_architecture(self):
+-        expected_rsi_deps = {
++        expected_rsi_deps = {'productivity_assay', 
+             'core', 'meta_cegar', 'task_families', 'circuit',
+             'policy', 'stitch', 'tasks', 'meta_search', 'resource_meter',
+         }
+--- a/rsi_r_2/tests/test_4_3_1c3b_holdout_wiring.py
++++ b/rsi_r_2/tests/test_4_3_1c3b_holdout_wiring.py
+@@ -35,7 +35,7 @@
+ 
+ class Step4Subpoint3Part1c3bHoldoutWiringTests(unittest.TestCase):
+     def test_portability_and_acyclic_point_4_3_1c3b_architecture(self):
+-        expected_rsi_deps = {
++        expected_rsi_deps = {'productivity_assay', 
+             'core', 'meta_cegar', 'task_families', 'circuit',
+             'policy', 'stitch', 'tasks', 'meta_search', 'resource_meter',
+         }
+--- a/rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py
++++ b/rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py
+@@ -50,11 +50,11 @@
+     'hindsight.py': {
+         'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks',
+     },
+-    'meta_search.py': {
++    'meta_search.py': {'productivity_assay', 
+         'resource_meter', 'core', 'meta_cegar', 'task_families', 'search',
+         'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection',
+     },
+-    'rsi.py': {'resource_meter', 
++    'rsi.py': {'productivity_assay', 'resource_meter', 
+         'core', 'meta_cegar', 'task_families', 'circuit',
+         'policy', 'stitch', 'tasks', 'meta_search',
+     },
+--- a/rsi_r_2/tests/test_4_3_2b_trajectory_digest.py
++++ b/rsi_r_2/tests/test_4_3_2b_trajectory_digest.py
+@@ -57,15 +57,15 @@
+     'hindsight.py': {
+         'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks',
+     },
+-    'meta_search.py': {
++    'meta_search.py': {'productivity_assay', 
+         'resource_meter', 'core', 'meta_cegar', 'task_families', 'search',
+         'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection',
+     },
+-    'rsi.py': {'resource_meter', 
++    'rsi.py': {'productivity_assay', 'resource_meter', 
+         'core', 'meta_cegar', 'task_families', 'circuit',
+         'policy', 'stitch', 'tasks', 'meta_search',
+     },
+-    'campaign.py': {'resource_meter', 
++    'campaign.py': {'productivity_assay', 'resource_meter', 
+         'core', 'baselines', 'policy', 'stitch', 'tasks', 'rsi',
+     },
+ }
+--- a/rsi_r_2/tests/test_4_3_2c_run_campaign.py
++++ b/rsi_r_2/tests/test_4_3_2c_run_campaign.py
+@@ -32,9 +32,9 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+-    'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+-    'campaign.py': {'resource_meter', 'core', 'baselines', 'policy', 'stitch', 'tasks', 'rsi'},
++    'meta_search.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'rsi.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
++    'campaign.py': {'productivity_assay', 'resource_meter', 'core', 'baselines', 'policy', 'stitch', 'tasks', 'rsi'},
+ }
+ 
+ 
+--- a/rsi_r_2/tests/test_4_3_3a_generation_audit.py
++++ b/rsi_r_2/tests/test_4_3_3a_generation_audit.py
+@@ -28,9 +28,9 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+-    'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+-    'campaign.py': {'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
++    'meta_search.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'rsi.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
++    'campaign.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
+ }
+ 
+ 
+--- a/rsi_r_2/tests/test_4_3_3b_campaign_audit.py
++++ b/rsi_r_2/tests/test_4_3_3b_campaign_audit.py
+@@ -27,9 +27,9 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+-    'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+-    'campaign.py': {'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
++    'meta_search.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'rsi.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
++    'campaign.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
+ }
+ 
+ 
+--- a/rsi_r_2/tests/test_4_4_cli_ablation.py
++++ b/rsi_r_2/tests/test_4_4_cli_ablation.py
+@@ -21,7 +21,7 @@
+ 
+ FINAL_23_MODULE_DAG = {
+     'contextual_memory.py': {'algebra', 'core', 'policy', 'resource_meter', 'stitch'},
+-    'productivity_assay.py': {'core', 'policy', 'resource_meter', 'tasks'},
++    'productivity_assay.py': {'stitch', 'core', 'policy', 'resource_meter', 'tasks'},
+     'phase_law.py': set(),
+     'resource_meter.py': set(),
+     'meta_frontier.py': set(), 'meta_selection.py': set(),
+@@ -33,9 +33,9 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+-    'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+-    'campaign.py': {'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
++    'meta_search.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'rsi.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
++    'campaign.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
+     'cli.py': {'policy', 'stitch', 'rsi', 'campaign'},
+     '__main__.py': {'cli'},
+ }
+--- a/rsi_r_2/tests/test_4_4a_ablation_matrix.py
++++ b/rsi_r_2/tests/test_4_4a_ablation_matrix.py
+@@ -30,9 +30,9 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+-    'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+-    'campaign.py': {'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
++    'meta_search.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'rsi.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
++    'campaign.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
+     'cli.py': {'policy', 'stitch', 'rsi', 'campaign'},
+ }
+ 
+--- a/rsi_r_2/tests/test_4_4b_cli_commands.py
++++ b/rsi_r_2/tests/test_4_4b_cli_commands.py
+@@ -31,9 +31,9 @@
+     'stitch.py': {'resource_meter', 'vm', 'core', 'qf_lia', 'algebra', 'meta_cegar', 'circuit', 'task_families', 'reachability', 'search', 'policy'},
+     'tasks.py': {'resource_meter', 'core', 'circuit', 'task_families', 'reachability', 'search', 'policy', 'stitch', 'contextual_memory'},
+     'hindsight.py': {'core', 'qf_lia', 'probe_bank', 'policy', 'stitch', 'tasks'},
+-    'meta_search.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
+-    'rsi.py': {'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
+-    'campaign.py': {'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
++    'meta_search.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'search', 'policy', 'stitch', 'tasks', 'hindsight', 'meta_frontier', 'meta_selection'},
++    'rsi.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'task_families', 'circuit', 'policy', 'stitch', 'tasks', 'meta_search'},
++    'campaign.py': {'productivity_assay', 'resource_meter', 'core', 'meta_cegar', 'circuit', 'baselines', 'policy', 'stitch', 'tasks', 'meta_search', 'rsi'},
+     'cli.py': {'policy', 'stitch', 'rsi', 'campaign'},
+ }
+ 
+--- a/run_capped_population.py
++++ b/run_capped_population.py
+@@ -13,7 +13,7 @@
+ from policy import ANCESTOR, Policy
+ from stitch import DualLibrary
+ from core import tuples
+-from checkpoint_manager import CheckpointManager, identity, atomic_json, campaign_lock
++from checkpoint_manager import CheckpointManager, identity, atomic_json, campaign_lock, source_identity
+ from campaign import strip_timing_fields
+ from dataclasses import replace
+ WEIGHTS=(576,373,635)
+@@ -26,6 +26,8 @@
+  'F_escape':dict(use_stitch=False,ablation_name='no_stitch',meta_frontier='slots_e1',meta_selection='batch',gate_mode='pareto_u',use_val_bridge=True,escape_mode='heuristic_v1'),
+  'F_bridge_stitch':dict(use_stitch=True,meta_frontier='slots_e1',meta_selection='batch',gate_mode='pareto_u',use_val_bridge=True,stitch_guard_mode='strict_u'),
+ }
++CONFIGS['G2_meta']=dict(CONFIGS['F_escape'],second_order_mode='real_v1',meta_stitch_mode='mabs_real_v1',preserve_policy_occurrences=True,meta_mutation_depth=2)
++CONFIGS['G2_frozen_meta']=dict(CONFIGS['F_escape'],freeze_meta=True)
+ 
+ def sha(x):
+  # Normalize JSON key types before sorting; e.g. numeric trace IDs must hash
+@@ -37,6 +39,27 @@
+  with open(p,'rb') as f:
+   for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+  return h.hexdigest()
++# Population admission requires the complete Phase C certificate for these sources.
++G2_PHASE_C_COMMANDS=(
++ ('-m','unittest','discover','-s','rsi_r_2/tests'),
++ ('diagnostics/test_F0.py',),('diagnostics/test_F1_fast.py',),
++ ('diagnostics/test_checkpoints.py',),('diagnostics/test_F_escape.py',),
++ ('diagnostics/test_G2_A3.py',),('diagnostics/test_v22_shared_diagnostic.py',),
++ ('diagnostics/test_G2_meta_integration.py',),
++ ('diagnostics/verify_G2_off.py','F_bridge'),('diagnostics/verify_G2_off.py','F_escape'),
++)
++G2_PHASE_C_CERT=ROOT/'logs/V22_integration/phaseC_pass.json'
++def g2_validation_identity():
++ paths=sorted([* (ROOT/'rsi_r_2/tests').glob('*.py'),* (ROOT/'diagnostics').glob('*.py')])
++ return dict(sources=source_identity(),tests={str(p.relative_to(ROOT)):file_sha(p) for p in paths},
++             commands=[list(c) for c in G2_PHASE_C_COMMANDS],python=list(sys.version_info[:3]))
++def require_g2_phase_c():
++ if not G2_PHASE_C_CERT.is_file():raise ValueError('G2 population blocked: Phase C certificate missing')
++ cert=json.loads(G2_PHASE_C_CERT.read_text())
++ if cert.get('status')!='pass' or cert.get('identity')!=g2_validation_identity():raise ValueError('G2 population blocked: Phase C certificate stale or invalid')
++ if len(cert.get('runs',[]))!=len(G2_PHASE_C_COMMANDS) or any(x.get('exit')!=0 for x in cert['runs']):raise ValueError('G2 population blocked: incomplete Phase C')
++ if cert.get('dag',{}).get('acyclic') is not True:raise ValueError('G2 population blocked: architecture not verified')
++
+ def state(policy,lib,archive,corpus,*,escape_mode='off',escape_tried_sigs=()):
+  return dict(policy=policy.record(),library=lib.record(),archive=[p.record() for p in archive],corpus=list(corpus),
+              **({'escape_tried_sigs':list(escape_tried_sigs)} if escape_mode!='off' else {}))
+@@ -91,7 +114,9 @@
+     with scope(led):
+      result=evolve_generation(g,pol,config=cfg,dual_library=lib,policy_archive=archive,dev_corpus=corpus,evaluate_holdout=True,escape_tried_sigs=tried)
+     record=result.record();pol,lib,archive,corpus,lin=result.policy,result.dual_library,result.policy_archive,result.dev_corpus,result.lineage_entry
+-    if cfg.escape_mode!='off':tried=tuple(record['meta_search']['escape_telemetry']['tried_sigs_after'])
++    if cfg.escape_mode!='off':
++     tried=tuple(record['meta_search']['escape_telemetry']['tried_sigs_after'])
++     if cfg.meta_stitch_mode!='off' and record['library_step']['admitted_meta']:tried=()
+     st=state(pol,lib,archive,corpus,escape_mode=cfg.escape_mode,escape_tried_sigs=tried)
+     if led.denied:status='truncated_completed'
+    except BudgetExhausted:
+@@ -162,6 +187,7 @@
+    if row['record'] is not None:
+     tel=row['record']['meta_search']['escape_telemetry'];assert tel['tried_sigs_before']==tried
+     tried=tel['tried_sigs_after']
++    if cfg.meta_stitch_mode!='off' and row['record']['library_step']['admitted_meta']:tried=[]
+    assert row['state']['escape_tried_sigs']==tried
+   if closed:assert row['status']=='campaign_exhausted' and b['U']==0 and row['record'] is None
+   if row['status']=='commit_failure':failures+=1
+@@ -173,6 +199,7 @@
+ 
+ def work(job,max_generations=None):
+  out,arm,seed=job;d=Path(out)/arm/str(seed)
++ if arm in ('G2_meta','G2_frozen_meta'):require_g2_phase_c()
+  with campaign_lock(d):
+   return _work_locked(d,arm,seed,max_generations)
+ 
+@@ -227,6 +254,7 @@
+   atomic_json(reuse_path,list(merged.values()))
+  print(json.dumps(dict(new_campaigns=len(jobs),jobs=[dict(arm=v,seed=s) for _,v,s in jobs])),flush=True)
+  if a.plan_only:return
++ if any(v in ('G2_meta','G2_frozen_meta') for v in a.variants):require_g2_phase_c()
+  with concurrent.futures.ProcessPoolExecutor(max_workers=a.workers) as pool:
+   for f in concurrent.futures.as_completed([pool.submit(work,j,a.max_generations_per_job) for j in jobs]):print(*f.result(),flush=True)
+ if __name__=='__main__':main()
+--- /dev/null
++++ b/diagnostics/test_G2_meta_components.py
+@@ -0,0 +1,100 @@
++#!/usr/bin/env python3
++"""Directed V22 contracts, not the full Phase C integration suite."""
++import gzip,json,sys,unittest
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
++from core import C,V
++from policy import Policy
++from stitch import DualLibrary,MetaPrimitive,audit_dual_library,policy_helper_semantics
++from task_families import banks,make_val_bridge,provision_g2_inner_banks,make_bank
++from productivity_assay import (compose_mechanism_executable,executable_meta_closure,shareable_object_reference,
++    real_v1_skip_reason,run_meta_productivity_assay_shared)
++from meta_search import evolve_policy
++from meta_selection import select_winner
++from resource_meter import Ledger,scope,KINDS
++from campaign import strip_timing_fields
++W=(576,373,635)
++class Contracts(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        st=json.load(gzip.open(ROOT/'results_F_escape/F_escape/60332/campaign.json.gz','rt'))['transitions'][-1]['state']
++        cls.snapshot=Policy.from_record(st['policy']);cls.lib=DualLibrary.from_record(st['library'])
++        a,b=V('a'),V('b');body=C('p_ifpos',C('p_sub',a,b),C('p_sub',a,b),0)
++        _,red=policy_helper_semantics(('a','b'),body);assert not red
++        cls.mlib=DualLibrary(meta_primitives=(MetaPrimitive('mabs_0',('a','b'),body,2,6),))
++        audit_dual_library(cls.mlib.record())
++    def test_reference_namespace_and_closure(self):
++        macro=C('mabs_0',V('cost'),V('matched'))
++        c=Policy(*self.snapshot.components[:5],macro,extra_ops=self.mlib.meta_extra_ops)
++        out=compose_mechanism_executable(self.snapshot,c,self.mlib)
++        self.assertEqual(out.meta_queue,macro);self.assertEqual(out.extra_ops,self.mlib.meta_extra_ops)
++        self.assertTrue(shareable_object_reference(self.snapshot,out,self.lib,self.mlib))
++        a=Policy(macro,0,0,0,0,V('cost'),extra_ops=self.mlib.meta_extra_ops)
++        changed=DualLibrary(meta_primitives=(MetaPrimitive('mabs_0',('a','b'),C('p_add',V('a'),V('b')),2,6),))
++        b=changed.bind_policy(a)
++        self.assertFalse(shareable_object_reference(a,b,self.mlib,changed))
++        self.assertTrue(executable_meta_closure(a.object_components,a.extra_ops))
++        with self.assertRaises(ValueError):compose_mechanism_executable(self.snapshot,c,changed)
++    def test_generation_banks(self):
++        previous=set()
++        for seed,g in ((60332,0),(60332,4),(60348,19)):
++            outer=banks(seed,g,6,3);bridge=make_val_bridge(seed,6,3)
++            inner=provision_g2_inner_banks(seed,g,outer,bridge)
++            self.assertEqual(tuple(map(len,inner)),(2,2,2))
++            forbidden=[t for b in outer.values() for t in b]+list(bridge)
++            ids={t['id'] for t in forbidden};truth={tuple(t['expected']) for t in forbidden}
++            for b in inner:
++                for t in b:
++                    self.assertNotIn(t['id'],ids);self.assertNotIn(tuple(t['expected']),truth)
++                    ids.add(t['id']);truth.add(tuple(t['expected']))
++                    self.assertNotIn(t['id'],previous);previous.add(t['id'])
++            self.assertEqual(inner,provision_g2_inner_banks(seed,g,outer,bridge))
++    def test_guard_zero_charge(self):
++        with scope(Ledger(W)) as l:
++            self.assertEqual(real_v1_skip_reason({'consistent':0},(5,)),'real_v1:skipped_zero_dev_coverage')
++            self.assertEqual(real_v1_skip_reason({'consistent':2},(3,)),'real_v1:inactive_library_slot')
++            self.assertIsNone(real_v1_skip_reason({'consistent':2},(3,5)))
++        self.assertEqual(l.spent,0)
++    def test_new_ranking_no_fixture(self):
++        def item(c,delta,u,n):return dict(accepted=True,delta={'kind':'meta_only'},policy={'nodes':n},real_v1_assay={'comparison':dict(cand_consistent=c,delta_U=delta,cand_U=u)})
++        m=[item(1,-100,100,2),item(2,-10,200,5),item(2,-20,210,6)]
++        self.assertEqual(select_winner(m,True,second_order_mode='real_v1'),2)
++        o=dict(accepted=True,delta={'kind':'object_only'},val_comparison=dict(cand_consistent=1,cand_expansions=1,delta_common_dag_gates=0,delta_common_compressed_nodes=0))
++        self.assertEqual(select_winner(m+[o],False,second_order_mode='real_v1'),3)
++    def test_macro_real_assay(self):
++        seed=60332;b=banks(seed,0,6,3);outer=make_val_bridge(seed,6,3)
++        ex=[t['expected'] for k in ('development','validation','held') for t in b[k]]
++        train=make_bank(f'G2_A2_inner_v1:{seed}:train',3,3,excluded=ex)
++        val=make_bank(f'G2_A2_inner_v1:{seed}:val',3,3,excluded=ex+[t['expected'] for t in train])
++        bridge=make_bank(f'G2_A2_inner_v1:{seed}:bridge',3,4,excluded=[t['expected'] for t in tuple(b['transfer'])+outer])
++        train,val,bridge=train[:2],val[:2],bridge[:2]
++        macro=C('mabs_0',V('cost'),V('matched'))
++        cand=Policy(*self.snapshot.components[:5],macro,extra_ops=self.mlib.meta_extra_ops)
++        with scope(Ledger(W,1_200_000_000)) as l:
++            r=run_meta_productivity_assay_shared(self.snapshot,self.snapshot,cand,self.lib,train,val,bridge,learner=evolve_policy,candidate_lib=self.mlib)
++        self.assertEqual(r['parent_U'],l.spent);self.assertEqual(r['reference_mode'],'shared');self.assertEqual(len(r['arms']),2)
++        self.assertEqual(r['arms'][1]['initial_policy']['meta_queue'],macro)
++        self.assertEqual(r['arms'][1]['final_policy']['meta_queue'],macro)
++        self.assertEqual(r['arms'][1]['initial_policy']['extra_ops'][0]['name'],'mabs_0')
++        for k in KINDS+('U',):self.assertEqual(r['parent_cost'][k],r['shared'][k]+sum(a['learning'][k]+a['bridge_cost'][k] for a in r['arms']))
++        (ROOT/'logs/V22_integration/macro_assay.json').write_text(json.dumps(strip_timing_fields(r),indent=2))
++    def test_real_route_and_freeze(self):
++        outer=banks(60332,4,6,3);outer_bridge=make_val_bridge(60332,6,3)
++        inner=provision_g2_inner_banks(60332,4,outer,outer_bridge)
++        mq=V('bound') if self.snapshot.meta_queue!=V('bound') else V('cost')
++        cand=Policy(*self.snapshot.components[:5],mq,extra_ops=self.lib.meta_extra_ops)
++        kw=dict(dual_library=self.lib,roots_override=(cand.body,),meta_budget=20,meta_limit=24,max_evals=2,
++                task_budget=150,anytime_refine_budget=40,meta_frontier='slots_e1',meta_selection='batch',transactional=True,gate_mode='pareto_u')
++        dev,val=outer['development'][:2],outer['validation'][:2]
++        with scope(Ledger(W,6_500_000_000)):
++            a=evolve_policy(self.snapshot,dev,val,second_order_mode='real_v1',assay_banks=inner,**kw)
++        rec=a.record();self.assertTrue(rec['evaluated_candidates']);self.assertTrue(all(e['second_order_assay'] is None for e in rec['evaluated_candidates']))
++        self.assertTrue(any('real_v1_assay' in e for e in rec['evaluated_candidates']))
++        (ROOT/'logs/V22_integration/real_route.json').write_text(json.dumps(strip_timing_fields(rec),indent=2))
++        joint=Policy(V('undecided') if self.snapshot.queue!=V('undecided') else V('cost'),*cand.components[1:],extra_ops=self.lib.meta_extra_ops)
++        kw['roots_override']=(cand.body,joint.body)
++        with scope(Ledger(W,6_500_000_000)):
++            f=evolve_policy(self.snapshot,dev,val,freeze_meta=True,allow_second_order=False,**kw)
++        self.assertFalse(f.evaluated_candidates);self.assertEqual(f.promoted.meta_components,self.snapshot.meta_components)
++        self.assertTrue(any(e['reason']=='frozen_meta' for e in f.search_stats['candidate_diagnostics']['filter_decisions']))
++if __name__=='__main__':unittest.main(verbosity=2)
+--- /dev/null
++++ b/diagnostics/test_G2_meta_integration.py
+@@ -0,0 +1,49 @@
++#!/usr/bin/env python3
++"""V22 integration gate. Real directed experiments and negative controls."""
++import copy, json, os, subprocess, tempfile, unittest
++from test_G2_meta_components import Contracts, ROOT, W
++from run_capped_population import CONFIGS, RSIConfig, run_capped, GEN_LIMIT, CAM_LIMIT, VERSION, WEIGHTS, sha, semantic_digest
++from checkpoint_manager import CheckpointManager, identity
++from replay_checkpoints import logical
++from campaign import run_campaign, audit_campaign, audit_generation
++from pathlib import Path
++import sys
++
++def short_cfg(arm='G2_meta'):
++    return RSIConfig(seed=60332,generations=2,bank_size=2,task_budget=100,transfer_budget=150,meta_budget=20,max_evals=2,transactional=True,**CONFIGS[arm])
++
++class Integration(unittest.TestCase):
++    def test_population_config_and_frozen_campaign(self):
++        for arm in ('F_bridge','F_escape'):
++            r=short_cfg(arm).record()
++            self.assertTrue(all(k not in r for k in ('second_order_mode','freeze_meta','meta_stitch_mode','preserve_policy_occurrences','meta_mutation_depth')))
++        for arm in ('G2_meta','G2_frozen_meta'):
++            cfg=short_cfg(arm)
++            c=run_campaign(cfg,include_baselines=False,meter_resources=True,meter_weights=W,generation_u_limit=GEN_LIMIT)
++            audit_campaign(c,require_baselines=False)
++        from dataclasses import replace
++        with self.assertRaises(ValueError):replace(short_cfg('G2_meta'),freeze_meta=True)
++    def test_cold_audit_and_tampering(self):
++        r=json.loads((ROOT/'logs/V22_integration/evolved_generation.json').read_text())
++        audit_generation(r)
++        candidates=r['meta_search']['evaluated_candidates'];i=next(i for i,e in enumerate(candidates) if e.get('real_v1_assay',{}).get('assay_complete'))
++        for fault in ('false_complete','over_limit','false_promotion'):
++            x=copy.deepcopy(r);e=x['meta_search']['evaluated_candidates'][i];a=e['real_v1_assay']
++            if fault=='false_complete':a['assay_complete']=False
++            if fault=='over_limit':a['shared']['U']=190_000_001
++            if fault=='false_promotion':a['assay_complete']=False;e['accepted']=True
++            with self.assertRaises((ValueError,AssertionError)):audit_generation(x)
++    def test_G2_checkpoint_resume(self):
++        c=short_cfg();full=run_capped(c)
++        with tempfile.TemporaryDirectory() as d:
++            p=Path(d)/'state.sqlite3';m=CheckpointManager(p,identity(c,GEN_LIMIT,CAM_LIMIT,VERSION,WEIGHTS))
++            script="""import sys;sys.path[:0]=['.','rsi_r_2','diagnostics'];from test_G2_meta_integration import *; c=short_cfg();m=CheckpointManager(Path(sys.argv[1]),identity(c,GEN_LIMIT,CAM_LIMIT,VERSION,WEIGHTS));r=run_capped(c,checkpoint=m,max_generations=1);print(len(r['transitions']))"""
++            for i in (1,2):
++                proc=subprocess.run([sys.executable,'-B','-c',script,str(p)],cwd=ROOT,env={**os.environ,'PYTHONHASHSEED':str(i)},capture_output=True,text=True,check=True)
++                self.assertEqual(proc.stdout.strip(),str(i))
++            restored=m.load();restored['semantic_digest']=semantic_digest(restored)
++            self.assertEqual(sha(logical(full)),sha(logical(restored)))
++            self.assertEqual(full['semantic_digest'],restored['semantic_digest'])
++            for arm in ('F_escape','G2_frozen_meta'):
++                with self.assertRaises(ValueError):CheckpointManager(p,identity(short_cfg(arm),GEN_LIMIT,CAM_LIMIT,VERSION,WEIGHTS)).load()
++if __name__=='__main__':unittest.main(verbosity=2)
+--- /dev/null
++++ b/diagnostics/validate_G2_phaseC.py
+@@ -0,0 +1,28 @@
++#!/usr/bin/env python3
++"""One sequential Phase C invocation; fail closed, bind certificate to sources/tests."""
++import json,sys,subprocess,time
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
++from run_capped_population import G2_PHASE_C_COMMANDS,G2_PHASE_C_CERT,g2_validation_identity,file_sha
++from checkpoint_manager import atomic_json
++from cli import verify_package_architecture
++
++def main():
++    if not __debug__:raise ValueError('assertions required')
++    G2_PHASE_C_CERT.unlink(missing_ok=True)
++    directory=G2_PHASE_C_CERT.parent/'phaseC';directory.mkdir(parents=True,exist_ok=True)
++    before=g2_validation_identity();runs=[]
++    for i,cmd in enumerate(G2_PHASE_C_COMMANDS):
++        log=directory/f'{i+1:02d}.log';start=time.monotonic()
++        print('START',i+1,*cmd,flush=True)
++        with log.open('wb') as f: r=subprocess.run([sys.executable,'-B',*cmd],cwd=ROOT,stdout=f,stderr=subprocess.STDOUT)
++        entry=dict(command=list(cmd),exit=r.returncode,elapsed_s=round(time.monotonic()-start,3),log=str(log.relative_to(ROOT)),sha256=file_sha(log));runs.append(entry)
++        atomic_json(directory/'status.json',dict(runs=runs,status='failed' if r.returncode else 'running'))
++        print('END',i+1,r.returncode,entry['elapsed_s'],flush=True)
++        if r.returncode:return r.returncode
++    dag=verify_package_architecture()
++    if before!=g2_validation_identity():raise ValueError('source/test identity changed during Phase C')
++    result=dict(status='pass',identity=before,runs=runs,dag=dag)
++    atomic_json(G2_PHASE_C_CERT,result);atomic_json(directory/'status.json',dict(runs=runs,status='pass',dag=dag))
++    print('PHASE_C_PASS',flush=True);return 0
++if __name__=='__main__':sys.exit(main())
+--- /dev/null
++++ b/postprocessing_G2/analyze_access_G2.py
+@@ -0,0 +1,41 @@
++#!/usr/bin/env python3
++"""Access diagnostics by syntactic slot delta, with no learner or semantic re-evaluation."""
++import argparse,collections,gzip,json
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++
++def group(body,inc):
++    if not isinstance(body,list) or body[:2]!=['call','policy_bundle'] or len(body)!=8:return 'unknown'
++    slots=[i for i in range(6) if body[i+2]!=inc[i+2]]
++    if not slots:return 'identical_syntax'
++    m=any(i>=3 for i in slots);o=any(i<3 for i in slots)
++    if not m:return 'object_only_syntax'
++    if o:return 'joint_syntax'
++    return 'library_only_syntax' if slots==[3] else 'active_meta_only_syntax'
++
++def analyze(pop):
++    result={}
++    for arm in ('G2_meta','G2_frozen_meta'):
++        f=collections.defaultdict(collections.Counter);d=collections.defaultdict(collections.Counter);p=collections.defaultdict(collections.Counter);unique=collections.defaultdict(set);n=0;g=0
++        for seed in range(60332,60352):
++            q=pop/arm/str(seed);a=q/'campaign.json.gz'
++            if not (a.exists() and (q/'summary.json').exists()):continue
++            r=json.load(gzip.open(a,'rt'));n+=1
++            for tr in r['transitions']:
++                rec=tr['record']
++                if rec is None:continue
++                g+=1;sr=rec['meta_search'];diag=sr['search_stats']['candidate_diagnostics'];inc=sr['incumbent']['body']
++                for x in diag['filter_decisions']:
++                    k=group(x['body'],inc);f[k]['events']+=1;f[k]['passed']+=bool(x['passed']);f[k]['reason:'+x['reason']]+=1
++                for x in diag['dispositions']:
++                    k=group(x['body'],inc);d[k]['events']+=1;d[k]['evaluated']+=bool(x['evaluated']);d[k]['accepted']+=bool(x['accepted']);d[k]['selected']+=bool(x['selected']);d[k]['reason:'+x['reason']]+=1
++                    if x['evaluated'] and k in ('active_meta_only_syntax','joint_syntax'):unique[k].add(json.dumps(x['body'][5:],sort_keys=True))
++                b=sr['search_stats']['batch_selection'];plan={x['index']:x for x in b['plan']};finished=b.get('completed_indices',b['planned'])
++                for idx in b['planned']:
++                    v=plan.get(idx);k=v['kind'] if v else 'escape';p[k]['planned']+=1;p[k]['completed']+=idx in finished
++        result[arm]=dict(completed_campaigns=n,nonnull_generations=g,filter_events={k:dict(v) for k,v in sorted(f.items())},dispositions={k:dict(v) for k,v in sorted(d.items())},batch_plan_by_semantic_kind={k:dict(v) for k,v in sorted(p.items())},distinct_evaluated_meta_AST={k:len(v) for k,v in unique.items()})
++    return dict(note='Filter and disposition counts are events, not unique policies. Syntactic slot differences are not CEGAR equivalence classes. Batch plan uses recorded semantic kind.',arms=result)
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('--population',type=Path,default=ROOT/'results_G2_meta');p.add_argument('--out',type=Path);a=p.parse_args();r=analyze(a.population);s=json.dumps(r,indent=2)
++    if a.out:a.out.write_text(s+'\n')
++    else:print(s)
+--- /dev/null
++++ b/postprocessing_G2/analyze_assay_sensitivity.py
+@@ -0,0 +1,59 @@
++#!/usr/bin/env python3
++"""Read-only actual-assay diagnostics; never counts incomplete population as Gate 2."""
++import argparse,collections,gzip,json,sys
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
++from run_capped_population import file_sha,verify_campaign
++from policy import Policy
++from stitch import DualLibrary
++
++def analyze(pop):
++    out=[];counts=collections.Counter();by_kind=collections.defaultdict(collections.Counter);per_seed=[]
++    for seed in range(60332,60352):
++        d=pop/'G2_meta'/str(seed);p=d/'campaign.json.gz';s=d/'summary.json'
++        if not (p.exists() and s.exists()):continue
++        r=json.load(gzip.open(p,'rt'));assert json.loads(s.read_text())['archive_sha256']==file_sha(p);verify_campaign(r)
++        seen=set();seen_complete=set();sd=collections.Counter()
++        for tr in r['transitions']:
++            rec=tr['record'];counts['transitions']+=1
++            if rec is None:counts['null_transitions']+=1;continue
++            counts['nonnull_transitions']+=1
++            sr=rec['meta_search'];ls=rec['library_step'];tel=ls['stitch_telemetry'];b=sr.get('search_stats',{}).get('batch_selection',{})
++            if b.get('budget_exhausted'):counts['outer_batch_truncated']+=1
++            if tel.get('budget_rollback'):counts['library_rollback']+=1
++            if tel.get('meta_candidates'):counts['meta_stitch_candidate_generations']+=1;counts['meta_stitch_candidates']+=len(tel['meta_candidates'])
++            entries=[]
++            for i,e in enumerate(sr['evaluated_candidates']):
++                k=e['delta']['kind'];counts['evaluated_'+k]+=1
++                if k in ('meta_only','joint'):counts['meta_related_evaluated']+=1
++                a=e.get('real_v1_assay')
++                if a is None:continue
++                slots=tuple(e['delta']['changed_slots']);label=','.join(str(x) for x in slots if x>=3)
++                pol=Policy.from_record(e['policy']);sig=json.dumps(pol.meta_components,sort_keys=True)
++                entries.append((a,label,k,sig,bool(e.get('selected') and e['accepted']),i))
++            a=tel.get('real_v1_assay')
++            if a is not None:entries.append((a,'mabs','mabs',json.dumps(tel['trial_library'],sort_keys=True),bool(ls['admitted_meta']),None))
++            for a,label,k,sig,won,i in entries:
++                c=by_kind[label];counts['assay_records']+=1;c['assay_records']+=1;sd['assay_records']+=1;seen.add(sig)
++                for ctr in (counts,c,sd):
++                    ctr[a['reason']]+=1;ctr['assay_U']+=a['parent_U'];ctr['complete']+=bool(a['assay_complete']);ctr['informative']+=bool(a['informative']);ctr['accepted']+=bool(a['accepted']);ctr['promotions']+=won
++                if a['assay_complete']:seen_complete.add(sig)
++                if not a.get('arms'):continue
++                A,E=a['arms'];obj_ref=Policy.from_record(A['final_policy']).object_components;obj_cand=Policy.from_record(E['final_policy']).object_components
++                different=obj_ref!=obj_cand
++                for ctr in (counts,c,sd):
++                    ctr['both_arms_started']+=1;ctr['different_final_object_AST']+=different;ctr['different_inner_learning_U']+=A['learning']['U']!=E['learning']['U'];ctr['different_candidate_counts']+=A['evaluated_candidates']!=E['evaluated_candidates'];ctr['different_learning_promotion']+=A['promoted']!=E['promoted']
++                    ctr['learning_ref_U']+=A['learning']['U'];ctr['learning_candidate_U']+=E['learning']['U']
++                    ctr['ref_inner_promoted']+=bool(A['promoted']);ctr['candidate_inner_promoted']+=bool(E['promoted']);ctr['candidate_learning_U_lower']+=E['learning']['U']<A['learning']['U'];ctr['candidate_learning_U_higher']+=E['learning']['U']>A['learning']['U'];ctr['candidate_learning_U_equal']+=E['learning']['U']==A['learning']['U'];ctr['candidate_learning_saving_U_net']+=A['learning']['U']-E['learning']['U']
++                if a['assay_complete']:
++                    cr,cc=A['bridge_obs']['consistent'],E['bridge_obs']['consistent'];ur,uc=A['bridge_cost']['U'],E['bridge_cost']['U']
++                    for ctr in (counts,c,sd):
++                        ctr['complete_same_bridge']+=(cr,ur)==(cc,uc);ctr['complete_same_final_object_AST']+=not different;ctr['complete_diff_bridge']+=(cr,ur)!=(cc,uc);ctr['complete_candidate_U_lower']+=uc<ur;ctr['complete_candidate_coverage_higher']+=cc>cr
++                else:cr=cc=ur=uc=None
++                out.append(dict(seed=seed,generation=tr['generation'],evaluation_index=i,kind=k,meta_slots=label,reason=a['reason'],complete=a['assay_complete'],informative=a['informative'],promoted=won,parent_U=a['parent_U'],same_final_object_AST=not different,ref_learning_U=A['learning']['U'],cand_learning_U=E['learning']['U'],ref_inner_candidates=A['evaluated_candidates'],cand_inner_candidates=E['evaluated_candidates'],ref_bridge_consistent=cr,cand_bridge_consistent=cc,ref_bridge_U=ur,cand_bridge_U=uc))
++        per_seed.append(dict(seed=seed,distinct_meta_repr=len(seen),distinct_complete_meta_repr=len(seen_complete),counts=dict(sd)))
++    return dict(completed_seeds=len(per_seed),counts=dict(counts),by_meta_slots={k:dict(v) for k,v in sorted(by_kind.items())},per_seed=per_seed,comparisons=out)
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('--population',type=Path,default=ROOT/'results_G2_meta');p.add_argument('--out',type=Path);a=p.parse_args();r=analyze(a.population);s=json.dumps(r,indent=2)
++    if a.out:a.out.write_text(s+'\n')
++    else:print(s)
+--- /dev/null
++++ b/postprocessing_G2/status_G2_meta.py
+@@ -0,0 +1,21 @@
++#!/usr/bin/env python3
++"""Read-only progress, no partial archive enters scientific aggregate."""
++import argparse,json,sqlite3
++from contextlib import closing
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++p=argparse.ArgumentParser();p.add_argument('--population',type=Path,default=ROOT/'results_G2_meta');a=p.parse_args()
++rows=[]
++for arm in ('G2_meta','G2_frozen_meta'):
++    for seed in range(60332,60352):
++        q=a.population/arm/str(seed);db=q/'checkpoint.sqlite3'
++        if (q/'campaign.json.gz').exists() and (q/'summary.json').exists():n=20;s='published'
++        elif (q/'campaign.json.gz').exists():n=20;s='awaiting_summary'
++        elif db.exists():
++            try:
++                with closing(sqlite3.connect(db.resolve().as_uri()+'?mode=ro',uri=True,timeout=.25)) as con:n=con.execute('SELECT COUNT(*) FROM generations').fetchone()[0]
++                s='checkpoint'
++            except sqlite3.Error:n=None;s='busy_or_unreadable'
++        else:n=0;s='not_started'
++        rows.append(dict(arm=arm,seed=seed,generations=n,status=s))
++print(json.dumps(dict(published=sum(r['status']=='published' for r in rows),persisted=sum(r['generations'] or 0 for r in rows),rows=rows)))
+--- /dev/null
++++ b/postprocessing_G2/summarize_G2_meta.py
+@@ -0,0 +1,55 @@
++#!/usr/bin/env python3
++"""Read-only population analysis. Incomplete matrices never qualify for Gate 2-Meta."""
++import argparse,gzip,json,sys
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
++from run_capped_population import verify_campaign,file_sha,GEN_LIMIT,CAM_LIMIT,CONFIGS,RSIConfig
++from policy import Policy
++from stitch import DualLibrary
++SEEDS=tuple(range(60332,60352));ARMS=('G2_meta','G2_frozen_meta')
++
++def summarize(base):
++    groups={};missing=[]
++    for arm in ARMS:
++        rows=[]
++        for seed in SEEDS:
++            p=base/arm/str(seed);arc=p/'campaign.json.gz';sm=p/'summary.json'
++            if not (arc.exists() and sm.exists()):missing.append(dict(arm=arm,seed=seed));continue
++            s=json.loads(sm.read_text());r=json.load(gzip.open(arc,'rt'))
++            assert s['archive_sha256']==file_sha(arc) and s['semantic_digest']==r['semantic_digest'];verify_campaign(r)
++            cfg=RSIConfig(seed=seed,generations=20,transactional=True,**CONFIGS[arm]);assert r['config']==cfg.record()
++            assert r['generation_u_limit']==GEN_LIMIT and r['campaign_u_limit']==CAM_LIMIT
++            last=r['transitions'][-1];previous=r['initial_state'];promotions=[];reasons={};variants=set();assays=0;complete=0;informative=0;assay_u=0;mutation_count=0;rollback=0;records=0
++            for tr in r['transitions']:
++                rec=tr['record'];before=Policy.from_record(previous['policy']);after=Policy.from_record(tr['state']['policy']);lib_before=DualLibrary.from_record(previous['library']);lib_after=DualLibrary.from_record(tr['state']['library'])
++                changed=after.meta_components!=before.meta_components or lib_after.meta_primitives!=lib_before.meta_primitives
++                mutation_count+=bool(changed)
++                if rec is not None:
++                    records+=1;sr=rec['meta_search'];ls=rec['library_step'];tel=ls['stitch_telemetry'];rollback+=bool(tel.get('budget_rollback'))
++                    for entry in sr['evaluated_candidates']:
++                        if arm=='G2_frozen_meta':
++                            assert Policy.from_record(entry['policy'],fallback_extra_ops=lib_before.meta_extra_ops).meta_components==before.meta_components
++                        ra=entry.get('real_v1_assay')
++                        if ra is not None:
++                            assays+=1;complete+=ra['assay_complete'];informative+=ra['informative'];assay_u+=ra['parent_U'];reasons[ra['reason']]=reasons.get(ra['reason'],0)+1
++                            variants.add(json.dumps(entry['policy']['body'],sort_keys=True))
++                            assert entry.get('second_order_assay') is None
++                            if entry.get('selected') and entry['accepted']:
++                                assert ra['accepted'] and ra['assay_complete'] and ra['informative'];promotions.append(dict(generation=tr['generation'],kind=entry['delta']['kind'],assay=ra['comparison']))
++                    ra=tel.get('real_v1_assay')
++                    if ra is not None:
++                        assays+=1;complete+=ra['assay_complete'];informative+=ra['informative'];assay_u+=ra['parent_U'];reasons[ra['reason']]=reasons.get(ra['reason'],0)+1
++                        if ls['admitted_meta']:
++                            assert ra['accepted'] and ra['assay_complete'] and ra['informative'];promotions.append(dict(generation=tr['generation'],kind='mabs',assay=ra['comparison'],names=ls['admitted_meta']))
++                    if arm=='G2_frozen_meta':assert not ls['admitted_meta']
++                previous=tr['state']
++            rows.append(dict(seed=seed,transfer_solved=last['transfer']['solved'],transfer_U=last['transfer']['resource_cost']['U'],held_solved=last['held']['solved'],held_U=last['held']['resource_cost']['U'],learning_U=r['learning_U'],commit_failures=r['hard_commit_failures'],meta_mutations=mutation_count,promotions=promotions,assays=assays,assay_complete=complete,assay_informative=informative,assay_U=assay_u,reasons=reasons,distinct_assayed_policy_bodies=len(variants),library_rollbacks=rollback,nonnull_transitions=records))
++        totals={k:sum(r[k] for r in rows) for k in ('transfer_solved','transfer_U','held_solved','held_U','learning_U','commit_failures','meta_mutations','assays','assay_complete','assay_informative','assay_U','library_rollbacks','nonnull_transitions')};totals['promoted_seeds']=sum(bool(r['promotions']) for r in rows)
++        groups[arm]=dict(completed=len(rows),totals=totals,rows=rows)
++    t=groups['G2_meta']['totals'];f=groups['G2_frozen_meta']['totals'];full=not missing
++    gate=dict(population_complete=full,noninferiority=(t['transfer_solved']>=83 and t['transfer_U']<=11_239_388_593) if full else None,acquisition=(t['promoted_seeds']>=3) if full else None,commit_and_freeze=(t['commit_failures']==f['commit_failures']==f['meta_mutations']==0) if full else None,transplant=None,cold_audit=None,gate_2_meta='NOT_EVALUABLE' if not full else 'PENDING_EXTERNAL_AND_COLD_AUDIT')
++    return dict(groups=groups,missing=missing,gate=gate)
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('--population',type=Path,default=ROOT/'results_G2_meta');p.add_argument('--out',type=Path);a=p.parse_args();r=summarize(a.population);s=json.dumps(r,indent=2)
++    if a.out:a.out.write_text(s+'\n')
++    else:print(s)
+--- /dev/null
++++ b/postprocessing_G2/transplant_G2_meta.py
+@@ -0,0 +1,83 @@
++#!/usr/bin/env python3
++"""External paired causal transplant; refuse overlap rather than silently relax it.
++
++This entry point is not a learner and does not change the population. It uses
++all scheduled outer and inner tables as exclusions. If the width-3 catalog is
++exhausted, the result is NOT_EVALUABLE, not a negative causal effect.
++"""
++import argparse,gzip,json,sys
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT),str(ROOT/'rsi_r_2')]
++from run_capped_population import WEIGHTS,verify_campaign
++from policy import ANCESTOR,Policy
++from stitch import DualLibrary
++from task_families import banks,make_val_bridge,provision_g2_inner_banks,make_bank
++from productivity_assay import compose_mechanism_executable,executable_meta_closure,object_mutation_roots
++from resource_meter import Ledger,scope,BudgetExhausted
++from meta_search import evolve_policy
++from tasks import evaluate,observational_projection
++from core import clear_caches
++from campaign import strip_timing_fields
++LEARN_CAP=850_000_000;BRIDGE_CAP=2_500_000_000
++
++def external_banks(seed,cfg):
++    br=make_val_bridge(seed,cfg['bank_size'],cfg['width'],max_depth=cfg['task_max_depth'],contract=cfg['contract'],family=cfg['family'])
++    seen=list(br)
++    for g in range(20):
++        b=banks(seed,g,cfg['bank_size'],cfg['width'],cfg['task_max_depth'],cfg['contract'],cfg['family'])
++        seen.extend(t for a in b.values() for t in a);seen.extend(t for a in provision_g2_inner_banks(seed,g,b,br,family=cfg['family'],max_depth=cfg['task_max_depth'],contract=cfg['contract']) for t in a)
++    out=[];ids={t['id'] for t in seen};truth={tuple(t['expected']) for t in seen}
++    for label,w,count in (('dev',3,3),('val',3,3),('bridge',4,6)):
++        b=tuple(make_bank(f'g2_meta_transplant_v1:{seed}:{label}',count,w,excluded=truth,family=cfg['family'],max_depth=cfg['task_max_depth'],contract=cfg['contract']))
++        assert all(t['id'] not in ids and tuple(t['expected']) not in truth for t in b)
++        ids.update(t['id'] for t in b);truth.update(tuple(t['expected']) for t in b);out.append(b)
++    return tuple(out)
++
++def arm(snapshot, mechanism, lib, b):
++    # Never inline or silently change executable definitions. The evolved
++    # resolver may reference mabs. If M0 lacks those definitions, a common
++    # executable-only namespace must be specified before interpreting EA.
++    if executable_meta_closure(snapshot.object_components,snapshot.extra_ops)!=executable_meta_closure(snapshot.object_components,lib.meta_extra_ops):
++        raise ValueError('incompatible object executable closure in transplant; no inlining allowed')
++    pol=compose_mechanism_executable(snapshot,mechanism,lib);result=None;obs=None
++    with scope(Ledger(WEIGHTS,LEARN_CAP)) as learn:
++        clear_caches()
++        try:result=evolve_policy(pol,b[0],b[1],archive=(pol,),dual_library=lib,roots_override=object_mutation_roots(pol,2),freeze_meta=True,allow_second_order=False,task_budget=150,mutation_depth=2,meta_budget=40,meta_limit=24,max_evals=3,meta_frontier='slots_e1',meta_selection='batch',transactional=True,gate_mode='pareto_u',escape_mode='off')
++        except BudgetExhausted:pass
++    complete=result is not None and learn.denied is None and not result.search_stats.get('batch_selection',{}).get('budget_exhausted',False)
++    final=result.promoted if result is not None else pol
++    assert final.meta_components==pol.meta_components and final.extra_ops==pol.extra_ops
++    with scope(Ledger(WEIGHTS,BRIDGE_CAP)) as ev:
++        clear_caches()
++        if complete:
++            try:obs=observational_projection(evaluate(final,b[2],dual_library=lib,budget=900,record_traces=False))
++            except BudgetExhausted:pass
++    return dict(initial=pol.record(),final=final.record(),learning=learn.record(),bridge_cost=ev.record(),bridge_obs=obs,complete=bool(complete and obs is not None and ev.denied is None))
++
++def compare(a,e):
++    if not (a['complete'] and e['complete']):return None
++    ac,ec=a['bridge_obs']['consistent'],e['bridge_obs']['consistent'];au,eu=a['bridge_cost']['U'],e['bridge_cost']['U']
++    return dict(ref_consistent=ac,cand_consistent=ec,ref_U=au,cand_U=eu,strict_advantage=bool(ec>ac or (ec==ac and eu<au)))
++
++def transplant(path):
++    r=json.load(gzip.open(path,'rt'));verify_campaign(r);cfg=r['config'];seed=cfg['seed'];assert cfg.get('second_order_mode')=='real_v1' and seed in range(60332,60352)
++    acquired=[]
++    for tr in r['transitions']:
++        rec=tr['record']
++        if rec is None:continue
++        for e in rec['meta_search']['evaluated_candidates']:
++            if e.get('selected') and e.get('accepted') and e.get('real_v1_assay',{}).get('accepted'):acquired.append(tr['generation'])
++        if rec['library_step']['admitted_meta']:acquired.append(tr['generation'])
++    if not acquired:return dict(seed=seed,status='NO_ACQUIRED_MECHANISM')
++    try:b=external_banks(seed,cfg)
++    except ValueError as exc:return dict(seed=seed,status='NOT_EVALUABLE_BANK_SUPPORT',reason=str(exc),acquired_generations=acquired)
++    st=r['transitions'][-1]['state'];E=Policy.from_record(st['policy']);lib=DualLibrary.from_record(st['library']);empty=DualLibrary(max_task=lib.max_task,max_meta=lib.max_meta)
++    try:
++        a={name:arm(obj,mech,l,b) for name,obj,mech,l in [('AA',ANCESTOR,ANCESTOR,empty),('EA',E,ANCESTOR,empty),('AE',ANCESTOR,E,lib),('EE',E,E,lib)]}
++    except ValueError as exc:return dict(seed=seed,status='NOT_EVALUABLE_EXECUTABLE_CLOSURE',reason=str(exc),acquired_generations=acquired)
++    return dict(seed=seed,status='COMPLETE' if all(x['complete'] for x in a.values()) else 'NOT_EVALUABLE_TRUNCATED',acquired_generations=acquired,arms=a,AE_AA=compare(a['AA'],a['AE']),EE_EA=compare(a['EA'],a['EE']),bank_ids=[[t['id'] for t in x] for x in b])
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('campaign',type=Path);p.add_argument('--out',type=Path);a=p.parse_args();r=strip_timing_fields(transplant(a.campaign));s=json.dumps(r,indent=2)
++    if a.out:a.out.write_text(s+'\n')
++    else:print(s)

@@ -1,0 +1,284 @@
+--- a/rsi_r_2/contextual_memory.py
++++ b/rsi_r_2/contextual_memory.py
+@@ -141,7 +141,27 @@
+     return best
+ 
+ 
+-def select_active_library(retained, policy, sv, *, limit=2, scheduler=None):
++def evidence_allows(prim, policy, evidence):
++    """Evidence must belong to this exact definition and bound policy.
++
++    This is a conservative A.3 diagnostic: no extrapolation across policy
++    changes, no updating from bridge/held/transfer, and no fabricated prior.
++    """
++    rec = evidence.get(prim.name)
++    charge('obs_ops')
++    if not rec or rec.get('policy_key') != policy.key or not rec.get('admitted'):
++        return False
++    definition = rec.get('definition', {})
++    if (definition.get('name'), tuple(definition.get('params', ())), tuples(definition.get('body')), definition.get('arity'), definition.get('code')) != (prim.name, prim.params, prim.body, prim.arity, prim.code):
++        return False
++    episodes = rec.get('episodes', ())
++    charge('obs_ops', len(episodes))
++    return bool(episodes and any(e['activated'] for e in episodes)
++                and sum(e['saving_U'] for e in episodes) > 0)
++
++
++def select_active_library(retained, policy, sv, *, limit=2, scheduler=None,
++                          evidence=None, probe_names=None):
+     """Score only retained, certified items through the existing library slot.
+ 
+     New activation feature schema (distinct from historical Stitch admission):
+@@ -161,6 +181,20 @@
+     sched = scheduler if scheduler is not None else Scheduler(bound, domain='task')
+     if sched.policy != bound:
+         raise ValueError('selector scheduler does not match policy')
++    if evidence is not None and probe_names is not None:
++        raise ValueError('evidence and validation-only probes are exclusive')
++    # Only validation probes may request an unproven macro. Production uses
++    # evidence={} as abstention by default. None preserves the A.1 interface.
++    eligible = None
++    if evidence is not None or probe_names is not None:
++        eligible = set()
++        for p in retained.task_primitives:
++            if p.arity <= 2 and (p.name in probe_names if probe_names is not None else evidence_allows(p,bound,evidence)):
++                eligible.add(p.name)
++        if not eligible:
++            return ActiveLibrary(retained, ()), [dict(name=p.name,index=i,features=None,score=0,
++                observed_matches=None,observed_rows=len(rows),selected=False,reason='no_positive_evidence' if p.arity<=2 else 'projection_arity_cap')
++                for i,p in enumerate(retained.task_primitives)]
+     n = len(rows)
+     baseline = 0
+     for j in range(w):
+@@ -180,6 +214,10 @@
+                                   observed_matches=None, observed_rows=n, selected=False,
+                                   reason='projection_arity_cap'))
+             continue
++        if eligible is not None and prim.name not in eligible:
++            decisions.append(dict(name=prim.name,index=idx,features=None,score=0,
++                observed_matches=None,observed_rows=n,selected=False,reason='no_positive_evidence' if probe_names is None else 'not_in_probe'))
++            continue
+         best = _best_fit(prim, w, rows)
+         body_nodes = ast_nodes(prim.body)
+         features = clamp_features((body_nodes, prim.arity, body_nodes, prim.arity,
+--- a/rsi_r_2/tasks.py
++++ b/rsi_r_2/tasks.py
+@@ -252,6 +252,8 @@
+     verify_vm=True,
+     check=lambda: None,
+     active_limit=None,
++    activation_evidence=None,
++    activation_probe_names=None,
+ ):
+     """Evaluate `policy` + `dual_library` on `bank` with strict zero-leakage and orthogonal metrics."""
+     if current() is not None:
+@@ -264,6 +266,8 @@
+     # None preserves historical call order, costs and output schema.
+     if active_limit is not None and (type(active_limit) is not int or not 0 <= active_limit <= 2):
+         raise ValueError("active_limit must be None or an integer in 0..2")
++    if active_limit is None and (activation_evidence is not None or activation_probe_names is not None):
++        raise ValueError('activation evidence requires contextual mode')
+     precomputed = _library_size_bounds_helper(lib) if active_limit is None else None
+     active_records = {} if active_limit is not None else None
+ 
+@@ -281,7 +285,7 @@
+         bounds = precomputed
+         if active_limit is not None:
+             activation_start = mark()
+-            task_lib, decisions = select_active_library(lib, bound_policy, sv, limit=active_limit, scheduler=scheduler)
++            task_lib, decisions = select_active_library(lib, bound_policy, sv, limit=active_limit, scheduler=scheduler, evidence=activation_evidence, probe_names=activation_probe_names)
+             bounds = _library_size_bounds_helper(task_lib)
+             active_records[task["id"]] = dict(task_lib.record(), decisions=decisions, activation_cost=difference(activation_start))
+         term, st = solve_task(
+@@ -339,6 +343,10 @@
+         summary['traces'] = traces
+     if active_records is not None:
+         summary["contextual_memory"] = dict(schema="task_activation_v1", active_limit=active_limit, episodes=active_records)
++        if activation_evidence is not None:
++            summary["contextual_memory"]["evidence"] = activation_evidence
++        if activation_probe_names is not None:
++            summary["contextual_memory"]["probe_names"] = list(activation_probe_names)
+     measured = difference(cost_mark)
+     if measured is not None:
+         summary['resource_cost'] = measured
+@@ -1086,7 +1094,7 @@
+     rows = {r['id']: r for r in summary['rows']}
+     for t in bank:
+         tid = t['id']
+-        view, decisions = select_active_library(dual_library, bound, solver_view(t), limit=memory['active_limit'])
++        view, decisions = select_active_library(dual_library, bound, solver_view(t), limit=memory['active_limit'], evidence=memory.get('evidence'), probe_names=memory.get('probe_names'))
+         expected = dict(view.record(), decisions=decisions)
+         reported = {k:v for k,v in episodes[tid].items() if k != 'activation_cost'}
+         if json.dumps(expected, sort_keys=True) != json.dumps(reported, sort_keys=True):
+--- a/rsi_r_2/productivity_assay.py
++++ b/rsi_r_2/productivity_assay.py
+@@ -66,7 +66,45 @@
+     return tuple(str(t['id']) for t in bank)
+ 
+ 
+-def contextual_acquisition_step(policy, lib, dev_obs, val, *, task_budget, active_limit):
++def validate_contextual_macro(policy, retained, name, val, *, task_budget, active_limit=2, anytime_refine_budget=80):
++    """One-macro empirical admission. Only disjoint prior validation is allowed.
++
++    Compare identical solver views with no visible macro and with a probe of
++    the proposed macro; charge all evaluations, including failed proposals.
++    No hidden correctness field participates. Positive balance is necessary,
++    never sufficient to prove generalization to a future bank.
++    """
++    before = mark()
++    prim = next(p for p in retained.task_primitives if p.name == name)
++    bound = retained.bind_policy(policy, compress=False)
++    episodes = []
++    for t in val:
++        kw = dict(dual_library=retained, active_limit=active_limit, budget=task_budget,
++                  anytime_refine_budget=anytime_refine_budget, record_traces=False)
++        ref = observational_projection(evaluate(bound, (t,), activation_evidence={}, **kw))
++        cand = observational_projection(evaluate(bound, (t,), activation_probe_names=(name,), **kw))
++        comp = escape_local_check(cand, ref)
++        # Equal zero consistency is not itself a loss; the bank as a whole
++        # must contain at least one consistent episode.
++        local_ok = comp['passed'] or (not ref['consistent'] and not cand['consistent'])
++        episodes.append(dict(id=t['id'], activated=name in cand['contextual_memory']['episodes'][t['id']]['visible_productions'],
++            ref_U=bank_u(ref), cand_U=bank_u(cand), saving_U=bank_u(ref)-bank_u(cand),
++            ref_consistent=ref['consistent'], cand_consistent=cand['consistent'],
++            ref_expansions=ref['total_expansions'], cand_expansions=cand['total_expansions'],
++            local_ok=local_ok, comparison=comp))
++    total = sum(e['saving_U'] for e in episodes)
++    active = [e for e in episodes if e['activated']]
++    admitted = bool(active and total > 0 and all(e['local_ok'] for e in episodes)
++                   and sum(e['cand_consistent'] for e in episodes) > 0
++                   and sum(e['cand_expansions']-e['ref_expansions'] for e in episodes) <= 0)
++    return dict(name=name, definition=prim.record(), policy_key=bound.key, admitted=admitted,
++                episodes=episodes, total_saving_U=total, n_activated=len(active),
++                rho_numerator=sum(e['saving_U']>0 for e in active), rho_denominator=len(active),
++                mean_saving_numerator=sum(e['saving_U'] for e in active), mean_saving_denominator=len(active),
++                total_cost=difference(before))
++
++
++def contextual_acquisition_step(policy, lib, dev_obs, val, *, task_budget, active_limit, evidence_mode=False, anytime_refine_budget=80):
+     """Diagnostic A.2 contract: discover from real inner corpus, guard on inner val.
+ 
+     This is not yet a production promotion rule. Both arms use the same rule;
+@@ -84,7 +122,17 @@
+     report = dict(corpus_size=len(corpus), candidates=[c.record() for c in candidates],
+                   decisions=decisions, proposed_names=[p.name for p in proposed.task_primitives[len(lib.task_primitives):]],
+                   accepted=False, reason='no_proposal', discovery_cost=discovery_cost)
+-    if proposed != lib:
++    if proposed != lib and evidence_mode:
++        evidence = {}
++        for p in proposed.task_primitives[len(lib.task_primitives):]:
++            if p.arity <= 2:
++                evidence[p.name] = validate_contextual_macro(policy, proposed, p.name, val,
++                    task_budget=task_budget, active_limit=active_limit, anytime_refine_budget=anytime_refine_budget)
++        accepted = any(e['admitted'] for e in evidence.values())
++        report.update(accepted=accepted, reason='empirical_val_gain' if accepted else 'empirical_val_rejected', evidence=evidence)
++        if accepted:
++            lib = proposed
++    elif proposed != lib:
+         ref = observational_projection(evaluate(policy, val, dual_library=lib, active_limit=active_limit,
+                                       budget=task_budget, record_traces=False))
+         cand = observational_projection(evaluate(policy, val, dual_library=proposed, active_limit=active_limit,
+@@ -102,12 +150,15 @@
+ def run_productivity_assay(snapshot, reference, candidate, lib, dev, val, bridge, *, learner,
+                            learning_u_limit, bridge_u_limit, task_budget=100, bridge_budget=150,
+                            depth=2, meta_budget=20, meta_limit=24, max_evals=2, active_limit=2,
+-                           acquire_library=False):
++                           acquire_library=False, acquisition_u_limit=None, evidence_mode=False,
++                           anytime_refine_budget=None):
+     parent = current()
+     if parent is None or parent.weights is None or parent.denied:
+         raise ValueError('assay requires a healthy parent logical ledger')
+     if any(type(x) is not int or x <= 0 for x in (learning_u_limit, bridge_u_limit)):
+         raise ValueError('positive fixed assay caps required')
++    if acquisition_u_limit is not None and (not acquire_library or type(acquisition_u_limit) is not int or acquisition_u_limit <= 0):
++        raise ValueError('invalid acquisition reserve')
+     dev, val, bridge = tuple(dev), tuple(val), tuple(bridge)
+     ids = tuple(_bank_identity(b) for b in (dev,val,bridge))
+     if any(not x or len(x) != len(set(x)) for x in ids) or any(set(ids[i]) & set(ids[j]) for i in range(3) for j in range(i)):
+@@ -129,7 +180,8 @@
+                     allow_second_order=False, active_limit=active_limit, task_budget=task_budget,
+                     mutation_depth=depth, meta_budget=meta_budget, meta_limit=meta_limit,
+                     max_evals=max_evals, meta_frontier='slots_e1', meta_selection='batch',
+-                    transactional=True, gate_mode='pareto_u', escape_mode='off')
++                    transactional=True, gate_mode='pareto_u', escape_mode='off',
++                    **({'anytime_refine_budget': anytime_refine_budget} if anytime_refine_budget is not None else {}))
+             except BudgetExhausted:
+                 if parent.denied:
+                     raise
+@@ -138,7 +190,7 @@
+             final = result.promoted if result is not None else initial
+             if final.meta_components != initial.meta_components:
+                 raise AssertionError('frozen mechanism mutated during inner learning')
+-            if acquire_library:
++            if acquire_library and acquisition_u_limit is None:
+                 # Equal acquisition opportunity, even when only one arm proposes a macro.
+                 a_start = mark()
+                 if result is None:
+@@ -153,12 +205,32 @@
+                             raise
+                         acquisition = dict(accepted=False, reason='truncated_acquisition', total_cost=difference(a_start))
+                         arm_lib = lib
++        acquisition_ledger = None
++        if acquire_library and acquisition_u_limit is not None:
++            acquisition_ledger = SubLedger(parent, acquisition_u_limit)
++            with scope(acquisition_ledger):
++                a_start = mark()
++                if result is None:
++                    acquisition = dict(accepted=False, reason='no_completed_learning', total_cost=difference(a_start))
++                else:
++                    try:
++                        arm_lib, acquisition = contextual_acquisition_step(final, lib,
++                            observational_projection(result.promoted_dev), val, task_budget=task_budget,
++                            active_limit=active_limit, evidence_mode=evidence_mode,
++                            anytime_refine_budget=80 if anytime_refine_budget is None else anytime_refine_budget)
++                    except BudgetExhausted:
++                        if parent.denied:
++                            raise
++                        acquisition = dict(accepted=False, reason='truncated_acquisition', total_cost=difference(a_start))
++                        arm_lib = lib
+         bridge_ledger = SubLedger(parent, bridge_u_limit)
+         bridge_result = None
+         try:
+             with scope(bridge_ledger):
+                 bridge_result = observational_projection(evaluate(final, bridge, dual_library=arm_lib,
+-                    active_limit=active_limit, budget=bridge_budget, record_traces=False))
++                    active_limit=active_limit, budget=bridge_budget, record_traces=False,
++                    **({'activation_evidence': (acquisition or {}).get('evidence', {})} if evidence_mode else {}),
++                    **({'anytime_refine_budget': anytime_refine_budget} if anytime_refine_budget is not None else {})))
+         except BudgetExhausted:
+             if parent.denied:
+                 raise
+@@ -172,9 +244,10 @@
+             learning_returned=result is not None, promoted=bool(result and result.accepted),
+             reason=None if result is None else result.promotion_reason,
+             evaluated_candidates=0 if result is None else len(result.evaluated_candidates),
+-            **({'acquisition': acquisition, 'result_library': acquired_record} if acquire_library else {})))
++            **({'acquisition': acquisition, 'result_library': acquired_record} if acquire_library else {}),
++            **({'acquisition_cost': acquisition_ledger.record()} if acquisition_ledger is not None else {})))
+     used = parent.spent-parent_before
+-    if used != sum(a['learning']['U']+a['bridge_cost']['U'] for a in arm_results):
++    if used != sum(a['learning']['U']+a['bridge_cost']['U']+a.get('acquisition_cost',{}).get('U',0) for a in arm_results):
+         raise AssertionError('parent/child U accounting mismatch')
+     ref, cand = arm_results
+     comparison = None
+@@ -185,7 +258,19 @@
+             candidate_bridge_U=bank_u(cand['bridge_obs']), reference_bridge_U=bank_u(ref['bridge_obs']),
+             candidate_consistent=cand['bridge_obs']['consistent'], reference_consistent=ref['bridge_obs']['consistent'])
+     comparison_U = parent.spent-parent_before-used
++    a3_status = {}
++    if acquisition_u_limit is not None:
++        complete = all(a['learning_returned'] and a['learning']['denied'] is None
++            and a['acquisition_cost']['denied'] is None
++            and a['acquisition']['reason'] not in ('no_completed_learning','truncated_acquisition')
++            and a['bridge_cost']['denied'] is None and a['bridge_obs'] is not None
++            for a in arm_results)
++        informative = bool(complete and all(a['evaluated_candidates'] > 0 and a['bridge_obs']['consistent'] > 0
++            for a in arm_results))
++        a3_status = dict(assay_complete=complete, informative=informative,
++            note='Diagnostic only; completed trials with no proposal are not evidence of acquisition.')
+     return dict(schema='G2_preflight_real_assay_v1', learning_u_limit=learning_u_limit,
+         bridge_u_limit=bridge_u_limit, parent_U=used+comparison_U, comparison_U=comparison_U, bank_ids=ids, arms=arm_results,
+         comparison=comparison, mutation_depth=depth, meta_limit=meta_limit, meta_budget=meta_budget,
+-        max_evals=max_evals, active_limit=active_limit)
++        max_evals=max_evals, active_limit=active_limit,
++        **({'acquisition_u_limit':acquisition_u_limit,'evidence_mode':evidence_mode,'anytime_refine_budget':anytime_refine_budget,**a3_status} if acquisition_u_limit is not None else {}))
