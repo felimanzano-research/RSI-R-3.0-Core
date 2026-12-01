@@ -1,0 +1,28 @@
+{
+  "base_entries": 463,
+  "unchanged": 442,
+  "expected_changes": [
+    "checkpoint_manager.py",
+    "rsi_r_2/campaign.py",
+    "rsi_r_2/meta_search.py",
+    "rsi_r_2/meta_selection.py",
+    "rsi_r_2/productivity_assay.py",
+    "rsi_r_2/rsi.py",
+    "rsi_r_2/task_families.py",
+    "rsi_r_2/tests/test_3_3_1_task_eval.py",
+    "rsi_r_2/tests/test_3_3_3a_audit_eval.py",
+    "rsi_r_2/tests/test_4_2_meta_search.py",
+    "rsi_r_2/tests/test_4_3_1c3a_holdout_banks.py",
+    "rsi_r_2/tests/test_4_3_1c3b_holdout_wiring.py",
+    "rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py",
+    "rsi_r_2/tests/test_4_3_2b_trajectory_digest.py",
+    "rsi_r_2/tests/test_4_3_2c_run_campaign.py",
+    "rsi_r_2/tests/test_4_3_3a_generation_audit.py",
+    "rsi_r_2/tests/test_4_3_3b_campaign_audit.py",
+    "rsi_r_2/tests/test_4_4_cli_ablation.py",
+    "rsi_r_2/tests/test_4_4a_ablation_matrix.py",
+    "rsi_r_2/tests/test_4_4b_cli_commands.py",
+    "run_capped_population.py"
+  ],
+  "unexpected": []
+}

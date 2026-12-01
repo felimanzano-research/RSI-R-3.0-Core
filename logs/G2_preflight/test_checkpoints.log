@@ -1,0 +1,3 @@
+test_atomic_failure_and_lock (__main__.Tests.test_atomic_failure_and_lock) ... ok
+test_completed_and_orphan_archive (__main__.Tests.test_completed_and_orphan_archive) ... ok
+test_completed_transitions (__main__.Tests.test_completed_transitions) ... 

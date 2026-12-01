@@ -1,0 +1,15 @@
+{
+  "historical_manifest_entries": 245,
+  "unchanged": 238,
+  "changed": [
+    "checkpoint_manager.py",
+    "rsi_r_2/campaign.py",
+    "rsi_r_2/meta_search.py",
+    "rsi_r_2/meta_selection.py",
+    "rsi_r_2/rsi.py",
+    "rsi_r_2/tasks.py",
+    "run_capped_population.py"
+  ],
+  "unexpected_changes": 0,
+  "frozen_source_identity_matches": true
+}

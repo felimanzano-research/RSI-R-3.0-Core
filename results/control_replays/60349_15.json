@@ -1,0 +1,19 @@
+{
+  "seed": 60349,
+  "generation": 15,
+  "old_U": 19478471011,
+  "effective_cap": 6500000000,
+  "old_promotion": "none",
+  "status": "denied_before_generation_completion",
+  "new_U": 6249998565,
+  "denied": {
+    "kind": "qf_lia_ops",
+    "count": 5,
+    "cost": 3175,
+    "ceiling": 6250000000,
+    "phase": "reserved_work"
+  },
+  "phase": "meta_search",
+  "eligible_candidates": 0,
+  "error": "parent U exhausted: 6249998565+3175>6250000000"
+}

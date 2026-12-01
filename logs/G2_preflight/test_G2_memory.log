@@ -1,0 +1,12 @@
+test_budget_and_off (__main__.Memory.test_budget_and_off) ... ok
+test_cap_and_bad_dependencies (__main__.Memory.test_cap_and_bad_dependencies) ... ok
+test_hidden_label_invariance (__main__.Memory.test_hidden_label_invariance) ... ok
+test_nested_executable_only_dependency (__main__.Memory.test_nested_executable_only_dependency) ... ok
+test_occurrence_aware_meta_discovery (__main__.Memory.test_occurrence_aware_meta_discovery) ... ok
+test_real_evaluation_and_cold_audit (__main__.Memory.test_real_evaluation_and_cold_audit) ... ok
+test_selector_uses_library_slot_and_cap (__main__.Memory.test_selector_uses_library_slot_and_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.132s
+
+OK

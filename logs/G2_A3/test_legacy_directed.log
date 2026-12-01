@@ -1,0 +1,17 @@
+test_budget_and_off (test_G2_memory_A1.Memory.test_budget_and_off) ... ok
+test_cap_and_bad_dependencies (test_G2_memory_A1.Memory.test_cap_and_bad_dependencies) ... ok
+test_hidden_label_invariance (test_G2_memory_A1.Memory.test_hidden_label_invariance) ... ok
+test_nested_executable_only_dependency (test_G2_memory_A1.Memory.test_nested_executable_only_dependency) ... ok
+test_occurrence_aware_meta_discovery (test_G2_memory_A1.Memory.test_occurrence_aware_meta_discovery) ... ok
+test_positive_literals_only_baseline (test_G2_memory_A1.Memory.test_positive_literals_only_baseline) ... ok
+test_real_evaluation_and_cold_audit (test_G2_memory_A1.Memory.test_real_evaluation_and_cold_audit) ... ok
+test_selector_uses_library_slot_and_cap (test_G2_memory_A1.Memory.test_selector_uses_library_slot_and_cap) ... ok
+test_amortization_no_double_charge (test_G2_assay_A2.Assay.test_amortization_no_double_charge) ... ok
+test_child_cap_and_parent_charge (test_G2_assay_A2.Assay.test_child_cap_and_parent_charge) ... ok
+test_depth2_roots_and_mechanism (test_G2_assay_A2.Assay.test_depth2_roots_and_mechanism) ... ok
+test_real_assay (test_G2_assay_A2.Assay.test_real_assay) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.954s
+
+OK

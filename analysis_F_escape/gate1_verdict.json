@@ -1,0 +1,20 @@
+{
+  "gate1": "GO",
+  "quantitative_gates": {
+    "transfer_solved": true,
+    "transfer_U": true,
+    "regressive_compression": true,
+    "hard_commit_failures": true,
+    "peak_regressed": true
+  },
+  "cold_audit_passed": true,
+  "cold_seeds": [
+    60332,
+    60351,
+    60341
+  ],
+  "cold_semantic_checks": 927217,
+  "cold_cost_identities": 1018,
+  "stitch_executed": false,
+  "sprint2_implemented": false
+}

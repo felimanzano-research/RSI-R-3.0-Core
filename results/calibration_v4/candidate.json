@@ -1,0 +1,39 @@
+{
+  "version": "F0-events-v3",
+  "fit": "group mean ratio constrained relative-error least squares, no intercept; training target \u00b118% before integer rounding",
+  "weights": {
+    "vm_steps": 576,
+    "obs_ops": 373,
+    "qf_lia_ops": 635
+  },
+  "train_seeds": [
+    60344,
+    60345,
+    60346,
+    60347,
+    60348,
+    60349
+  ],
+  "validation_seeds": [
+    60350,
+    60351
+  ],
+  "thresholds": {
+    "median_relative_error": 0.2,
+    "p90_relative_error": 0.35,
+    "max_group_bias": 0.25
+  },
+  "train": {
+    "n": 102,
+    "median_relative_error": 0.176914605326019,
+    "p90_relative_error": 0.2188663747329891,
+    "max_group_bias": 0.18085462477015213,
+    "group_mean_ratio": {
+      "vm": 1.1753940340785674,
+      "obs": 1.1787189036963504,
+      "lia": 0.9946282553060899,
+      "bank": 0.8191453752298479,
+      "generation": 0.8449891740653683
+    }
+  }
+}

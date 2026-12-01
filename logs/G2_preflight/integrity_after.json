@@ -1,0 +1,78 @@
+{
+  "total": 344,
+  "unchanged": 332,
+  "changed": [
+    {
+      "path": "./rsi_r_2/meta_search.py",
+      "sha256_before": "81ab02556658b9dd28a842a4c9eae7fd25bfece756b2d94f6bf97e164cc724e2",
+      "sha256_after": "fce4bcbe9a9542c4b66b299d3d997fcee83faa1ca9e76a8ad237c8b4c056287c",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/stitch.py",
+      "sha256_before": "b6cd0dfab088d20af949b6e82cc5582766e0427977a6897e32a47a5990f850b3",
+      "sha256_after": "ef153adf0b8820fcea7ca814c9657648c51781feb8f27193cff5f80e805375ef",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/tasks.py",
+      "sha256_before": "c9a31d79079f6beeefccb1d3d37b97842b6fc36fcc864817b60a3b179e0b4310",
+      "sha256_after": "6570c59a730bc4c29f4066d5fffc969ba6fe399528d8d7d06452e3d3373a68ce",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/tests/test_3_3_3c_point3_closure.py",
+      "sha256_before": "c0188e50a2ed102319e3a7fc36b1ba3721fcc41f5285ad84177f7d89e10863af",
+      "sha256_after": "89e8452718f734ed479073da6dab7f2d4d89f3f1c421287483585b2abcaaa758",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py",
+      "sha256_before": "15941bf433752e618b8796349cf9b88f11ae148ad9439eebb2f64dc6eb41e8d0",
+      "sha256_after": "2014ebae67019311cf5786f9ce5dfd49a0e6322182a6aee015d1ce89891ef3d1",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/tests/test_4_3_2b_trajectory_digest.py",
+      "sha256_before": "ad37e6f4040663f9a66114555a575fdcf374c9b911787c819700c9f220cd1d45",
+      "sha256_after": "ed9ec7f858b5e638f7799937940267287b8180a1a600077838986ab1aeba1458",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/tests/test_4_3_2c_run_campaign.py",
+      "sha256_before": "d83286cd3e4ca8cdb88e740e01c7e882070e1aa4f649b2487fcf6e3a0af169f9",
+      "sha256_after": "ee8b9e4112a024c7223ed979033bc7fe4022f31b1cd0f1b5aac137d1c18857d6",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/tests/test_4_3_3a_generation_audit.py",
+      "sha256_before": "1fc9c1364e009b92399f49fe04d8a505f409a4315ce27f24f0aac86919940c40",
+      "sha256_after": "3057553d06742618512f39a539dc33d9696a61659d5a25d7674a38f2c296c324",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/tests/test_4_3_3b_campaign_audit.py",
+      "sha256_before": "dd9bbff2da86e6c9d6a0ad08283098c9b70789c4aa10393d972d1223184a72df",
+      "sha256_after": "43bcfe9ec7d780f72b461a7d54186f5bde88716ba2a81d1130c928d1a463485c",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/tests/test_4_4_cli_ablation.py",
+      "sha256_before": "93214404464a7dea0aade13b637d8dc431be4d4fe798bf7710db2da2070cdcb3",
+      "sha256_after": "26c2c770c631a596efb3f51bb20b12bcbe069a620d222418713ebc670e431d46",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/tests/test_4_4a_ablation_matrix.py",
+      "sha256_before": "990d15ad4830e551ae3781c22058d526cfbfaf3df89eee171c1ee218f9727421",
+      "sha256_after": "a99780be3742cee6ddac63f7c908c36b8656365cfb8fc59ddea01c45619750df",
+      "changed": true
+    },
+    {
+      "path": "./rsi_r_2/tests/test_4_4b_cli_commands.py",
+      "sha256_before": "3ae5f7759638788684af234207d6960dcb4b3001866fd4832ab5261b0dfaf0a0",
+      "sha256_after": "ba1712246c40803ad74e13a8bd5659a520efb368d294073ee43b726cdf312e48",
+      "changed": true
+    }
+  ]
+}

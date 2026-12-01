@@ -1,0 +1,24 @@
+{
+  "original_v22_hashes": 624,
+  "original_AH_hashes": 344,
+  "certified_sources": 31,
+  "certified_tests": 90,
+  "certified_log_hashes": 10,
+  "primary_campaigns": 120,
+  "raw_archives": 122,
+  "reused_controls": 38,
+  "recomputed_H": 2,
+  "seed_range": [
+    60332,
+    60351
+  ],
+  "no_reserved_campaigns": true,
+  "aggregate_crosscheck": "PASS",
+  "cold_audit_record_crosscheck": "PASS",
+  "new_campaigns_launched": 0,
+  "notes": "122 raw campaign archives include two superseded uncapped H controls. Standalone diagnostic fixtures are not population campaigns. No fresh regression or cold audit executed. Inner outcome analysis rerun from restored raw archives; no fresh learning.",
+  "restored_tree_verification": "PASS",
+  "read_only_inner_outcomes_reaggregation": "EXACT_JSON_MATCH",
+  "read_only_access_reaggregation": "NOT_COMPLETED_CALL_TIMEOUT; original log and hash verified",
+  "read_only_sensitivity_reaggregation": "NOT_RUN; original log and hash verified"
+}

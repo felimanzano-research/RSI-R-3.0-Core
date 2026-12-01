@@ -1,0 +1,555 @@
+{
+  "schema": "G2_preflight_real_assay_v1",
+  "learning_u_limit": 600000000,
+  "bridge_u_limit": 150000000,
+  "parent_U": 778907542,
+  "comparison_U": 0,
+  "bank_ids": [
+    [
+      "1abf1ae66dd79b08",
+      "d931d86c00d6295d"
+    ],
+    [
+      "1d53b66213281515",
+      "e54c429ac27d26e5"
+    ],
+    [
+      "8c6decc1cf9febf2",
+      "5a7c54ad0478274a"
+    ]
+  ],
+  "arms": [
+    {
+      "arm": "reference",
+      "initial_policy": {
+        "id": "cd09a3cdd5613406",
+        "body": [
+          "call",
+          "policy_bundle",
+          [
+            "v",
+            "cost"
+          ],
+          0,
+          0,
+          0,
+          0,
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        "queue": [
+          "v",
+          "cost"
+        ],
+        "hole": 0,
+        "prune": 0,
+        "library": 0,
+        "hindsight": 0,
+        "meta_queue": [
+          "v",
+          "cost"
+        ],
+        "nodes": 7
+      },
+      "final_policy": {
+        "id": "2eb3a9d3c029a78a",
+        "body": [
+          "call",
+          "policy_bundle",
+          [
+            "v",
+            "bound"
+          ],
+          0,
+          0,
+          0,
+          0,
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        "queue": [
+          "v",
+          "bound"
+        ],
+        "hole": 0,
+        "prune": 0,
+        "library": 0,
+        "hindsight": 0,
+        "meta_queue": [
+          "v",
+          "cost"
+        ],
+        "nodes": 7
+      },
+      "learning": {
+        "version": "F0-events-v3",
+        "vm_steps": 14383,
+        "obs_ops": 714339,
+        "qf_lia_ops": 15807,
+        "obj_exp": 550,
+        "meta_exp": 20,
+        "U": 284770500,
+        "limit": 600000000,
+        "denied": null
+      },
+      "bridge_cost": {
+        "version": "F0-events-v3",
+        "vm_steps": 3192,
+        "obs_ops": 275706,
+        "qf_lia_ops": 0,
+        "obj_exp": 240,
+        "meta_exp": 0,
+        "U": 104676930,
+        "limit": 150000000,
+        "denied": null
+      },
+      "bridge_obs": {
+        "contract": "hybrid",
+        "total": 2,
+        "consistent": 0,
+        "consistent_dag_gates": 0,
+        "consistent_dag_nodes": 0,
+        "consistent_compressed_nodes": 0,
+        "total_expansions": 240,
+        "total_pops": 240,
+        "policy_calls": 2577,
+        "policy_id": "2eb3a9d3c029a78a",
+        "library_task_primitives": [],
+        "library_meta_primitives": [],
+        "total_algebra_pruned": 569,
+        "total_refuted_pruned": 776,
+        "total_policy_pruned": 0,
+        "total_policy_deferred": 0,
+        "total_deferred_reactivated": 0,
+        "total_size_pruned": 0,
+        "total_equivalent_states": 0,
+        "expose_semantics": true,
+        "use_quotient": true,
+        "use_algebra": true,
+        "contextual_memory": {
+          "schema": "task_activation_v1",
+          "active_limit": 2,
+          "episodes": {
+            "8c6decc1cf9febf2": {
+              "visible_productions": [],
+              "executable_dependency_closure": [],
+              "decisions": [],
+              "activation_cost": {
+                "version": "F0-events-v3",
+                "vm_steps": 0,
+                "obs_ops": 16,
+                "qf_lia_ops": 0,
+                "obj_exp": 0,
+                "meta_exp": 0,
+                "U": 5968
+              }
+            },
+            "5a7c54ad0478274a": {
+              "visible_productions": [],
+              "executable_dependency_closure": [],
+              "decisions": [],
+              "activation_cost": {
+                "version": "F0-events-v3",
+                "vm_steps": 0,
+                "obs_ops": 16,
+                "qf_lia_ops": 0,
+                "obj_exp": 0,
+                "meta_exp": 0,
+                "U": 5968
+              }
+            }
+          }
+        },
+        "resource_cost": {
+          "version": "F0-events-v3",
+          "vm_steps": 3192,
+          "obs_ops": 275706,
+          "qf_lia_ops": 0,
+          "obj_exp": 240,
+          "meta_exp": 0,
+          "U": 104676930
+        },
+        "rows": [
+          {
+            "id": "8c6decc1cf9febf2",
+            "width": 4,
+            "family": "mux_routing",
+            "term": null,
+            "consistent": false,
+            "dag_gates": null,
+            "dag_nodes": null,
+            "shared_gates": null,
+            "depth": null,
+            "tree_gates": null,
+            "tree_nodes": null,
+            "compressed_gates": null,
+            "compressed_nodes": null,
+            "stats": {
+              "expanded": 120,
+              "best_at_expanded": 120,
+              "improvements": 0,
+              "completed": 0,
+              "peak": 284,
+              "remaining": 242,
+              "remaining_primary": 242,
+              "remaining_deferred": 0,
+              "depth": 3,
+              "algebra_pruned": 288,
+              "refuted_pruned": 383,
+              "policy_pruned": 0,
+              "policy_deferred": 0,
+              "deferred_reactivated": 0,
+              "size_pruned": 0,
+              "found": null,
+              "generated": 362,
+              "initial_count": 1,
+              "pops": 120,
+              "priority_calls": 362,
+              "hole_calls": 190,
+              "prune_calls": 745,
+              "equivalent_states": 0,
+              "scanned": 0,
+              "filtered": 0,
+              "candidate_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "status": "budget",
+              "truncated": true,
+              "best_dag_gates_obs": null,
+              "best_compressed_nodes_obs": null,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "5a7c54ad0478274a",
+            "width": 4,
+            "family": "arith_carry",
+            "term": null,
+            "consistent": false,
+            "dag_gates": null,
+            "dag_nodes": null,
+            "shared_gates": null,
+            "depth": null,
+            "tree_gates": null,
+            "tree_nodes": null,
+            "compressed_gates": null,
+            "compressed_nodes": null,
+            "stats": {
+              "expanded": 120,
+              "best_at_expanded": 120,
+              "improvements": 0,
+              "completed": 0,
+              "peak": 272,
+              "remaining": 227,
+              "remaining_primary": 227,
+              "remaining_deferred": 0,
+              "depth": 3,
+              "algebra_pruned": 281,
+              "refuted_pruned": 393,
+              "policy_pruned": 0,
+              "policy_deferred": 0,
+              "deferred_reactivated": 0,
+              "size_pruned": 0,
+              "found": null,
+              "generated": 347,
+              "initial_count": 1,
+              "pops": 120,
+              "priority_calls": 347,
+              "hole_calls": 193,
+              "prune_calls": 740,
+              "equivalent_states": 0,
+              "scanned": 0,
+              "filtered": 0,
+              "candidate_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "status": "budget",
+              "truncated": true,
+              "best_dag_gates_obs": null,
+              "best_compressed_nodes_obs": null,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          }
+        ]
+      },
+      "learning_returned": true,
+      "promoted": true,
+      "reason": "val_accepted:coverage_gain",
+      "evaluated_candidates": 1
+    },
+    {
+      "arm": "candidate",
+      "initial_policy": {
+        "id": "19fe1130d4a44a72",
+        "body": [
+          "call",
+          "policy_bundle",
+          [
+            "v",
+            "cost"
+          ],
+          0,
+          0,
+          0,
+          0,
+          [
+            "v",
+            "bound"
+          ]
+        ],
+        "queue": [
+          "v",
+          "cost"
+        ],
+        "hole": 0,
+        "prune": 0,
+        "library": 0,
+        "hindsight": 0,
+        "meta_queue": [
+          "v",
+          "bound"
+        ],
+        "nodes": 7
+      },
+      "final_policy": {
+        "id": "35afe237df94d933",
+        "body": [
+          "call",
+          "policy_bundle",
+          [
+            "v",
+            "bound"
+          ],
+          0,
+          0,
+          0,
+          0,
+          [
+            "v",
+            "bound"
+          ]
+        ],
+        "queue": [
+          "v",
+          "bound"
+        ],
+        "hole": 0,
+        "prune": 0,
+        "library": 0,
+        "hindsight": 0,
+        "meta_queue": [
+          "v",
+          "bound"
+        ],
+        "nodes": 7
+      },
+      "learning": {
+        "version": "F0-events-v3",
+        "vm_steps": 14383,
+        "obs_ops": 714373,
+        "qf_lia_ops": 15807,
+        "obj_exp": 550,
+        "meta_exp": 20,
+        "U": 284783182,
+        "limit": 600000000,
+        "denied": null
+      },
+      "bridge_cost": {
+        "version": "F0-events-v3",
+        "vm_steps": 3192,
+        "obs_ops": 275706,
+        "qf_lia_ops": 0,
+        "obj_exp": 240,
+        "meta_exp": 0,
+        "U": 104676930,
+        "limit": 150000000,
+        "denied": null
+      },
+      "bridge_obs": {
+        "contract": "hybrid",
+        "total": 2,
+        "consistent": 0,
+        "consistent_dag_gates": 0,
+        "consistent_dag_nodes": 0,
+        "consistent_compressed_nodes": 0,
+        "total_expansions": 240,
+        "total_pops": 240,
+        "policy_calls": 2577,
+        "policy_id": "35afe237df94d933",
+        "library_task_primitives": [],
+        "library_meta_primitives": [],
+        "total_algebra_pruned": 569,
+        "total_refuted_pruned": 776,
+        "total_policy_pruned": 0,
+        "total_policy_deferred": 0,
+        "total_deferred_reactivated": 0,
+        "total_size_pruned": 0,
+        "total_equivalent_states": 0,
+        "expose_semantics": true,
+        "use_quotient": true,
+        "use_algebra": true,
+        "contextual_memory": {
+          "schema": "task_activation_v1",
+          "active_limit": 2,
+          "episodes": {
+            "8c6decc1cf9febf2": {
+              "visible_productions": [],
+              "executable_dependency_closure": [],
+              "decisions": [],
+              "activation_cost": {
+                "version": "F0-events-v3",
+                "vm_steps": 0,
+                "obs_ops": 16,
+                "qf_lia_ops": 0,
+                "obj_exp": 0,
+                "meta_exp": 0,
+                "U": 5968
+              }
+            },
+            "5a7c54ad0478274a": {
+              "visible_productions": [],
+              "executable_dependency_closure": [],
+              "decisions": [],
+              "activation_cost": {
+                "version": "F0-events-v3",
+                "vm_steps": 0,
+                "obs_ops": 16,
+                "qf_lia_ops": 0,
+                "obj_exp": 0,
+                "meta_exp": 0,
+                "U": 5968
+              }
+            }
+          }
+        },
+        "resource_cost": {
+          "version": "F0-events-v3",
+          "vm_steps": 3192,
+          "obs_ops": 275706,
+          "qf_lia_ops": 0,
+          "obj_exp": 240,
+          "meta_exp": 0,
+          "U": 104676930
+        },
+        "rows": [
+          {
+            "id": "8c6decc1cf9febf2",
+            "width": 4,
+            "family": "mux_routing",
+            "term": null,
+            "consistent": false,
+            "dag_gates": null,
+            "dag_nodes": null,
+            "shared_gates": null,
+            "depth": null,
+            "tree_gates": null,
+            "tree_nodes": null,
+            "compressed_gates": null,
+            "compressed_nodes": null,
+            "stats": {
+              "expanded": 120,
+              "best_at_expanded": 120,
+              "improvements": 0,
+              "completed": 0,
+              "peak": 284,
+              "remaining": 242,
+              "remaining_primary": 242,
+              "remaining_deferred": 0,
+              "depth": 3,
+              "algebra_pruned": 288,
+              "refuted_pruned": 383,
+              "policy_pruned": 0,
+              "policy_deferred": 0,
+              "deferred_reactivated": 0,
+              "size_pruned": 0,
+              "found": null,
+              "generated": 362,
+              "initial_count": 1,
+              "pops": 120,
+              "priority_calls": 362,
+              "hole_calls": 190,
+              "prune_calls": 745,
+              "equivalent_states": 0,
+              "scanned": 0,
+              "filtered": 0,
+              "candidate_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "status": "budget",
+              "truncated": true,
+              "best_dag_gates_obs": null,
+              "best_compressed_nodes_obs": null,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "5a7c54ad0478274a",
+            "width": 4,
+            "family": "arith_carry",
+            "term": null,
+            "consistent": false,
+            "dag_gates": null,
+            "dag_nodes": null,
+            "shared_gates": null,
+            "depth": null,
+            "tree_gates": null,
+            "tree_nodes": null,
+            "compressed_gates": null,
+            "compressed_nodes": null,
+            "stats": {
+              "expanded": 120,
+              "best_at_expanded": 120,
+              "improvements": 0,
+              "completed": 0,
+              "peak": 272,
+              "remaining": 227,
+              "remaining_primary": 227,
+              "remaining_deferred": 0,
+              "depth": 3,
+              "algebra_pruned": 281,
+              "refuted_pruned": 393,
+              "policy_pruned": 0,
+              "policy_deferred": 0,
+              "deferred_reactivated": 0,
+              "size_pruned": 0,
+              "found": null,
+              "generated": 347,
+              "initial_count": 1,
+              "pops": 120,
+              "priority_calls": 347,
+              "hole_calls": 193,
+              "prune_calls": 740,
+              "equivalent_states": 0,
+              "scanned": 0,
+              "filtered": 0,
+              "candidate_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "status": "budget",
+              "truncated": true,
+              "best_dag_gates_obs": null,
+              "best_compressed_nodes_obs": null,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          }
+        ]
+      },
+      "learning_returned": true,
+      "promoted": true,
+      "reason": "val_accepted:coverage_gain",
+      "evaluated_candidates": 1
+    }
+  ],
+  "comparison": {
+    "no_coverage_or_occam_regression": false,
+    "candidate_bridge_U": 104676930,
+    "reference_bridge_U": 104676930,
+    "candidate_consistent": 0,
+    "reference_consistent": 0
+  },
+  "mutation_depth": 2,
+  "meta_limit": 24,
+  "meta_budget": 20,
+  "max_evals": 2,
+  "active_limit": 2
+}

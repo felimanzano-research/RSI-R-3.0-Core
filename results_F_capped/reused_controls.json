@@ -1,0 +1,344 @@
+[
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60332,
+    "archive_sha256": "0c76b3b2b219683451fa3fd5ab56f032500647ae15ca32862f81126479e4f6a6",
+    "metering_digest": "58437f7bcaf51cf65e9f03407a4b0f9eeb8d82691df60ceb5cf3d0c5ecd5b671",
+    "learning_U": 55879523112,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60333,
+    "archive_sha256": "741c53325237288ebc526886b084abd39519b5318cef59ca6e2140ab17bd7885",
+    "metering_digest": "55964680a17a990850c4ac624e75e759b17ad9201c6ab5d755e93fc92758f91e",
+    "learning_U": 50997901635,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60334,
+    "archive_sha256": "b70f930a8388c3e1afacf24eab1b674f338eb56e9f8dcac68ea2a1c7c826384a",
+    "metering_digest": "3c9dea815f735e7ecfe054fce1de3f609f8cd8d9cab2e011dfd2da8e1756e2e3",
+    "learning_U": 47252672316,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60335,
+    "archive_sha256": "5f37f730ddb46192941492170126b428c4d82b322f6da85b669478b0505ebaf1",
+    "metering_digest": "3e39e9a9070334d7669c0ee0739a104ce7b70a9d200795584a0cf4d2047c5274",
+    "learning_U": 48415780152,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60336,
+    "archive_sha256": "51e5c56631dde274d895f334e25e624627acb3cd37302af5b4bb8cba3d138650",
+    "metering_digest": "b61efeb0bcd8e81a247191df667a56c30da52edfd6714028ff890f36f88f6241",
+    "learning_U": 41884596441,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60337,
+    "archive_sha256": "402179846147ffd977d510cc140cc65bad1ecd9643a48ba3d9f0a07ab6bdea3a",
+    "metering_digest": "c4d12f49a9d91d223a5b3009143f7e2122101c0031379612abc9df281297c163",
+    "learning_U": 38679327964,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60338,
+    "archive_sha256": "b451491a660703baada9af75c1cb5bfce8db175602eb6ad3c310aa73bfec1307",
+    "metering_digest": "2805d1a7ff33d5318be0e65a3372bf9b7c1acf368f833071af36117c33a2ae0a",
+    "learning_U": 39874524914,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60339,
+    "archive_sha256": "4fb9a5229e5468fbbb4ba577aeec0a82c46b7ba945658d49e975b79080ae48bd",
+    "metering_digest": "70fc7ecfecd4621e0b888bb7395c0f7e74ad4f403f8d6be9bfec110677744042",
+    "learning_U": 53102066481,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60340,
+    "archive_sha256": "a101044104e8c140b7bf734914fd0ed017339bfd8f4ef70af1f9f489b175b700",
+    "metering_digest": "7c9577b7d867bc9b23f327a90e385a2c4398cc907d911a7e9933ecf260097c82",
+    "learning_U": 48020531571,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60341,
+    "archive_sha256": "1508851f1232526bbccd94373cdad2a5f741c09fd2c6dc9be280f73f97200938",
+    "metering_digest": "a498cd4b713ced5d43f6dfdf803ea8bfeab3395436dd13f81f27b1396e263575",
+    "learning_U": 57962141475,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60342,
+    "archive_sha256": "f1b7c418f8801a527c80387a5873a248799d0d73a952c5637080e8f15ec2e677",
+    "metering_digest": "34424be30bd2b4f13d0fe6bde33550f1405e0228cd5b6f5fbd6c657012eff480",
+    "learning_U": 64245530926,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60343,
+    "archive_sha256": "e98e2cc1f9d4e2900fa65717ccfe5ca0e6e8950e7b488e7fdc6380a54e5095aa",
+    "metering_digest": "37c879f665aee6f3ac945e4e80ea00526e33a33e51288cf0308e2f13e668add6",
+    "learning_U": 49915268923,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60344,
+    "archive_sha256": "3d65a462bafd1b68685cd3ce452b1a43ceb03828a91053a377766bfee451900f",
+    "metering_digest": "0e26135d53cc94c1c508b1fb51da71e73ea4be62203024a578564f62ba2e1fd7",
+    "learning_U": 47499180685,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60345,
+    "archive_sha256": "734f0cbb42272fd2ec1056fd5a79e2cde6f94147992d3d87ed9304bd075657f8",
+    "metering_digest": "91f302b24dcdef28aeeb72defbee0fc38620263b31ea1fe2d27faeec8a89a874",
+    "learning_U": 48479570118,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60346,
+    "archive_sha256": "c5a47ff8251662bc401cc23c98fdda559a18157878306c909460a5e0cd225c16",
+    "metering_digest": "eb9db7f4ae2c55b9848e3049d8509c654306d6c28b1674aca0584fa4ec2e855a",
+    "learning_U": 54348842060,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60347,
+    "archive_sha256": "e7c2ce884a4667a8b20137e048eac20e19be36335eb9587392b8b63ff4b553e2",
+    "metering_digest": "6368dc626939e4364de9bbc5d1246ac2e59af179043e8f046fc073fe699b45b2",
+    "learning_U": 54956531368,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60348,
+    "archive_sha256": "bc97bed2b7f080ba393b11c94c334b7eac0111a750067fa8b7247a3c2fd373f2",
+    "metering_digest": "22bcc474f2dad3e06c182d5158a8e7e5922ce3516d4d9045b63532359444db0c",
+    "learning_U": 51688246723,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60349,
+    "archive_sha256": "a7feb0fa9c52cab879a5ed2cd620f515ba2e43c50c6d89cd4802c4dd50663ab9",
+    "metering_digest": "2f4ede3d986b4c821414afbc6415ddc62c9ae95627e56ccac137be7075d51176",
+    "learning_U": 43889934721,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60350,
+    "archive_sha256": "aec6eb7bc7ea7c317d8437d22fcc759736d6bfd6ef8d831a1fa341e1ef1e7d34",
+    "metering_digest": "af3274bbe982f91c998aab6213b3565939240354400d8ffaea7a2b8a43cdb5a1",
+    "learning_U": 52165254949,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "A_capped",
+    "source_arm": "A_R21_no_stitch",
+    "seed": 60351,
+    "archive_sha256": "b22c0551031a1f96c83625977aacf228e90ec28a0370e198a420fcc3add1474e",
+    "metering_digest": "1ad73957fbfd6978757fbe0f7727f67722fc0443f7f9e862f13b035937a7f330",
+    "learning_U": 52602387043,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60332,
+    "archive_sha256": "3de4f88c07b1085c421eadc3cce3c6350913a47031315607e2b835e38361e0e7",
+    "metering_digest": "86e7811cd6b9923c543af76d890f8b49909abd891d8ef9b62ee93d643de15e36",
+    "learning_U": 63649523375,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60333,
+    "archive_sha256": "b84a56a9cd6668d2ad6fe626c60972cfc67a45619b16cab05de0e6b16d688218",
+    "metering_digest": "074931bfde6a4e411c51a9971746aee6da23fd367f1d27d46e415cc9ce43c9cd",
+    "learning_U": 67411479685,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60334,
+    "archive_sha256": "5b05715abb959d19c2e0569365eb3a7c3b29691c4e71c784a9e28bca6b4a2afc",
+    "metering_digest": "c6965f1f99731fb15ef56d8b6caa7880f923a5d334b61f6e71324f501825d2ac",
+    "learning_U": 64004387055,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60335,
+    "archive_sha256": "c82a49d06feb3ac2b3a5e381e341fc890e495491d0dcdc96dc56d2411d89de5c",
+    "metering_digest": "1c841596b0b9d195cd5fde5403cc30c8f22ddb5c10b6c1d7ae27f23b07e9961d",
+    "learning_U": 65733661638,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60336,
+    "archive_sha256": "5452cac639905e8d243331f055efbd9ed8a969215318b78153ac11c4475df7f8",
+    "metering_digest": "fa1a253348fe8cfb6efee4a2d5dec93ef436ac588678184254b08a95df314a8a",
+    "learning_U": 58236569149,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60337,
+    "archive_sha256": "f4c48e0c9434a2c3f181a268d9e88b41222548ea78da3ed3784d0285799942ac",
+    "metering_digest": "7a1c76f77cd6cee6e03938baf6069c4335c9f3462bf79fa7d21d019afee4ae60",
+    "learning_U": 64690494178,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60338,
+    "archive_sha256": "f2b5524891e4b6397c11a8aa30fbb15aca30efc9a4900f77448d16105f4f8382",
+    "metering_digest": "ffd72b45d841d164cf230c8af7434f33adfc5ed7153f0ec8f6a185e99aea5144",
+    "learning_U": 54476675790,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60339,
+    "archive_sha256": "0d837f4fd92715ef3a55c063dd26d784ad8ff9d1db88ad47396737d53d3823fd",
+    "metering_digest": "98b8963acde7b9e5beb753d085e0c4f9cb63a755ddf8e6530670f03997000365",
+    "learning_U": 66600109870,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60340,
+    "archive_sha256": "9dc7468c48cddbc99e3f3317cf70e4406ef3e3982e8e562c1c321c9ccb9cc197",
+    "metering_digest": "da5ec6811788bfed7385f0f4e01c2b093eebea0e515c3920fb718739859a97b4",
+    "learning_U": 59139471723,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60341,
+    "archive_sha256": "7b67f98fe6a46ecee8606dcc12c24f4c74a5a4d81d1ca5d16ed7a7224412aac7",
+    "metering_digest": "2f68a5b366929abee050af1bce6839d1532ab1e0da4066745b6264005ab7fb35",
+    "learning_U": 67203848392,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60343,
+    "archive_sha256": "5bb404fbdb60b81ca2978c495bcbc0d1ef8889f5d6a2037c38f8b5f1c675274f",
+    "metering_digest": "dc0082da15970479b1905c1d0228c6f342307561dafd4a2d46dafa9268b587e2",
+    "learning_U": 64809423537,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60344,
+    "archive_sha256": "ad8e6c34ff049cb207d70a9a9c1e35b2e7fc4c00be28290bddd022fe3cbce0e9",
+    "metering_digest": "fc4f1e4999182d2ba97175e04277fa715b0bfae567e3a53ced82151c1717f974",
+    "learning_U": 58350405333,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60345,
+    "archive_sha256": "ecb05382b15fbf8bc5eca8870d4d425da6437b60484d6f86f872f8248b9aeb83",
+    "metering_digest": "28b53acbbd68ae07ed56364b446803a288dfdad14a763da18c9e1ed09cd5338e",
+    "learning_U": 69676314715,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60346,
+    "archive_sha256": "1656e43284b85b6fbdd9c8db765901adf5c3509bcb48f9e130be33ed86ece0d8",
+    "metering_digest": "ba3954c41271a8991d14d70aaa5c408e342951f944f564e5495e017af44e891c",
+    "learning_U": 69793512802,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60347,
+    "archive_sha256": "06f0d9a158c1c67d20646dab373ab8a6a9107203c2c0ef4e269f66d899fe9d5a",
+    "metering_digest": "5b712e7dbef7a61535d1f9a629cf0daad83499d2191dedc9cd709cb848da902d",
+    "learning_U": 62439306607,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60348,
+    "archive_sha256": "94e75fe55f6279cbe86eca404110027419b29afb2f37a3ab1b5b426c0b52a21a",
+    "metering_digest": "c0ac9c65fe9978a6f41d1c9f399da873c21519cef1a57e477802e282ee79c5e5",
+    "learning_U": 70476948857,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60350,
+    "archive_sha256": "ab52e98ca3fb5c476ceacbf3f5e6b40f857896d259838156b19baf2a135ebb31",
+    "metering_digest": "00e160cdc1fbe255d7d6cd1157dca6f208e0765f209956b8413eaf6bffcbd68f",
+    "learning_U": 68390529575,
+    "status": "historical_nonbinding_reference"
+  },
+  {
+    "capped_arm": "H_capped",
+    "source_arm": "H_E1_no_stitch",
+    "seed": 60351,
+    "archive_sha256": "2c62a55c8d48f1d53053ab49d95b46231495055c12d16cf72603bee1c403237f",
+    "metering_digest": "8a3ab532faa5898a7e49ac6b70dab1749d090f617474741c5980eced2901f40c",
+    "learning_U": 65905254041,
+    "status": "historical_nonbinding_reference"
+  }
+]

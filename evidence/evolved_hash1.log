@@ -1,0 +1,4 @@
+snapshot evolved shared 96094246 total 603551772 complete True informative True accepted False
+reference 176306013 77422750 1 False 2
+candidate 176306013 77422750 1 False 2
+independent reference exact equality {'equal_dev': True, 'equal_val': True, 'independent_counterfactual_meter': {'version': 'F0-events-v3', 'vm_steps': 4359, 'obs_ops': 250876, 'qf_lia_ops': 0, 'obj_exp': 288, 'meta_exp': 0, 'U': 96087532, 'limit': 1200000000, 'denied': None}, 'independent_bank_U': {'dev': 40375794, 'val': 55705024}, 'shared_bank_U': {'dev': 40375794, 'val': 55705024}}

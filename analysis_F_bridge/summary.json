@@ -1,0 +1,3315 @@
+{
+  "complete": [
+    {
+      "arm": "F_bridge",
+      "seed": 60332,
+      "gens": 20,
+      "null_transitions": 1,
+      "denials": 2,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 3,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 5,
+      "bridge_passed": 5,
+      "bridge_rejected": 0,
+      "bridge_U": 10455328458,
+      "learning_U": 71922318297,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 4,
+      "held_U": 100760828,
+      "transfer_U": 256986840,
+      "peak_transfer": 4,
+      "cpu_ns": 218012784085,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 18,
+        "truncated_before_commit": 1
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 33,
+        "dev_rejected:insufficient_gain": 36,
+        "second_order_regression:hindsight": 24,
+        "val_accepted:effort_gain": 4,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 3,
+        "second_order_regression:meta_queue": 11,
+        "dev_rejected:coverage_regression": 25,
+        "second_order_neutral": 6,
+        "val_rejected:effort_cost_regression": 1,
+        "second_order_regression:hindsight,meta_queue": 1
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 4,
+        "dev_rejected:coverage_regression": 15,
+        "dev_rejected:occam_gate_bloat": 1,
+        "val_rejected:effort_cost_regression": 1,
+        "dev_rejected:insufficient_gain": 1
+      },
+      "bridge_prune_passed": 4,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "71f5ee0787688a5e428890c86c0c07d423e62143e63536584767d6e5bc50aa9a",
+      "semantic_digest": "a59134704537989968aff23f2c761c25d870091f4857af84807eda3463d3edc0"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60333,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 2,
+      "bridge_passed": 2,
+      "bridge_rejected": 0,
+      "bridge_U": 5011254121,
+      "learning_U": 68645020188,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 1,
+      "transfer_solved": 4,
+      "held_U": 146987006,
+      "transfer_U": 799253639,
+      "peak_transfer": 4,
+      "cpu_ns": 322484211471,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 38,
+        "dev_rejected:insufficient_gain": 39,
+        "second_order_regression:hindsight": 20,
+        "dev_rejected:occam_gate_bloat": 11,
+        "second_order_gain:meta_queue": 1,
+        "second_order_neutral": 1,
+        "val_accepted:effort_gain": 1,
+        "dev_rejected:coverage_regression": 23,
+        "second_order_regression:meta_queue": 17,
+        "val_rejected:occam_gate_bloat": 1,
+        "dev_rejected:compression_cost_regression": 1
+      },
+      "prune_candidate_reasons": {
+        "dev_rejected:occam_gate_bloat": 8,
+        "val_accepted:effort_gain": 1,
+        "dev_rejected:coverage_regression": 23,
+        "dev_rejected:insufficient_gain": 3,
+        "val_rejected:occam_gate_bloat": 1,
+        "dev_rejected:compression_cost_regression": 1
+      },
+      "bridge_prune_passed": 1,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "cc8ea1b9e42c63f0a5c842b01f36415671ddc09c5416f327388ff726937fda18",
+      "semantic_digest": "0aab08f50e348354f247d8e65ceb3e7269334064031801c9da46c3809780f7b8"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60334,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 3,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 4,
+      "bridge_passed": 4,
+      "bridge_rejected": 0,
+      "bridge_U": 4912492651,
+      "learning_U": 69683506524,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 1,
+      "transfer_solved": 2,
+      "held_U": 161788516,
+      "transfer_U": 296988643,
+      "peak_transfer": 2,
+      "cpu_ns": 238490132526,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 31,
+        "dev_rejected:insufficient_gain": 41,
+        "second_order_regression:hindsight": 30,
+        "val_accepted:effort_gain": 3,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 2,
+        "val_rejected:insufficient_gain": 1,
+        "second_order_regression:meta_queue": 8,
+        "dev_rejected:coverage_regression": 22,
+        "second_order_neutral": 10,
+        "dev_rejected:effort_cost_regression": 1,
+        "val_rejected:effort_cost_regression": 1,
+        "dev_rejected:compression_cost_regression": 2,
+        "second_order_regression:hindsight,meta_queue": 2
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 3,
+        "val_rejected:insufficient_gain": 1,
+        "dev_rejected:coverage_regression": 18,
+        "dev_rejected:insufficient_gain": 3,
+        "dev_rejected:effort_cost_regression": 1,
+        "val_rejected:effort_cost_regression": 1,
+        "dev_rejected:compression_cost_regression": 1
+      },
+      "bridge_prune_passed": 3,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "c38a0bc8f2d67f697dd4978c929fdecd8272b43928547c051c26201448a52108",
+      "semantic_digest": "9d63b306af2ca96b5dc21f429024af759b77b16a21d513320883012171d10ebc"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60335,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 3,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 3,
+      "bridge_passed": 3,
+      "bridge_rejected": 0,
+      "bridge_U": 6437220340,
+      "learning_U": 69885834610,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 4,
+      "held_U": 98022521,
+      "transfer_U": 395526136,
+      "peak_transfer": 4,
+      "cpu_ns": 163022437067,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 32,
+        "dev_rejected:insufficient_gain": 39,
+        "second_order_regression:hindsight": 26,
+        "dev_rejected:occam_gate_bloat": 3,
+        "second_order_gain:meta_queue": 1,
+        "val_accepted:effort_gain": 2,
+        "second_order_regression:meta_queue": 12,
+        "second_order_gain:library": 1,
+        "dev_rejected:coverage_regression": 26,
+        "second_order_neutral": 6,
+        "second_order_regression:hindsight,meta_queue": 4,
+        "dev_rejected:compression_cost_regression": 1
+      },
+      "prune_candidate_reasons": {
+        "dev_rejected:occam_gate_bloat": 1,
+        "val_accepted:effort_gain": 2,
+        "dev_rejected:coverage_regression": 19,
+        "dev_rejected:insufficient_gain": 2
+      },
+      "bridge_prune_passed": 2,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "3eebec0f0b5498c5124843a2d1d9c25c42247d1eb20e272ee170ece0f811763d",
+      "semantic_digest": "1b3645708d540803e589ac708ea4ff5e6604bc09f7c120605ffb78b54e30dd3d"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60336,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 3,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 4,
+      "bridge_passed": 4,
+      "bridge_rejected": 0,
+      "bridge_U": 5965006076,
+      "learning_U": 57447773312,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 5,
+      "held_U": 136341887,
+      "transfer_U": 649900876,
+      "peak_transfer": 5,
+      "cpu_ns": 184080536878,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 37,
+        "dev_rejected:insufficient_gain": 41,
+        "second_order_regression:hindsight": 31,
+        "val_accepted:effort_gain": 3,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 3,
+        "dev_rejected:coverage_regression": 10,
+        "second_order_regression:meta_queue": 7,
+        "second_order_neutral": 3,
+        "dev_rejected:effort_cost_regression": 1,
+        "dev_rejected:compression_cost_regression": 2
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 3,
+        "dev_rejected:insufficient_gain": 2,
+        "dev_rejected:coverage_regression": 9,
+        "dev_rejected:effort_cost_regression": 1,
+        "dev_rejected:compression_cost_regression": 1,
+        "dev_rejected:occam_gate_bloat": 2
+      },
+      "bridge_prune_passed": 3,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "075f6d72e418f050c493c1afa2fb8f031b278d269f88b15afde0eafceec553b7",
+      "semantic_digest": "256ac57a3acd3904a13b36dcdbed723f0cbf8b8c09be481a7a422f39b0403d5d"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60337,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 2,
+      "bridge_passed": 2,
+      "bridge_rejected": 0,
+      "bridge_U": 5530011537,
+      "learning_U": 67313947659,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 4,
+      "held_U": 86886932,
+      "transfer_U": 513817843,
+      "peak_transfer": 4,
+      "cpu_ns": 200789404204,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 37,
+        "dev_rejected:insufficient_gain": 37,
+        "second_order_regression:hindsight": 23,
+        "val_rejected:insufficient_gain": 2,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 9,
+        "dev_rejected:coverage_regression": 23,
+        "val_rejected:occam_gate_bloat": 1,
+        "second_order_neutral": 1,
+        "val_accepted:effort_gain": 1,
+        "second_order_regression:meta_queue": 16
+      },
+      "prune_candidate_reasons": {
+        "val_rejected:insufficient_gain": 2,
+        "val_accepted:effort_gain": 1,
+        "dev_rejected:coverage_regression": 22,
+        "dev_rejected:occam_gate_bloat": 8,
+        "dev_rejected:insufficient_gain": 2
+      },
+      "bridge_prune_passed": 1,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "697bbaf3d424cc7e02cf3649efb5b7c65e439198e46453978f9d0cae7ce7c2c4",
+      "semantic_digest": "97f5ad7fd324a741e027af01b407168394347ebbf59b5dfe5d97d173cab5a97d"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60338,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 3,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "library;meta_queue;prune;queue",
+      "bridge_candidates": 4,
+      "bridge_passed": 4,
+      "bridge_rejected": 0,
+      "bridge_U": 7036670456,
+      "learning_U": 59551830253,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 3,
+      "held_U": 133240991,
+      "transfer_U": 463751418,
+      "peak_transfer": 3,
+      "cpu_ns": 115103156462,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 28,
+        "dev_rejected:insufficient_gain": 39,
+        "second_order_regression:hindsight": 30,
+        "val_accepted:effort_gain": 3,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 18,
+        "dev_rejected:coverage_regression": 15,
+        "second_order_regression:meta_queue": 16,
+        "second_order_gain:library": 2,
+        "second_order_neutral": 1
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 3,
+        "dev_rejected:coverage_regression": 15,
+        "dev_rejected:occam_gate_bloat": 15,
+        "dev_rejected:insufficient_gain": 1
+      },
+      "bridge_prune_passed": 3,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "d2103cbfa65cf29b509647c6f7ee087556fc75d20464df3d688bf6e111bbf079",
+      "semantic_digest": "93a35fae901a0fcbbbc6c41d343f473174048ed4b192da54227235e90d0f52ab"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60339,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 2,
+      "bridge_passed": 2,
+      "bridge_rejected": 0,
+      "bridge_U": 3330861591,
+      "learning_U": 69462337233,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 5,
+      "held_U": 119256748,
+      "transfer_U": 831706720,
+      "peak_transfer": 5,
+      "cpu_ns": 166287870643,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:effort_gain": 2,
+        "second_order_regression:library": 38,
+        "dev_rejected:insufficient_gain": 39,
+        "second_order_regression:hindsight": 22,
+        "dev_rejected:occam_gate_bloat": 8,
+        "second_order_gain:meta_queue": 1,
+        "second_order_neutral": 1,
+        "val_rejected:insufficient_gain": 1,
+        "dev_rejected:coverage_regression": 26,
+        "second_order_regression:meta_queue": 17,
+        "val_rejected:occam_gate_bloat": 1
+      },
+      "prune_candidate_reasons": {
+        "dev_rejected:occam_gate_bloat": 5,
+        "val_rejected:insufficient_gain": 1,
+        "val_accepted:effort_gain": 1,
+        "dev_rejected:coverage_regression": 25,
+        "dev_rejected:insufficient_gain": 3
+      },
+      "bridge_prune_passed": 1,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "4aabf49e717cb52b40ee5d1bfc91a54a9d43718a9dcbb70cf09735a36b3eec7b",
+      "semantic_digest": "f240d9e4ea0a6b4197ba141fc003713befb21b40e0f821566a7b18489b746cee"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60340,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 3,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "library;meta_queue;prune;queue",
+      "bridge_candidates": 4,
+      "bridge_passed": 2,
+      "bridge_rejected": 2,
+      "bridge_U": 6801823002,
+      "learning_U": 62822488678,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 5,
+      "held_U": 102034960,
+      "transfer_U": 623234346,
+      "peak_transfer": 5,
+      "cpu_ns": 124560113606,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 32,
+        "dev_rejected:insufficient_gain": 42,
+        "second_order_regression:hindsight": 25,
+        "bridge_rejected:non_regression": 2,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 13,
+        "val_accepted:effort_gain": 1,
+        "second_order_regression:meta_queue": 17,
+        "dev_rejected:coverage_regression": 18,
+        "second_order_gain:library": 2
+      },
+      "prune_candidate_reasons": {
+        "bridge_rejected:non_regression": 1,
+        "val_accepted:effort_gain": 1,
+        "dev_rejected:occam_gate_bloat": 11,
+        "dev_rejected:coverage_regression": 18,
+        "dev_rejected:insufficient_gain": 5
+      },
+      "bridge_prune_passed": 1,
+      "bridge_prune_rejected": 1,
+      "archive_sha256": "9bc0c974916d9b091fce70f13c34f5b2ed470653861fd00157218455db174563",
+      "semantic_digest": "83f8084515b522ac712552c660ae4a2d3bb08afbf361d20206203c56618d28ef"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60341,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 3,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 5,
+      "bridge_passed": 5,
+      "bridge_rejected": 0,
+      "bridge_U": 6288967108,
+      "learning_U": 71363098540,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 2,
+      "held_U": 80879629,
+      "transfer_U": 602395706,
+      "peak_transfer": 3,
+      "cpu_ns": 217398137896,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 37,
+        "dev_rejected:insufficient_gain": 40,
+        "second_order_neutral": 7,
+        "second_order_regression:hindsight": 26,
+        "val_accepted:effort_gain": 4,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 8,
+        "dev_rejected:coverage_regression": 20,
+        "second_order_regression:meta_queue": 10
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 4,
+        "dev_rejected:coverage_regression": 20,
+        "dev_rejected:insufficient_gain": 3,
+        "dev_rejected:occam_gate_bloat": 5
+      },
+      "bridge_prune_passed": 4,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "8c3632cda7e63d7d5b161886b64aaaf2ed74c4948ded9e8282ca1c1cd4a66129",
+      "semantic_digest": "1ba968cb7427166d7723de950f267c73ee44d141a36e111ba3bd30c6019d346a"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60342,
+      "gens": 20,
+      "null_transitions": 1,
+      "denials": 4,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 3,
+      "bridge_passed": 3,
+      "bridge_rejected": 0,
+      "bridge_U": 5209158724,
+      "learning_U": 71811745469,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 4,
+      "held_U": 63127752,
+      "transfer_U": 556498896,
+      "peak_transfer": 4,
+      "cpu_ns": 234992104440,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 3,
+        "completed": 16,
+        "truncated_before_commit": 1
+      },
+      "candidate_reasons": {
+        "dev_rejected:occam_gate_bloat": 9,
+        "second_order_regression:library": 33,
+        "dev_rejected:insufficient_gain": 38,
+        "second_order_regression:hindsight": 20,
+        "val_accepted:coverage_gain": 1,
+        "second_order_neutral": 3,
+        "dev_rejected:coverage_regression": 17,
+        "second_order_gain:meta_queue": 1,
+        "val_accepted:effort_gain": 2,
+        "second_order_regression:meta_queue": 13
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 1,
+        "dev_rejected:occam_gate_bloat": 6,
+        "dev_rejected:coverage_regression": 16,
+        "dev_rejected:insufficient_gain": 4
+      },
+      "bridge_prune_passed": 1,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "97db22f23213731e29de996a20cabf8bb213aa1afeb0e506a953ce0e6ca8b2e7",
+      "semantic_digest": "1d04eabcda5f8270d2c5804f5e45b619c6c0e97e351a5ae12c49186f001e9bc0"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60343,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 3,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 7,
+      "bridge_passed": 4,
+      "bridge_rejected": 3,
+      "bridge_U": 11997719920,
+      "learning_U": 68159677005,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 5,
+      "held_U": 43066512,
+      "transfer_U": 620449251,
+      "peak_transfer": 5,
+      "cpu_ns": 186378282655,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 37,
+        "dev_rejected:insufficient_gain": 40,
+        "second_order_regression:hindsight": 29,
+        "dev_rejected:occam_gate_bloat": 8,
+        "second_order_gain:meta_queue": 1,
+        "bridge_rejected:non_regression": 3,
+        "val_rejected:occam_gate_bloat": 1,
+        "second_order_regression:meta_queue": 8,
+        "dev_rejected:coverage_regression": 13,
+        "joint_meta_rejected:second_order_regression:meta_queue": 1,
+        "val_accepted:effort_gain": 2,
+        "second_order_gain:library": 1,
+        "second_order_neutral": 8,
+        "dev_rejected:effort_cost_regression": 1
+      },
+      "prune_candidate_reasons": {
+        "dev_rejected:occam_gate_bloat": 2,
+        "bridge_rejected:non_regression": 3,
+        "dev_rejected:insufficient_gain": 3,
+        "val_accepted:effort_gain": 2,
+        "dev_rejected:coverage_regression": 10,
+        "dev_rejected:effort_cost_regression": 1
+      },
+      "bridge_prune_passed": 2,
+      "bridge_prune_rejected": 3,
+      "archive_sha256": "9c1d7b9dd2d1f6b84b9e40a298a0c7cae4322b3202107adfe9933bd4a9bcce1f",
+      "semantic_digest": "267bf48759e61395cdb50018c8e135408613af9aa8f7bffe7969c86bcaa36a02"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60344,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 3,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 5,
+      "bridge_passed": 5,
+      "bridge_rejected": 0,
+      "bridge_U": 9249271249,
+      "learning_U": 64545251209,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 5,
+      "held_U": 88373835,
+      "transfer_U": 883929501,
+      "peak_transfer": 5,
+      "cpu_ns": 134733014081,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 36,
+        "dev_rejected:insufficient_gain": 37,
+        "second_order_regression:hindsight": 31,
+        "val_accepted:effort_gain": 4,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 6,
+        "second_order_regression:meta_queue": 3,
+        "dev_rejected:coverage_regression": 11,
+        "second_order_neutral": 9,
+        "dev_rejected:effort_cost_regression": 1,
+        "dev_rejected:compression_cost_regression": 2
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 4,
+        "dev_rejected:coverage_regression": 11,
+        "dev_rejected:effort_cost_regression": 1,
+        "dev_rejected:occam_gate_bloat": 4,
+        "dev_rejected:compression_cost_regression": 1
+      },
+      "bridge_prune_passed": 4,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "fc3eabf3d33213ac338df23464b2076a0bd7b8a635755e7c2a23a26c6302df82",
+      "semantic_digest": "6f6ca5b23c8faa7ae9f89816a8221e435c295890102c322588bdf77ab11abbff"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60345,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 3,
+      "bridge_passed": 3,
+      "bridge_rejected": 0,
+      "bridge_U": 3189454390,
+      "learning_U": 70984569490,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 5,
+      "held_U": 139252812,
+      "transfer_U": 791122520,
+      "peak_transfer": 5,
+      "cpu_ns": 176352205778,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 36,
+        "dev_rejected:insufficient_gain": 44,
+        "second_order_regression:hindsight": 24,
+        "val_accepted:effort_gain": 2,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 6,
+        "val_rejected:occam_gate_bloat": 2,
+        "second_order_regression:meta_queue": 17,
+        "dev_rejected:coverage_regression": 23
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 2,
+        "dev_rejected:insufficient_gain": 7,
+        "dev_rejected:coverage_regression": 23,
+        "dev_rejected:occam_gate_bloat": 5
+      },
+      "bridge_prune_passed": 2,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "11e35735216442b76078d4dc25a47b9bb7185e1b084291e1d103d1747f268d92",
+      "semantic_digest": "e9ffab090896c817708314635cc79b7f7fcc969ae79dc3e91219396ada2ab3f2"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60346,
+      "gens": 20,
+      "null_transitions": 1,
+      "denials": 2,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 5,
+      "bridge_passed": 5,
+      "bridge_rejected": 0,
+      "bridge_U": 9609649353,
+      "learning_U": 71758623270,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 1,
+      "transfer_solved": 5,
+      "held_U": 118596510,
+      "transfer_U": 913188097,
+      "peak_transfer": 5,
+      "cpu_ns": 220276417719,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 2,
+        "completed": 17,
+        "campaign_exhausted": 1
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 35,
+        "dev_rejected:insufficient_gain": 33,
+        "second_order_regression:hindsight": 25,
+        "val_accepted:effort_gain": 4,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 4,
+        "val_rejected:insufficient_gain": 1,
+        "second_order_regression:meta_queue": 14,
+        "dev_rejected:coverage_regression": 18
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 4,
+        "val_rejected:insufficient_gain": 1,
+        "dev_rejected:coverage_regression": 18,
+        "dev_rejected:occam_gate_bloat": 1,
+        "dev_rejected:insufficient_gain": 2
+      },
+      "bridge_prune_passed": 4,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "e2bfed9a5cb5e62432c1f7e2201285b530aec58b94b110c6b92d394b5f6f85c5",
+      "semantic_digest": "02909e34b8dff1e91a6b52e46fb327843136219ba7624e06e3631fb7f06a0c5e"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60347,
+      "gens": 20,
+      "null_transitions": 1,
+      "denials": 2,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 4,
+      "bridge_passed": 2,
+      "bridge_rejected": 2,
+      "bridge_U": 8823322463,
+      "learning_U": 71758534159,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 5,
+      "held_U": 179271211,
+      "transfer_U": 444272423,
+      "peak_transfer": 5,
+      "cpu_ns": 176528090200,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 2,
+        "completed": 17,
+        "campaign_exhausted": 1
+      },
+      "candidate_reasons": {
+        "val_accepted:effort_gain": 2,
+        "second_order_regression:library": 32,
+        "dev_rejected:insufficient_gain": 37,
+        "second_order_regression:hindsight": 27,
+        "dev_rejected:coverage_regression": 17,
+        "second_order_gain:meta_queue": 1,
+        "val_rejected:insufficient_gain": 1,
+        "dev_rejected:occam_gate_bloat": 6,
+        "second_order_regression:meta_queue": 1,
+        "second_order_neutral": 15,
+        "val_rejected:effort_cost_regression": 1,
+        "bridge_rejected:non_regression": 2,
+        "dev_rejected:effort_cost_regression": 1
+      },
+      "prune_candidate_reasons": {
+        "val_rejected:insufficient_gain": 1,
+        "val_accepted:effort_gain": 1,
+        "dev_rejected:coverage_regression": 16,
+        "dev_rejected:occam_gate_bloat": 5,
+        "val_rejected:effort_cost_regression": 1,
+        "bridge_rejected:non_regression": 2,
+        "dev_rejected:effort_cost_regression": 1,
+        "dev_rejected:insufficient_gain": 1
+      },
+      "bridge_prune_passed": 1,
+      "bridge_prune_rejected": 2,
+      "archive_sha256": "355232d7075d33f3661fd24e49717459591200ac5e7106efd9aee1f646dce2ac",
+      "semantic_digest": "a75298727a60f51e5722aa3bfe748968013136021d91b11449f896d51646fdad"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60348,
+      "gens": 20,
+      "null_transitions": 2,
+      "denials": 2,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 3,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 5,
+      "bridge_passed": 5,
+      "bridge_rejected": 0,
+      "bridge_U": 9722735718,
+      "learning_U": 71780822545,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 3,
+      "transfer_solved": 6,
+      "held_U": 143057328,
+      "transfer_U": 1050680887,
+      "peak_transfer": 6,
+      "cpu_ns": 223979898852,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 2,
+        "completed": 16,
+        "campaign_exhausted": 2
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 33,
+        "dev_rejected:insufficient_gain": 32,
+        "second_order_regression:hindsight": 20,
+        "val_accepted:effort_gain": 4,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 10,
+        "dev_rejected:coverage_regression": 21,
+        "second_order_neutral": 1,
+        "second_order_regression:meta_queue": 14
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 4,
+        "dev_rejected:coverage_regression": 21,
+        "dev_rejected:occam_gate_bloat": 7,
+        "dev_rejected:insufficient_gain": 1
+      },
+      "bridge_prune_passed": 4,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "01de576cbdb56cea6397651613f5aafdd4a7594ee2383b3b0739b847495e2dd5",
+      "semantic_digest": "751913886eeeee412c612adfd6440e73158a3aa20a85b3bb5932d43ea8953614"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60349,
+      "gens": 20,
+      "null_transitions": 2,
+      "denials": 6,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 2,
+      "bridge_passed": 2,
+      "bridge_rejected": 0,
+      "bridge_U": 4450823336,
+      "learning_U": 71758577797,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 4,
+      "held_U": 82927082,
+      "transfer_U": 756321619,
+      "peak_transfer": 4,
+      "cpu_ns": 224973931189,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 6,
+        "completed": 12,
+        "campaign_exhausted": 2
+      },
+      "candidate_reasons": {
+        "dev_rejected:occam_gate_bloat": 4,
+        "second_order_regression:library": 28,
+        "dev_rejected:insufficient_gain": 31,
+        "second_order_neutral": 11,
+        "second_order_regression:hindsight": 25,
+        "val_accepted:coverage_gain": 1,
+        "dev_rejected:coverage_regression": 12,
+        "second_order_gain:meta_queue": 1,
+        "val_accepted:effort_gain": 1,
+        "second_order_regression:meta_queue": 1,
+        "val_rejected:occam_gate_bloat": 1
+      },
+      "prune_candidate_reasons": {
+        "dev_rejected:coverage_regression": 11,
+        "val_accepted:effort_gain": 1,
+        "dev_rejected:insufficient_gain": 2,
+        "val_rejected:occam_gate_bloat": 1,
+        "dev_rejected:occam_gate_bloat": 1
+      },
+      "bridge_prune_passed": 1,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "8689dfd62c6fd3a7fe7ff15632330d0dafeb42d87283a5cc1a5f84be7aeefc26",
+      "semantic_digest": "3a19d18be52782064bce0338cbd5ea463b5955bb00902f647c4e3393f03a2c9a"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60350,
+      "gens": 20,
+      "null_transitions": 1,
+      "denials": 2,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 2,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 4,
+      "bridge_passed": 4,
+      "bridge_rejected": 0,
+      "bridge_U": 7669747356,
+      "learning_U": 71908056396,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 0,
+      "transfer_solved": 4,
+      "held_U": 55624917,
+      "transfer_U": 719282339,
+      "peak_transfer": 4,
+      "cpu_ns": 194409314497,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 18,
+        "truncated_before_commit": 1
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 33,
+        "dev_rejected:insufficient_gain": 37,
+        "second_order_regression:hindsight": 23,
+        "val_accepted:effort_gain": 3,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 9,
+        "dev_rejected:coverage_regression": 22,
+        "second_order_regression:meta_queue": 16,
+        "dev_rejected:effort_cost_regression": 1
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 3,
+        "dev_rejected:coverage_regression": 21,
+        "dev_rejected:occam_gate_bloat": 6,
+        "dev_rejected:insufficient_gain": 3,
+        "dev_rejected:effort_cost_regression": 1
+      },
+      "bridge_prune_passed": 3,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "8c89e122b113db8b2ad67a652e3e4139a9890e436ff0a4f97b3f629c4d563522",
+      "semantic_digest": "1111e30a5bece45c64fb8b1b743960eefefe3ace4509c5175cbd00b7908cbc7a"
+    },
+    {
+      "arm": "F_bridge",
+      "seed": 60351,
+      "gens": 20,
+      "null_transitions": 0,
+      "denials": 1,
+      "hard_commit_failures": 0,
+      "meta_promotions": 1,
+      "object_promotions": 3,
+      "joint_promotions": 0,
+      "slots_changed": "meta_queue;prune;queue",
+      "bridge_candidates": 4,
+      "bridge_passed": 4,
+      "bridge_rejected": 0,
+      "bridge_U": 6579175743,
+      "learning_U": 69705336022,
+      "selected_regressive_compression": 0,
+      "task_proposals": 0,
+      "task_admissions": 0,
+      "library_reversions": 0,
+      "held_solved": 1,
+      "transfer_solved": 5,
+      "held_U": 97969583,
+      "transfer_U": 934396404,
+      "peak_transfer": 5,
+      "cpu_ns": 217463056613,
+      "status": "complete",
+      "generations": 20,
+      "transition_statuses": {
+        "truncated_completed": 1,
+        "completed": 19
+      },
+      "candidate_reasons": {
+        "val_accepted:coverage_gain": 1,
+        "second_order_regression:library": 38,
+        "dev_rejected:insufficient_gain": 36,
+        "second_order_regression:hindsight": 23,
+        "val_accepted:effort_gain": 3,
+        "second_order_gain:meta_queue": 1,
+        "dev_rejected:occam_gate_bloat": 8,
+        "val_rejected:insufficient_gain": 1,
+        "dev_rejected:coverage_regression": 23,
+        "second_order_neutral": 4,
+        "second_order_regression:meta_queue": 12
+      },
+      "prune_candidate_reasons": {
+        "val_accepted:effort_gain": 3,
+        "val_rejected:insufficient_gain": 1,
+        "dev_rejected:coverage_regression": 20,
+        "dev_rejected:occam_gate_bloat": 7
+      },
+      "bridge_prune_passed": 3,
+      "bridge_prune_rejected": 0,
+      "archive_sha256": "88cb3a77c3e9a6952db4b382031ef180d539c983ce7a7570329df00893686302",
+      "semantic_digest": "923fb310a30592a1c342448d843c97767a8c2cb3f7a7f3ef282c73f449521ddd"
+    }
+  ],
+  "partial": [],
+  "unstarted": [],
+  "aggregate_complete": {
+    "learning_U": 1372269348656,
+    "transfer_solved": 86,
+    "transfer_U": 13103704104,
+    "held_solved": 7,
+    "held_U": 2177467560,
+    "hard_commit_failures": 0,
+    "bridge_candidates": 77,
+    "bridge_passed": 70,
+    "bridge_rejected": 7,
+    "bridge_prune_passed": 48,
+    "bridge_prune_rejected": 6,
+    "selected_regressive_compression": 0,
+    "null_transitions": 9,
+    "denials": 33,
+    "meta_promotions": 24,
+    "object_promotions": 49,
+    "joint_promotions": 0,
+    "bridge_U": 138270693592,
+    "cpu_ns": 3940315100862,
+    "seeds": 20,
+    "peak_regressed": 1
+  },
+  "paired_complete": {
+    "A_capped": {
+      "learning_U": 1001859813577,
+      "transfer_solved": 84,
+      "transfer_U": 10704179613,
+      "held_solved": 8,
+      "held_U": 2624882947,
+      "seeds": 20,
+      "transfer_U_ratio_F": 1.224167061629443,
+      "transfer_solved_delta_F": 2,
+      "median_paired_transfer_U_ratio_F": 1.1689057336951763
+    },
+    "H_capped": {
+      "learning_U": 1304487894158,
+      "transfer_solved": 85,
+      "transfer_U": 13262447963,
+      "held_solved": 7,
+      "held_U": 2203890015,
+      "seeds": 20,
+      "transfer_U_ratio_F": 0.9880305762976135,
+      "transfer_solved_delta_F": 1,
+      "median_paired_transfer_U_ratio_F": 1.0
+    }
+  },
+  "bounds": {
+    "remaining": 0,
+    "maximum_solved": 86,
+    "minimum_final_transfer_U": 13103704104,
+    "minimum_additional_solved_to_pass": 0,
+    "maximum_additional_U_to_pass": -1864315511,
+    "mathematical_no_go": true
+  },
+  "bridge_events": [
+    {
+      "seed": 60332,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 4,
+      "ref_solved": 0,
+      "cand_U": 1102471100,
+      "ref_U": 2551567588,
+      "cand_expansions": 2637,
+      "ref_expansions": 5400,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60332,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 4,
+      "ref_solved": 4,
+      "cand_U": 1047960885,
+      "ref_U": 1102471100,
+      "cand_expansions": 2470,
+      "ref_expansions": 2637,
+      "candidate_deferred": 2502,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60332,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "e6d7ef6ab1c24321",
+      "prune": [
+        "call",
+        "p_max",
+        [
+          "v",
+          "gain"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 4,
+      "ref_solved": 4,
+      "cand_U": 1052901245,
+      "ref_U": 1102471100,
+      "cand_expansions": 2484,
+      "ref_expansions": 2637,
+      "candidate_deferred": 2510,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60332,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "3a57b412d443e71e",
+      "prune": [
+        "v",
+        "remaining"
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 4,
+      "ref_solved": 4,
+      "cand_U": 1005559221,
+      "ref_U": 1102471100,
+      "cand_expansions": 2470,
+      "ref_expansions": 2637,
+      "candidate_deferred": 2502,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60332,
+      "generation": 9,
+      "status": "complete",
+      "slots": [
+        "queue",
+        "prune"
+      ],
+      "policy": "73117a55bda2ebdd",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 4,
+      "cand_U": 484366998,
+      "ref_U": 1005559221,
+      "cand_expansions": 1177,
+      "ref_expansions": 2470,
+      "candidate_deferred": 0,
+      "reference_deferred": 2502
+    },
+    {
+      "seed": 60333,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 0,
+      "cand_U": 867653995,
+      "ref_U": 2567482307,
+      "cand_expansions": 2126,
+      "ref_expansions": 5400,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60333,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 708463824,
+      "ref_U": 867653995,
+      "cand_expansions": 1765,
+      "ref_expansions": 2126,
+      "candidate_deferred": 1638,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60334,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 0,
+      "cand_U": 417699825,
+      "ref_U": 2568222364,
+      "cand_expansions": 1170,
+      "ref_expansions": 5400,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60334,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 290486820,
+      "ref_U": 417699825,
+      "cand_expansions": 890,
+      "ref_expansions": 1170,
+      "candidate_deferred": 899,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60334,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "3a57b412d443e71e",
+      "prune": [
+        "v",
+        "remaining"
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 277900068,
+      "ref_U": 417699825,
+      "cand_expansions": 890,
+      "ref_expansions": 1170,
+      "candidate_deferred": 899,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60334,
+      "generation": 13,
+      "status": "complete",
+      "slots": [
+        "queue",
+        "prune"
+      ],
+      "policy": "73117a55bda2ebdd",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 244883856,
+      "ref_U": 277900068,
+      "cand_expansions": 741,
+      "ref_expansions": 890,
+      "candidate_deferred": 0,
+      "reference_deferred": 899
+    },
+    {
+      "seed": 60335,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 0,
+      "cand_U": 888711896,
+      "ref_U": 2565537698,
+      "cand_expansions": 2149,
+      "ref_expansions": 5400,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60335,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "3a57b412d443e71e",
+      "prune": [
+        "v",
+        "remaining"
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 799140264,
+      "ref_U": 888711896,
+      "cand_expansions": 1981,
+      "ref_expansions": 2149,
+      "candidate_deferred": 2100,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60335,
+      "generation": 9,
+      "status": "complete",
+      "slots": [
+        "queue",
+        "prune"
+      ],
+      "policy": "73117a55bda2ebdd",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 495978322,
+      "ref_U": 799140264,
+      "cand_expansions": 1268,
+      "ref_expansions": 1981,
+      "candidate_deferred": 0,
+      "reference_deferred": 2100
+    },
+    {
+      "seed": 60336,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 1,
+      "cand_U": 573906917,
+      "ref_U": 2213352546,
+      "cand_expansions": 1452,
+      "ref_expansions": 4701,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60336,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 547484812,
+      "ref_U": 573906917,
+      "cand_expansions": 1370,
+      "ref_expansions": 1452,
+      "candidate_deferred": 1536,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60336,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "3a57b412d443e71e",
+      "prune": [
+        "v",
+        "remaining"
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 524160268,
+      "ref_U": 573906917,
+      "cand_expansions": 1370,
+      "ref_expansions": 1452,
+      "candidate_deferred": 1536,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60336,
+      "generation": 6,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "858cb764df505269",
+      "prune": [
+        "call",
+        "p_sub",
+        [
+          "v",
+          "nodes"
+        ],
+        [
+          "v",
+          "matched"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 434127431,
+      "ref_U": 524160268,
+      "cand_expansions": 1122,
+      "ref_expansions": 1370,
+      "candidate_deferred": 1623,
+      "reference_deferred": 1536
+    },
+    {
+      "seed": 60337,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 0,
+      "cand_U": 999715169,
+      "ref_U": 2559058611,
+      "cand_expansions": 2397,
+      "ref_expansions": 5400,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60337,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 971522588,
+      "ref_U": 999715169,
+      "cand_expansions": 2259,
+      "ref_expansions": 2397,
+      "candidate_deferred": 2865,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60338,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 1,
+      "cand_U": 855550360,
+      "ref_U": 2234481457,
+      "cand_expansions": 2034,
+      "ref_expansions": 4729,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60338,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 801468814,
+      "ref_U": 855550360,
+      "cand_expansions": 1911,
+      "ref_expansions": 2034,
+      "candidate_deferred": 2011,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60338,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "e6d7ef6ab1c24321",
+      "prune": [
+        "call",
+        "p_max",
+        [
+          "v",
+          "gain"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 813252962,
+      "ref_U": 855550360,
+      "cand_expansions": 1938,
+      "ref_expansions": 2034,
+      "candidate_deferred": 2036,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60338,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 620816143,
+      "ref_U": 855550360,
+      "cand_expansions": 1547,
+      "ref_expansions": 2034,
+      "candidate_deferred": 1537,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60339,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 2,
+      "cand_U": 508185665,
+      "ref_U": 1903725235,
+      "cand_expansions": 1278,
+      "ref_expansions": 4009,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60339,
+      "generation": 4,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 410765026,
+      "ref_U": 508185665,
+      "cand_expansions": 1044,
+      "ref_expansions": 1278,
+      "candidate_deferred": 1218,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60340,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 0,
+      "cand_U": 593710489,
+      "ref_U": 2581796745,
+      "cand_expansions": 1588,
+      "ref_expansions": 5400,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60340,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "51b2a605917d514e",
+      "prune": 0,
+      "passed": false,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 6,
+      "cand_U": 968127525,
+      "ref_U": 593710489,
+      "cand_expansions": 2558,
+      "ref_expansions": 1588,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60340,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "queue",
+        "prune"
+      ],
+      "policy": "bc29ed73f4e01438",
+      "prune": [
+        "v",
+        "cost"
+      ],
+      "passed": false,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 6,
+      "cand_U": 958253733,
+      "ref_U": 593710489,
+      "cand_expansions": 2558,
+      "ref_expansions": 1588,
+      "candidate_deferred": 2857,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60340,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 512513532,
+      "ref_U": 593710489,
+      "cand_expansions": 1342,
+      "ref_expansions": 1588,
+      "candidate_deferred": 1509,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60341,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 2,
+      "cand_U": 603512524,
+      "ref_U": 1911252077,
+      "cand_expansions": 1477,
+      "ref_expansions": 4009,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60341,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 553415487,
+      "ref_U": 603512524,
+      "cand_expansions": 1390,
+      "ref_expansions": 1477,
+      "candidate_deferred": 1454,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60341,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "e6d7ef6ab1c24321",
+      "prune": [
+        "call",
+        "p_max",
+        [
+          "v",
+          "gain"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 569553905,
+      "ref_U": 603512524,
+      "cand_expansions": 1428,
+      "ref_expansions": 1477,
+      "candidate_deferred": 1477,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60341,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "5b9772cfbf7521b6",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "remaining"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 501758501,
+      "ref_U": 603512524,
+      "cand_expansions": 1216,
+      "ref_expansions": 1477,
+      "candidate_deferred": 2068,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60341,
+      "generation": 10,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 440691065,
+      "ref_U": 501758501,
+      "cand_expansions": 1069,
+      "ref_expansions": 1216,
+      "candidate_deferred": 1414,
+      "reference_deferred": 2068
+    },
+    {
+      "seed": 60342,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 2,
+      "cand_U": 807678690,
+      "ref_U": 1893175941,
+      "cand_expansions": 1939,
+      "ref_expansions": 3996,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60342,
+      "generation": 4,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "7fd65fbfaeb29615",
+      "prune": 0,
+      "passed": true,
+      "selected": false,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 388629882,
+      "ref_U": 807678690,
+      "cand_expansions": 975,
+      "ref_expansions": 1939,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60342,
+      "generation": 5,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 504316831,
+      "ref_U": 807678690,
+      "cand_expansions": 1254,
+      "ref_expansions": 1939,
+      "candidate_deferred": 1158,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60343,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 1,
+      "cand_U": 836748332,
+      "ref_U": 2247990024,
+      "cand_expansions": 1987,
+      "ref_expansions": 4726,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60343,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": false,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 922294904,
+      "ref_U": 836748332,
+      "cand_expansions": 2179,
+      "ref_expansions": 1987,
+      "candidate_deferred": 1724,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60343,
+      "generation": 5,
+      "status": "complete",
+      "slots": [
+        "queue",
+        "meta_queue"
+      ],
+      "policy": "7fd65fbfaeb29615",
+      "prune": 0,
+      "passed": true,
+      "selected": false,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 651530685,
+      "ref_U": 836748332,
+      "cand_expansions": 1625,
+      "ref_expansions": 1987,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60343,
+      "generation": 5,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": false,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 922294904,
+      "ref_U": 836748332,
+      "cand_expansions": 2179,
+      "ref_expansions": 1987,
+      "candidate_deferred": 1724,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60343,
+      "generation": 6,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "858cb764df505269",
+      "prune": [
+        "call",
+        "p_sub",
+        [
+          "v",
+          "nodes"
+        ],
+        [
+          "v",
+          "matched"
+        ]
+      ],
+      "passed": false,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 939317432,
+      "ref_U": 836748332,
+      "cand_expansions": 2179,
+      "ref_expansions": 1987,
+      "candidate_deferred": 1724,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60343,
+      "generation": 7,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "3a57b412d443e71e",
+      "prune": [
+        "v",
+        "remaining"
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 739509813,
+      "ref_U": 836748332,
+      "cand_expansions": 1860,
+      "ref_expansions": 1987,
+      "candidate_deferred": 2003,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60343,
+      "generation": 15,
+      "status": "complete",
+      "slots": [
+        "queue",
+        "prune"
+      ],
+      "policy": "73117a55bda2ebdd",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 651530685,
+      "ref_U": 739509813,
+      "cand_expansions": 1625,
+      "ref_expansions": 1860,
+      "candidate_deferred": 0,
+      "reference_deferred": 2003
+    },
+    {
+      "seed": 60344,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 0,
+      "cand_U": 898639846,
+      "ref_U": 2565794109,
+      "cand_expansions": 2182,
+      "ref_expansions": 5400,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60344,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 845637811,
+      "ref_U": 898639846,
+      "cand_expansions": 2021,
+      "ref_expansions": 2182,
+      "candidate_deferred": 2088,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60344,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "e6d7ef6ab1c24321",
+      "prune": [
+        "call",
+        "p_max",
+        [
+          "v",
+          "gain"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 849281196,
+      "ref_U": 898639846,
+      "cand_expansions": 2031,
+      "ref_expansions": 2182,
+      "candidate_deferred": 2112,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60344,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "3a57b412d443e71e",
+      "prune": [
+        "v",
+        "remaining"
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 810839347,
+      "ref_U": 898639846,
+      "cand_expansions": 2021,
+      "ref_expansions": 2182,
+      "candidate_deferred": 2088,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60344,
+      "generation": 12,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "858cb764df505269",
+      "prune": [
+        "call",
+        "p_sub",
+        [
+          "v",
+          "nodes"
+        ],
+        [
+          "v",
+          "matched"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 670959901,
+      "ref_U": 810839347,
+      "cand_expansions": 1662,
+      "ref_expansions": 2021,
+      "candidate_deferred": 1720,
+      "reference_deferred": 2088
+    },
+    {
+      "seed": 60345,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 3,
+      "cand_U": 360931958,
+      "ref_U": 1553887516,
+      "cand_expansions": 905,
+      "ref_expansions": 3288,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60345,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 306539583,
+      "ref_U": 360931958,
+      "cand_expansions": 784,
+      "ref_expansions": 905,
+      "candidate_deferred": 958,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60345,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 246231417,
+      "ref_U": 360931958,
+      "cand_expansions": 633,
+      "ref_expansions": 905,
+      "candidate_deferred": 718,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60346,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 4,
+      "ref_solved": 1,
+      "cand_U": 1120955242,
+      "ref_U": 2213982782,
+      "cand_expansions": 2608,
+      "ref_expansions": 4722,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60346,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 4,
+      "ref_solved": 4,
+      "cand_U": 1100783481,
+      "ref_U": 1120955242,
+      "cand_expansions": 2515,
+      "ref_expansions": 2608,
+      "candidate_deferred": 2699,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60346,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "e6d7ef6ab1c24321",
+      "prune": [
+        "call",
+        "p_max",
+        [
+          "v",
+          "gain"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 4,
+      "ref_solved": 4,
+      "cand_U": 1103419882,
+      "ref_U": 1120955242,
+      "cand_expansions": 2523,
+      "ref_expansions": 2608,
+      "candidate_deferred": 2710,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60346,
+      "generation": 4,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "858cb764df505269",
+      "prune": [
+        "call",
+        "p_sub",
+        [
+          "v",
+          "nodes"
+        ],
+        [
+          "v",
+          "matched"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 4,
+      "cand_U": 923218677,
+      "ref_U": 1120955242,
+      "cand_expansions": 2088,
+      "ref_expansions": 2608,
+      "candidate_deferred": 2985,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60346,
+      "generation": 4,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 6,
+      "ref_solved": 4,
+      "cand_U": 905378805,
+      "ref_U": 1120955242,
+      "cand_expansions": 2088,
+      "ref_expansions": 2608,
+      "candidate_deferred": 2985,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60347,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 1,
+      "cand_U": 970621793,
+      "ref_U": 2207635331,
+      "cand_expansions": 2279,
+      "ref_expansions": 4705,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60347,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "3a57b412d443e71e",
+      "prune": [
+        "v",
+        "remaining"
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 881170100,
+      "ref_U": 970621793,
+      "cand_expansions": 2111,
+      "ref_expansions": 2279,
+      "candidate_deferred": 2394,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60347,
+      "generation": 6,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "858cb764df505269",
+      "prune": [
+        "call",
+        "p_sub",
+        [
+          "v",
+          "nodes"
+        ],
+        [
+          "v",
+          "matched"
+        ]
+      ],
+      "passed": false,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 1015466623,
+      "ref_U": 881170100,
+      "cand_expansions": 2316,
+      "ref_expansions": 2111,
+      "candidate_deferred": 2318,
+      "reference_deferred": 2394
+    },
+    {
+      "seed": 60347,
+      "generation": 12,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "858cb764df505269",
+      "prune": [
+        "call",
+        "p_sub",
+        [
+          "v",
+          "nodes"
+        ],
+        [
+          "v",
+          "matched"
+        ]
+      ],
+      "passed": false,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 1015466623,
+      "ref_U": 881170100,
+      "cand_expansions": 2316,
+      "ref_expansions": 2111,
+      "candidate_deferred": 2318,
+      "reference_deferred": 2394
+    },
+    {
+      "seed": 60348,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 0,
+      "cand_U": 946491260,
+      "ref_U": 2570521765,
+      "cand_expansions": 2260,
+      "ref_expansions": 5400,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60348,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 877758212,
+      "ref_U": 946491260,
+      "cand_expansions": 2078,
+      "ref_expansions": 2260,
+      "candidate_deferred": 2174,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60348,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "e6d7ef6ab1c24321",
+      "prune": [
+        "call",
+        "p_max",
+        [
+          "v",
+          "gain"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 887975797,
+      "ref_U": 946491260,
+      "cand_expansions": 2102,
+      "ref_expansions": 2260,
+      "candidate_deferred": 2208,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60348,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "5b9772cfbf7521b6",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "remaining"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 860954221,
+      "ref_U": 946491260,
+      "cand_expansions": 1966,
+      "ref_expansions": 2260,
+      "candidate_deferred": 3578,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60348,
+      "generation": 4,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 825097722,
+      "ref_U": 860954221,
+      "cand_expansions": 1982,
+      "ref_expansions": 1966,
+      "candidate_deferred": 1784,
+      "reference_deferred": 3578
+    },
+    {
+      "seed": 60349,
+      "generation": 5,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 0,
+      "cand_U": 655294677,
+      "ref_U": 2570322918,
+      "cand_expansions": 1638,
+      "ref_expansions": 5400,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60349,
+      "generation": 7,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "3a57b412d443e71e",
+      "prune": [
+        "v",
+        "remaining"
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 569911064,
+      "ref_U": 655294677,
+      "cand_expansions": 1483,
+      "ref_expansions": 1638,
+      "candidate_deferred": 1575,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60350,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 5,
+      "ref_solved": 0,
+      "cand_U": 886635318,
+      "ref_U": 2572340742,
+      "cand_expansions": 2137,
+      "ref_expansions": 5400,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60350,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 820632814,
+      "ref_U": 886635318,
+      "cand_expansions": 1945,
+      "ref_expansions": 2137,
+      "candidate_deferred": 2037,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60350,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "e6d7ef6ab1c24321",
+      "prune": [
+        "call",
+        "p_max",
+        [
+          "v",
+          "gain"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 5,
+      "ref_solved": 5,
+      "cand_U": 824497700,
+      "ref_U": 886635318,
+      "cand_expansions": 1956,
+      "ref_expansions": 2137,
+      "candidate_deferred": 2052,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60350,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 5,
+      "cand_U": 792370146,
+      "ref_U": 886635318,
+      "cand_expansions": 1883,
+      "ref_expansions": 2137,
+      "candidate_deferred": 2799,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60351,
+      "generation": 1,
+      "status": "complete",
+      "slots": [
+        "queue"
+      ],
+      "policy": "2eb3a9d3c029a78a",
+      "prune": 0,
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 1,
+      "cand_U": 659724164,
+      "ref_U": 2217839325,
+      "cand_expansions": 1591,
+      "ref_expansions": 4687,
+      "candidate_deferred": 0,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60351,
+      "generation": 2,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "ca93fba64e8607b2",
+      "prune": [
+        "call",
+        "p_min",
+        [
+          "v",
+          "cost"
+        ],
+        [
+          "v",
+          "remaining"
+        ]
+      ],
+      "passed": true,
+      "selected": false,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 621010140,
+      "ref_U": 659724164,
+      "cand_expansions": 1486,
+      "ref_expansions": 1591,
+      "candidate_deferred": 1719,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60351,
+      "generation": 3,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "5b9772cfbf7521b6",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "remaining"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 614933900,
+      "ref_U": 659724164,
+      "cand_expansions": 1431,
+      "ref_expansions": 1591,
+      "candidate_deferred": 2423,
+      "reference_deferred": 0
+    },
+    {
+      "seed": 60351,
+      "generation": 7,
+      "status": "complete",
+      "slots": [
+        "prune"
+      ],
+      "policy": "16219e8f5ccfefb7",
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "passed": true,
+      "selected": true,
+      "cand_solved": 6,
+      "ref_solved": 6,
+      "cand_U": 531285986,
+      "ref_U": 614933900,
+      "cand_expansions": 1349,
+      "ref_expansions": 1431,
+      "candidate_deferred": 1598,
+      "reference_deferred": 2423
+    }
+  ],
+  "full_arm_evaluable": true
+}

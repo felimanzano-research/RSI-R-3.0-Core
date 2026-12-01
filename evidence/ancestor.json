@@ -1,0 +1,72 @@
+{
+  "schema": "G2_meta_real_v1_shared_diagnostic",
+  "bank_ids": [
+    [
+      "6203cac3e63706e0",
+      "5e8c99098dbed3b5"
+    ],
+    [
+      "0ac6457043d8a78a",
+      "dab73390b6146795"
+    ],
+    [
+      "cd78d3b5cc072615",
+      "f02d9119e9bab830"
+    ]
+  ],
+  "shared": {
+    "version": "F0-events-v3",
+    "vm_steps": 6713,
+    "obs_ops": 499009,
+    "qf_lia_ops": 0,
+    "obj_exp": 445,
+    "meta_exp": 0,
+    "U": 189997045,
+    "limit": 190000000,
+    "denied": {
+      "kind": "obs_ops",
+      "count": 12,
+      "cost": 4476
+    }
+  },
+  "shared_obs": null,
+  "arms": [],
+  "parent_cost": {
+    "version": "F0-events-v3",
+    "vm_steps": 6713,
+    "obs_ops": 499009,
+    "qf_lia_ops": 0,
+    "obj_exp": 445,
+    "meta_exp": 0,
+    "U": 189997045
+  },
+  "parent_U": 189997045,
+  "shared_limit": 190000000,
+  "learning_u_limit": 300000000,
+  "bridge_u_limit": 205000000,
+  "task_budget": 150,
+  "bridge_budget": 350,
+  "anytime_refine_budget": 40,
+  "depth": 2,
+  "meta_budget": 20,
+  "meta_limit": 24,
+  "max_evals": 2,
+  "assay_complete": false,
+  "informative": false,
+  "accepted": false,
+  "reason": "real_v1:incomplete",
+  "seed": 60332,
+  "snapshot": "ancestor",
+  "parent": {
+    "version": "F0-events-v3",
+    "vm_steps": 6713,
+    "obs_ops": 499009,
+    "qf_lia_ops": 0,
+    "obj_exp": 445,
+    "meta_exp": 0,
+    "U": 189997045,
+    "limit": 1200000000,
+    "denied": null
+  },
+  "diagnostic": true
+}

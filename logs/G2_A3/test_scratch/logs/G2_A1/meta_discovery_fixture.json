@@ -1,0 +1,378 @@
+{
+  "discovery_U": 30153610,
+  "candidates": [
+    {
+      "name": "mabs_9",
+      "domain": "policy",
+      "params": [
+        "h0",
+        "h1"
+      ],
+      "body": [
+        "call",
+        "p_ifpos",
+        [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "h0"
+          ],
+          [
+            "v",
+            "h1"
+          ]
+        ],
+        [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "h0"
+          ],
+          [
+            "v",
+            "h1"
+          ]
+        ],
+        0
+      ],
+      "arity": 2,
+      "body_nodes": 8,
+      "body_depth": 2,
+      "before_nodes": 48,
+      "rewritten_nodes": 18,
+      "helper_cost": 8,
+      "after_nodes": 26,
+      "corpus_gain": 30,
+      "mdl_gain": 22,
+      "uses": 6,
+      "programs_covered": 6,
+      "corpus_size": 6,
+      "redundant": false,
+      "expansions_without": 1000,
+      "expansions_with": 1000,
+      "features": [
+        542,
+        167,
+        8,
+        2,
+        2,
+        4,
+        0,
+        0,
+        1000,
+        1000,
+        458,
+        0
+      ]
+    },
+    {
+      "name": "mabs_3",
+      "domain": "policy",
+      "params": [
+        "h0"
+      ],
+      "body": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "h0"
+        ],
+        [
+          "v",
+          "h0"
+        ],
+        0
+      ],
+      "arity": 1,
+      "body_nodes": 4,
+      "body_depth": 1,
+      "before_nodes": 48,
+      "rewritten_nodes": 24,
+      "helper_cost": 4,
+      "after_nodes": 28,
+      "corpus_gain": 24,
+      "mdl_gain": 20,
+      "uses": 6,
+      "programs_covered": 6,
+      "corpus_size": 6,
+      "redundant": false,
+      "expansions_without": 1000,
+      "expansions_with": 1000,
+      "features": [
+        583,
+        83,
+        4,
+        1,
+        1,
+        4,
+        0,
+        0,
+        1000,
+        1000,
+        417,
+        0
+      ]
+    },
+    {
+      "name": "mabs_6",
+      "domain": "policy",
+      "params": [
+        "h0",
+        "h1",
+        "h2"
+      ],
+      "body": [
+        "call",
+        "p_ifpos",
+        [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "h0"
+          ],
+          [
+            "v",
+            "h1"
+          ]
+        ],
+        [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "h2"
+          ],
+          [
+            "v",
+            "h1"
+          ]
+        ],
+        0
+      ],
+      "arity": 3,
+      "body_nodes": 8,
+      "body_depth": 2,
+      "before_nodes": 48,
+      "rewritten_nodes": 24,
+      "helper_cost": 8,
+      "after_nodes": 32,
+      "corpus_gain": 24,
+      "mdl_gain": 16,
+      "uses": 6,
+      "programs_covered": 6,
+      "corpus_size": 6,
+      "redundant": false,
+      "expansions_without": 1000,
+      "expansions_with": 1000,
+      "features": [
+        667,
+        167,
+        8,
+        3,
+        2,
+        4,
+        0,
+        0,
+        1000,
+        1000,
+        333,
+        0
+      ]
+    },
+    {
+      "name": "mabs_7",
+      "domain": "policy",
+      "params": [
+        "h0",
+        "h1",
+        "h2"
+      ],
+      "body": [
+        "call",
+        "p_ifpos",
+        [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "h0"
+          ],
+          [
+            "v",
+            "h1"
+          ]
+        ],
+        [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "h0"
+          ],
+          [
+            "v",
+            "h2"
+          ]
+        ],
+        0
+      ],
+      "arity": 3,
+      "body_nodes": 8,
+      "body_depth": 2,
+      "before_nodes": 48,
+      "rewritten_nodes": 24,
+      "helper_cost": 8,
+      "after_nodes": 32,
+      "corpus_gain": 24,
+      "mdl_gain": 16,
+      "uses": 6,
+      "programs_covered": 6,
+      "corpus_size": 6,
+      "redundant": false,
+      "expansions_without": 1000,
+      "expansions_with": 1000,
+      "features": [
+        667,
+        167,
+        8,
+        3,
+        2,
+        4,
+        0,
+        0,
+        1000,
+        1000,
+        333,
+        0
+      ]
+    },
+    {
+      "name": "mabs_8",
+      "domain": "policy",
+      "params": [
+        "h0",
+        "h1",
+        "h2"
+      ],
+      "body": [
+        "call",
+        "p_ifpos",
+        [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "h0"
+          ],
+          [
+            "v",
+            "h1"
+          ]
+        ],
+        [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "h0"
+          ],
+          [
+            "v",
+            "h1"
+          ]
+        ],
+        [
+          "v",
+          "h2"
+        ]
+      ],
+      "arity": 3,
+      "body_nodes": 8,
+      "body_depth": 2,
+      "before_nodes": 48,
+      "rewritten_nodes": 24,
+      "helper_cost": 8,
+      "after_nodes": 32,
+      "corpus_gain": 24,
+      "mdl_gain": 16,
+      "uses": 6,
+      "programs_covered": 6,
+      "corpus_size": 6,
+      "redundant": false,
+      "expansions_without": 1000,
+      "expansions_with": 1000,
+      "features": [
+        667,
+        167,
+        8,
+        3,
+        2,
+        4,
+        0,
+        0,
+        1000,
+        1000,
+        333,
+        0
+      ]
+    },
+    {
+      "name": "mabs_2",
+      "domain": "policy",
+      "params": [
+        "h0",
+        "h1"
+      ],
+      "body": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "h0"
+        ],
+        [
+          "v",
+          "h0"
+        ],
+        [
+          "v",
+          "h1"
+        ]
+      ],
+      "arity": 2,
+      "body_nodes": 4,
+      "body_depth": 1,
+      "before_nodes": 48,
+      "rewritten_nodes": 30,
+      "helper_cost": 4,
+      "after_nodes": 34,
+      "corpus_gain": 18,
+      "mdl_gain": 14,
+      "uses": 6,
+      "programs_covered": 6,
+      "corpus_size": 6,
+      "redundant": false,
+      "expansions_without": 1000,
+      "expansions_with": 1000,
+      "features": [
+        708,
+        83,
+        4,
+        2,
+        1,
+        4,
+        0,
+        0,
+        1000,
+        1000,
+        292,
+        0
+      ]
+    }
+  ],
+  "note": "Constructed repeated-slot fixture, not an evolved meta library."
+}

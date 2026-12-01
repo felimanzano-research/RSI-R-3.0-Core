@@ -1,0 +1,7 @@
+test_01_off_historical_two_generations (__main__.EscapeTests.test_01_off_historical_two_generations) ... OFF historical prefix: 3797746f9ff4e1da960f22849e09d8e1015b832fa2b20d3c7cb38de6553d81e5 eceee98b9b1e652c221ad1662a236221ca4428c84d13414886c8d5b9a99c757d
+ok
+test_02_filter_purity (__main__.EscapeTests.test_02_filter_purity) ... ok
+test_03_twelve_counterfactuals (__main__.EscapeTests.test_03_twelve_counterfactuals) ... ok
+test_04_rotation (__main__.EscapeTests.test_04_rotation) ... ok
+test_05_pool_exhaustion (__main__.EscapeTests.test_05_pool_exhaustion) ... ok
+test_06_short_circuit_and_U (__main__.EscapeTests.test_06_short_circuit_and_U) ... 

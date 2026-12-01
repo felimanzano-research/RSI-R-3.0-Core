@@ -1,0 +1,22 @@
+Authorized: 156/156 tests and unchanged internal DAG, frozen source identity.
+{"new_campaigns": 20, "jobs": [{"arm": "F_escape", "seed": 60332}, {"arm": "F_escape", "seed": 60333}, {"arm": "F_escape", "seed": 60334}, {"arm": "F_escape", "seed": 60335}, {"arm": "F_escape", "seed": 60336}, {"arm": "F_escape", "seed": 60337}, {"arm": "F_escape", "seed": 60338}, {"arm": "F_escape", "seed": 60339}, {"arm": "F_escape", "seed": 60340}, {"arm": "F_escape", "seed": 60341}, {"arm": "F_escape", "seed": 60342}, {"arm": "F_escape", "seed": 60343}, {"arm": "F_escape", "seed": 60344}, {"arm": "F_escape", "seed": 60345}, {"arm": "F_escape", "seed": 60346}, {"arm": "F_escape", "seed": 60347}, {"arm": "F_escape", "seed": 60348}, {"arm": "F_escape", "seed": 60349}, {"arm": "F_escape", "seed": 60350}, {"arm": "F_escape", "seed": 60351}]}
+results_F_escape/F_escape/60333 complete
+results_F_escape/F_escape/60332 complete
+results_F_escape/F_escape/60335 complete
+results_F_escape/F_escape/60334 complete
+results_F_escape/F_escape/60338 complete
+results_F_escape/F_escape/60337 complete
+results_F_escape/F_escape/60336 complete
+results_F_escape/F_escape/60339 complete
+results_F_escape/F_escape/60340 complete
+results_F_escape/F_escape/60341 complete
+results_F_escape/F_escape/60342 complete
+results_F_escape/F_escape/60345 complete
+results_F_escape/F_escape/60343 complete
+results_F_escape/F_escape/60344 complete
+results_F_escape/F_escape/60346 complete
+results_F_escape/F_escape/60347 complete
+results_F_escape/F_escape/60349 complete
+results_F_escape/F_escape/60348 complete
+results_F_escape/F_escape/60351 complete
+results_F_escape/F_escape/60350 complete

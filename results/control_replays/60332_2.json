@@ -1,0 +1,16 @@
+{
+  "seed": 60332,
+  "generation": 2,
+  "old_U": 2668382595,
+  "effective_cap": 6500000000,
+  "old_promotion": "meta_only",
+  "status": "complete",
+  "new_U": 2668382595,
+  "denied": null,
+  "policy_parity": false,
+  "counter_parity": true,
+  "record_parity": true,
+  "accepted": true,
+  "reason": "second_order_gain:meta_queue",
+  "audit_checks": 18247
+}

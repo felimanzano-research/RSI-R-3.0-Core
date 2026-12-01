@@ -1,0 +1,12 @@
+test_exact_five_counters_and_caps (__main__.Shared.test_exact_five_counters_and_caps) ... ok
+test_shared_local_denial (__main__.Shared.test_shared_local_denial) ... ok
+test_shared_observations (__main__.Shared.test_shared_observations) ... ok
+test_strict_comparator (__main__.Shared.test_strict_comparator) ... ok
+test_truncated_arm_cannot_pass (__main__.Shared.test_truncated_arm_cannot_pass) ... ok
+test_wrong_banks_rejected_before_learning (__main__.Shared.test_wrong_banks_rejected_before_learning) ... ok
+test_zero_coverage_not_informative (__main__.Shared.test_zero_coverage_not_informative) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.102s
+
+OK

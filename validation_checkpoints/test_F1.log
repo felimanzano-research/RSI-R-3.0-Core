@@ -1,0 +1,16 @@
+test_20_generation_denials_continue (__main__.F1.test_20_generation_denials_continue) ... ok
+test_20_null_steps_and_determinism (__main__.F1.test_20_null_steps_and_determinism) ... ok
+test_bridge_disjoint_20x20 (__main__.F1.test_bridge_disjoint_20x20) ... ok
+test_bridge_hidden_truth_invariance (__main__.F1.test_bridge_hidden_truth_invariance) ... ok
+test_cold_audit_normal_and_partial_batch (__main__.F1.test_cold_audit_normal_and_partial_batch) ... ok
+test_completed_winner_survives_truncation (__main__.F1.test_completed_winner_survives_truncation) ... ok
+test_escrow_hard_cap (__main__.F1.test_escrow_hard_cap) ... ok
+test_legacy_nonbinding_parity (__main__.F1.test_legacy_nonbinding_parity) ... ok
+test_pareto_comp (__main__.F1.test_pareto_comp) ... ok
+test_pareto_missing_U (__main__.F1.test_pareto_missing_U) ... ok
+test_strict_guard (__main__.F1.test_strict_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 10.818s
+
+OK

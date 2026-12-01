@@ -1,0 +1,215 @@
+{
+  "groups": {
+    "G2_meta": {
+      "completed": 0,
+      "totals": {
+        "transfer_solved": 0,
+        "transfer_U": 0,
+        "held_solved": 0,
+        "held_U": 0,
+        "learning_U": 0,
+        "commit_failures": 0,
+        "meta_mutations": 0,
+        "assays": 0,
+        "assay_complete": 0,
+        "assay_informative": 0,
+        "assay_U": 0,
+        "library_rollbacks": 0,
+        "nonnull_transitions": 0,
+        "promoted_seeds": 0
+      },
+      "rows": []
+    },
+    "G2_frozen_meta": {
+      "completed": 0,
+      "totals": {
+        "transfer_solved": 0,
+        "transfer_U": 0,
+        "held_solved": 0,
+        "held_U": 0,
+        "learning_U": 0,
+        "commit_failures": 0,
+        "meta_mutations": 0,
+        "assays": 0,
+        "assay_complete": 0,
+        "assay_informative": 0,
+        "assay_U": 0,
+        "library_rollbacks": 0,
+        "nonnull_transitions": 0,
+        "promoted_seeds": 0
+      },
+      "rows": []
+    }
+  },
+  "missing": [
+    {
+      "arm": "G2_meta",
+      "seed": 60332
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60333
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60334
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60335
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60336
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60337
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60338
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60339
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60340
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60341
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60342
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60343
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60344
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60345
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60346
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60347
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60348
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60349
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60350
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60351
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60332
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60333
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60334
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60335
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60336
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60337
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60338
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60339
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60340
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60341
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60342
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60343
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60344
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60345
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60346
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60347
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60348
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60349
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60350
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60351
+    }
+  ],
+  "gate": {
+    "population_complete": false,
+    "noninferiority": null,
+    "acquisition": null,
+    "commit_and_freeze": null,
+    "transplant": null,
+    "cold_audit": null,
+    "gate_2_meta": "NOT_EVALUABLE"
+  }
+}

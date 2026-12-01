@@ -1,0 +1,8 @@
+{
+  "generations": 20,
+  "null_transitions": 7,
+  "semantic_checks": 241238,
+  "cost_identities": 497,
+  "hard_commit_failures": 0,
+  "passed": true
+}

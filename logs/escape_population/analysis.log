@@ -1,0 +1,71 @@
+{
+  "aggregate": {
+    "generations": 400,
+    "transfer_solved": 85,
+    "transfer_U": 10028741528,
+    "held_solved": 8,
+    "held_U": 2335073491,
+    "learning_U": 1435986290186,
+    "hard_commit_failures": 0,
+    "peak_transfer": 88,
+    "cpu_ns": 3883475624444,
+    "costchecks": 6820,
+    "null_transitions": 73,
+    "recorded_generations": 327,
+    "budget_denials": 61,
+    "evaluated_candidates": 2286,
+    "escape_pool_detected": 89042,
+    "escape_pool_unique": 63969,
+    "escape_pool_cap_hits": 46,
+    "escape_scheduled": 327,
+    "escape_completed": 291,
+    "escape_accepted": 31,
+    "escape_rejected": 260,
+    "escape_truncated": 36,
+    "escape_budget_before_start": 2,
+    "escape_budget_during": 34,
+    "escape_promotions": 22,
+    "escape_promotions_transfer_U_increase": 2,
+    "escape_promotions_transfer_solved_loss": 3,
+    "escape_promotions_local_U_increase": 12,
+    "regressive_compression": 0,
+    "escape_candidate_U": 313959597022,
+    "escape_shared_ref_U": 107685663226,
+    "escape_no_promotion_U": 299383752819,
+    "escape_promoted_U": 14575844203,
+    "seeds": 20,
+    "peak_regressed": 3
+  },
+  "transition_statuses": {
+    "truncated_completed": 58,
+    "completed": 269,
+    "campaign_exhausted": 70,
+    "truncated_before_commit": 3
+  },
+  "escape_reasons": {
+    "budget_during_evaluation": 34,
+    "escape_dev_rejected:coverage_regression": 95,
+    "escape_accepted:bridge_and_total_u_gain": 31,
+    "escape_bridge_rejected:no_u_saving": 73,
+    "escape_bridge_rejected:coverage_regression": 66,
+    "escape_dev_rejected:occam_gate_bloat": 18,
+    "escape_val_rejected:occam_gate_bloat": 6,
+    "escape_val_rejected:coverage_regression": 2,
+    "budget_before_start": 2
+  },
+  "quantitative_gates": {
+    "transfer_solved": true,
+    "transfer_U": true,
+    "regressive_compression": true,
+    "hard_commit_failures": true,
+    "peak_regressed": true
+  },
+  "full_arm_evaluable": true,
+  "eligible_cold_audit": true,
+  "cold_seeds": [
+    60332,
+    60351,
+    60341
+  ],
+  "gate1": "PENDING_COLD_AUDIT"
+}

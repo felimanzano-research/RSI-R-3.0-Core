@@ -1,0 +1,14 @@
+test_generation_banks (test_G2_meta_components.Contracts.test_generation_banks) ... ok
+test_guard_zero_charge (test_G2_meta_components.Contracts.test_guard_zero_charge) ... ok
+test_macro_real_assay (test_G2_meta_components.Contracts.test_macro_real_assay) ... ok
+test_new_ranking_no_fixture (test_G2_meta_components.Contracts.test_new_ranking_no_fixture) ... ok
+test_real_route_and_freeze (test_G2_meta_components.Contracts.test_real_route_and_freeze) ... ok
+test_reference_namespace_and_closure (test_G2_meta_components.Contracts.test_reference_namespace_and_closure) ... ok
+test_G2_checkpoint_resume (__main__.Integration.test_G2_checkpoint_resume) ... ok
+test_cold_audit_and_tampering (__main__.Integration.test_cold_audit_and_tampering) ... ok
+test_population_config_and_frozen_campaign (__main__.Integration.test_population_config_and_frozen_campaign) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 18.517s
+
+OK

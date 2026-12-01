@@ -1,0 +1,8 @@
+test_atomic_failure_and_lock (__main__.Tests.test_atomic_failure_and_lock) ... ok
+test_completed_and_orphan_archive (__main__.Tests.test_completed_and_orphan_archive) ... ok
+test_resume_and_fail_closed (__main__.Tests.test_resume_and_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 10.061s
+
+OK

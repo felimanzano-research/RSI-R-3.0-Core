@@ -1,0 +1,81 @@
+{
+  "gate": {
+    "population_complete": true,
+    "noninferiority": true,
+    "acquisition": false,
+    "commit_and_freeze": true,
+    "transplant": null,
+    "cold_audit": true,
+    "gate_2_meta": "NO_GO_ACQUISITION",
+    "transplant_status": "NOT_EVALUABLE_NO_ACQUIRED_MECHANISM"
+  },
+  "eligible_transplant_seeds": [],
+  "audits": [
+    {
+      "arm": "G2_meta",
+      "seed": 60332,
+      "exit": 0,
+      "generations": 20,
+      "null_transitions": 7,
+      "semantic_checks": 241238,
+      "cost_identities": 497,
+      "hard_commit_failures": 0,
+      "passed": true
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60341,
+      "exit": 0,
+      "generations": 20,
+      "null_transitions": 6,
+      "semantic_checks": 253329,
+      "cost_identities": 582,
+      "hard_commit_failures": 0,
+      "passed": true
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60351,
+      "exit": 0,
+      "generations": 20,
+      "null_transitions": 4,
+      "semantic_checks": 312582,
+      "cost_identities": 639,
+      "hard_commit_failures": 0,
+      "passed": true
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60332,
+      "exit": 0,
+      "generations": 20,
+      "null_transitions": 1,
+      "semantic_checks": 252796,
+      "cost_identities": 373,
+      "hard_commit_failures": 0,
+      "passed": true
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60341,
+      "exit": 0,
+      "generations": 20,
+      "null_transitions": 2,
+      "semantic_checks": 265810,
+      "cost_identities": 369,
+      "hard_commit_failures": 0,
+      "passed": true
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60351,
+      "exit": 0,
+      "generations": 20,
+      "null_transitions": 0,
+      "semantic_checks": 306029,
+      "cost_identities": 395,
+      "hard_commit_failures": 0,
+      "passed": true
+    }
+  ]
+}

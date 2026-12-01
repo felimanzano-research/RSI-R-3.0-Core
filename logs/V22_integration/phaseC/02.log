@@ -1,0 +1,13 @@
+test_architecture (__main__.F0.test_architecture) ... ok
+test_bank_cost_deterministic_and_hidden_label_invariant (__main__.F0.test_bank_cost_deterministic_and_hidden_label_invariant) ... ok
+test_generation_transaction_parity_and_separate_holdouts (__main__.F0.test_generation_transaction_parity_and_separate_holdouts) ... ok
+test_lia_cost_and_value_parity (__main__.F0.test_lia_cost_and_value_parity) ... ok
+test_nested_scope_and_delta (__main__.F0.test_nested_scope_and_delta) ... ok
+test_parent_survives_vm_local_reset (__main__.F0.test_parent_survives_vm_local_reset) ... ok
+test_scoped_budget_counts_rejected_event_once (__main__.F0.test_scoped_budget_counts_rejected_event_once) ... ok
+test_two_instances_and_failed_local_fuel (__main__.F0.test_two_instances_and_failed_local_fuel) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.909s
+
+OK

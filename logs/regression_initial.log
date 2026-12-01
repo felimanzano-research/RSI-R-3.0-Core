@@ -1,0 +1,75 @@
+...................................................................F......................F........F......F...F...F..F....
+======================================================================
+FAIL: test_portability_and_acyclic_point_4_2_architecture (test_4_2_meta_search.Step4Subpoint2MetaSearchTests.test_portability_and_acyclic_point_4_2_architecture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sprint1_F/rsi_r_2/tests/test_4_2_meta_search.py", line 64, in test_portability_and_acyclic_point_4_2_architecture
+    self.assertEqual(deps, expected_meta_search_deps)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'resource_meter'
+
+======================================================================
+FAIL: test_acyclic_18_module_dag_and_zero_baseline_leakage (test_4_3_1c3c_holdout_isolation.Step4Subpoint3Part1c3cHoldoutIsolationTests.test_acyclic_18_module_dag_and_zero_baseline_leakage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sprint1_F/rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py", line 155, in test_acyclic_18_module_dag_and_zero_baseline_leakage
+    self.assertEqual(deps, EXPECTED_18_MODULE_DAG[fname], f'DAG mismatch on {fname}')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'resource_meter' : DAG mismatch on meta_search.py
+
+======================================================================
+FAIL: test_portability_and_acyclic_19_module_dag_with_rsi_isolation (test_4_3_2b_trajectory_digest.Step4Subpoint3Part2bTrajectoryDigestTests.test_portability_and_acyclic_19_module_dag_with_rsi_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sprint1_F/rsi_r_2/tests/test_4_3_2b_trajectory_digest.py", line 171, in test_portability_and_acyclic_19_module_dag_with_rsi_isolation
+    self.assertEqual(deps, EXPECTED_19_MODULE_DAG[fname])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'resource_meter'
+
+======================================================================
+FAIL: test_portability_and_acyclic_19_module_dag_with_audit_generation (test_4_3_3a_generation_audit.Step4Subpoint3Part3aGenerationAuditTests.test_portability_and_acyclic_19_module_dag_with_audit_generation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sprint1_F/rsi_r_2/tests/test_4_3_3a_generation_audit.py", line 64, in test_portability_and_acyclic_19_module_dag_with_audit_generation
+    self.assertEqual(deps, EXPECTED_19_MODULE_DAG[fname])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'resource_meter'
+
+======================================================================
+FAIL: test_final_21_module_acyclic_dag_and_package_wide_hygiene (test_4_4_cli_ablation.Step4Subpoint4PartCClosureTests.test_final_21_module_acyclic_dag_and_package_wide_hygiene)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sprint1_F/rsi_r_2/tests/test_4_4_cli_ablation.py", line 83, in test_final_21_module_acyclic_dag_and_package_wide_hygiene
+    self.assertEqual(deps, FINAL_23_MODULE_DAG[fname], f'DAG mismatch on {fname}')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'resource_meter' : DAG mismatch on meta_search.py
+
+======================================================================
+FAIL: test_portability_and_acyclic_20_module_dag_with_cli_core (test_4_4a_ablation_matrix.Step4Subpoint4PartAAblationMatrixTests.test_portability_and_acyclic_20_module_dag_with_cli_core)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sprint1_F/rsi_r_2/tests/test_4_4a_ablation_matrix.py", line 79, in test_portability_and_acyclic_20_module_dag_with_cli_core
+    self.assertEqual(deps, EXPECTED_20_MODULE_DAG[fname])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'resource_meter'
+
+======================================================================
+FAIL: test_portability_acyclic_dag_and_zero_mutable_globals_in_cli (test_4_4b_cli_commands.Step4Subpoint4PartBCLICommandsTests.test_portability_acyclic_dag_and_zero_mutable_globals_in_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/sprint1_F/rsi_r_2/tests/test_4_4b_cli_commands.py", line 75, in test_portability_acyclic_dag_and_zero_mutable_globals_in_cli
+    self.assertEqual(deps, EXPECTED_20_MODULE_DAG[fname], f'DAG mismatch on {fname}')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'resource_meter' : DAG mismatch on meta_search.py
+
+----------------------------------------------------------------------
+Ran 122 tests in 394.034s
+
+FAILED (failures=7)

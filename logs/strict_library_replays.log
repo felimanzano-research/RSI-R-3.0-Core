@@ -1,0 +1,50 @@
+[
+  {
+    "seed": 60338,
+    "generation": 8,
+    "historical_proposed": [
+      "abs_0"
+    ],
+    "historical_admitted": [
+      "abs_0"
+    ],
+    "strict_proposed": [
+      "abs_0"
+    ],
+    "strict_admitted": [],
+    "strict_reason": "val_strict_cost_regression",
+    "strict_passed": false,
+    "logical_cost": {
+      "vm_steps": 108946,
+      "obs_ops": 1439464,
+      "qf_lia_ops": 15609,
+      "obj_exp": 1524,
+      "meta_exp": 0,
+      "U": 609584683
+    }
+  },
+  {
+    "seed": 60340,
+    "generation": 12,
+    "historical_proposed": [
+      "abs_0"
+    ],
+    "historical_admitted": [
+      "abs_0"
+    ],
+    "strict_proposed": [
+      "abs_0"
+    ],
+    "strict_admitted": [],
+    "strict_reason": "val_strict_no_gain",
+    "strict_passed": false,
+    "logical_cost": {
+      "vm_steps": 92584,
+      "obs_ops": 1102915,
+      "qf_lia_ops": 15609,
+      "obj_exp": 1168,
+      "meta_exp": 0,
+      "U": 474627394
+    }
+  }
+]

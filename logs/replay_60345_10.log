@@ -1,0 +1,16 @@
+{
+  "seed": 60345,
+  "generation": 10,
+  "old_U": 4219942527,
+  "effective_cap": 6500000000,
+  "old_promotion": "none",
+  "status": "complete",
+  "new_U": 4219942527,
+  "denied": null,
+  "policy_parity": false,
+  "counter_parity": true,
+  "record_parity": true,
+  "accepted": false,
+  "reason": "no_improving_candidate",
+  "audit_checks": 17642
+}

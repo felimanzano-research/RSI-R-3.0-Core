@@ -1,0 +1,2974 @@
+[
+  {
+    "seed": 60339,
+    "g": 4,
+    "inc": {
+      "id": "16219e8f5ccfefb7",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "refuted"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 10
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 296,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 12866,
+            "obs_ops": 224603,
+            "qf_lia_ops": 0,
+            "obj_exp": 296,
+            "meta_exp": 0,
+            "U": 91187735
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 324,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4188,
+            "obs_ops": 261093,
+            "qf_lia_ops": 0,
+            "obj_exp": 324,
+            "meta_exp": 0,
+            "U": 99799977
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "9c338c10e140c659",
+            "e3569d3acd00be3a",
+            "c8fddb414b9f538c",
+            "85692e9c88041b27",
+            "eedbc6047f65a2ad",
+            "9f3f742ec5b41ec9"
+          ],
+          "common_cand_dag_gates": 14,
+          "common_ref_dag_gates": 14,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 34,
+          "common_ref_compressed_nodes": 34,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 34,
+          "common_ref_tree_nodes": 34,
+          "cand_expansions": 324,
+          "ref_expansions": 296,
+          "delta_expansions": 28,
+          "required_expansion_saving": 6
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 414,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 16775,
+            "obs_ops": 311194,
+            "qf_lia_ops": 0,
+            "obj_exp": 414,
+            "meta_exp": 0,
+            "U": 125737762
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 434,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4897,
+            "obs_ops": 334596,
+            "qf_lia_ops": 0,
+            "obj_exp": 434,
+            "meta_exp": 0,
+            "U": 127624980
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "c05508cc6c7d3b93",
+            "eb091498da14cae7",
+            "706198096e6e6326",
+            "e3f3eb741b56ad23",
+            "23cc9abacf222d9a",
+            "64ef667e1b48948b"
+          ],
+          "common_cand_dag_gates": 15,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 36,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 36,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 434,
+          "ref_expansions": 414,
+          "delta_expansions": 20,
+          "required_expansion_saving": 9
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1044,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 50213,
+            "obs_ops": 1023706,
+            "qf_lia_ops": 0,
+            "obj_exp": 1044,
+            "meta_exp": 0,
+            "U": 410765026
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 716,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 9342,
+            "obs_ops": 731776,
+            "qf_lia_ops": 0,
+            "obj_exp": 716,
+            "meta_exp": 0,
+            "U": 278333440
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 278333440,
+          "ref_U": 410765026,
+          "cand_expansions": 716,
+          "ref_expansions": 1044
+        }
+      }
+    }
+  },
+  {
+    "seed": 60344,
+    "g": 4,
+    "inc": {
+      "id": "3a57b412d443e71e",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "v",
+          "remaining"
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "v",
+        "remaining"
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 520,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4980,
+            "obs_ops": 370254,
+            "qf_lia_ops": 0,
+            "obj_exp": 520,
+            "meta_exp": 0,
+            "U": 140973222
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 441,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 5036,
+            "obs_ops": 344239,
+            "qf_lia_ops": 0,
+            "obj_exp": 441,
+            "meta_exp": 0,
+            "U": 131301883
+          }
+        },
+        "comparison": {
+          "accepted": true,
+          "reason": "effort_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "bf358bf6e16e6c85",
+            "23a474dfdf169b50",
+            "c122dc03aa321729",
+            "8482441f1fe1aa1e",
+            "5b0b1a08d47a004b",
+            "d8a28717c309c6f5"
+          ],
+          "common_cand_dag_gates": 15,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 36,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 36,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 441,
+          "ref_expansions": 520,
+          "delta_expansions": -79,
+          "required_expansion_saving": 11
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 481,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4582,
+            "obs_ops": 324966,
+            "qf_lia_ops": 0,
+            "obj_exp": 481,
+            "meta_exp": 0,
+            "U": 123851550
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 490,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 5515,
+            "obs_ops": 388197,
+            "qf_lia_ops": 0,
+            "obj_exp": 490,
+            "meta_exp": 0,
+            "U": 147974121
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "84620749aa0965df",
+            "b72f8070ca4c0d88",
+            "a1c7a514f2ee9270",
+            "bde753cf48d70829",
+            "5381377237f18bec",
+            "27acc0a9e398e4f0"
+          ],
+          "common_cand_dag_gates": 15,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 36,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 36,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 490,
+          "ref_expansions": 481,
+          "delta_expansions": 9,
+          "required_expansion_saving": 10
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 5,
+          "total_expansions": 2021,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 19148,
+            "obs_ops": 2144263,
+            "qf_lia_ops": 0,
+            "obj_exp": 2021,
+            "meta_exp": 0,
+            "U": 810839347
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 1005,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 11773,
+            "obs_ops": 1006277,
+            "qf_lia_ops": 0,
+            "obj_exp": 1005,
+            "meta_exp": 0,
+            "U": 382122569
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 5,
+          "cand_U": 382122569,
+          "ref_U": 810839347,
+          "cand_expansions": 1005,
+          "ref_expansions": 2021
+        }
+      }
+    }
+  },
+  {
+    "seed": 60339,
+    "g": 19,
+    "inc": {
+      "id": "16219e8f5ccfefb7",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "refuted"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 10
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 392,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 15600,
+            "obs_ops": 284429,
+            "qf_lia_ops": 0,
+            "obj_exp": 392,
+            "meta_exp": 0,
+            "U": 115077617
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 437,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4956,
+            "obs_ops": 339033,
+            "qf_lia_ops": 0,
+            "obj_exp": 437,
+            "meta_exp": 0,
+            "U": 129313965
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "348986249cc94cee",
+            "7b06bf58382cd97c",
+            "f5f232d7eab1568d",
+            "c9735c776b3f1865",
+            "8b820aa82ef84597",
+            "d7c2c18bfe64192d"
+          ],
+          "common_cand_dag_gates": 15,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 36,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 36,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 437,
+          "ref_expansions": 392,
+          "delta_expansions": 45,
+          "required_expansion_saving": 8
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 214,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 10253,
+            "obs_ops": 163364,
+            "qf_lia_ops": 0,
+            "obj_exp": 214,
+            "meta_exp": 0,
+            "U": 66840500
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 268,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 3992,
+            "obs_ops": 234792,
+            "qf_lia_ops": 0,
+            "obj_exp": 268,
+            "meta_exp": 0,
+            "U": 89876808
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "2eca4bc9b44243fe",
+            "9e3b2411e4228f15",
+            "ce77627f82445ae5",
+            "e2ab02f2fa21a4cf",
+            "fd5ef1b79b267c49",
+            "279e4fe0aa40b29a"
+          ],
+          "common_cand_dag_gates": 13,
+          "common_ref_dag_gates": 13,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 32,
+          "common_ref_compressed_nodes": 32,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 32,
+          "common_ref_tree_nodes": 32,
+          "cand_expansions": 268,
+          "ref_expansions": 214,
+          "delta_expansions": 54,
+          "required_expansion_saving": 5
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1044,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 50213,
+            "obs_ops": 1023706,
+            "qf_lia_ops": 0,
+            "obj_exp": 1044,
+            "meta_exp": 0,
+            "U": 410765026
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 716,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 9342,
+            "obs_ops": 731776,
+            "qf_lia_ops": 0,
+            "obj_exp": 716,
+            "meta_exp": 0,
+            "U": 278333440
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 278333440,
+          "ref_U": 410765026,
+          "cand_expansions": 716,
+          "ref_expansions": 1044
+        }
+      }
+    }
+  },
+  {
+    "seed": 60339,
+    "g": 13,
+    "inc": {
+      "id": "16219e8f5ccfefb7",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "refuted"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 10
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 426,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 16778,
+            "obs_ops": 310746,
+            "qf_lia_ops": 0,
+            "obj_exp": 426,
+            "meta_exp": 0,
+            "U": 125572386
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 452,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 5221,
+            "obs_ops": 362354,
+            "qf_lia_ops": 0,
+            "obj_exp": 452,
+            "meta_exp": 0,
+            "U": 138165338
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "8c8bd2f713cd5dde",
+            "235de8464d1ee0b3",
+            "e385ada2bb02c491",
+            "fbdb3f47e324153e",
+            "92938489ab278552",
+            "4949367280ebd485"
+          ],
+          "common_cand_dag_gates": 15,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 36,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 36,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 452,
+          "ref_expansions": 426,
+          "delta_expansions": 26,
+          "required_expansion_saving": 9
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 395,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 15442,
+            "obs_ops": 277871,
+            "qf_lia_ops": 0,
+            "obj_exp": 395,
+            "meta_exp": 0,
+            "U": 112540475
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 421,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4683,
+            "obs_ops": 311565,
+            "qf_lia_ops": 0,
+            "obj_exp": 421,
+            "meta_exp": 0,
+            "U": 118911153
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "26a356cdaffd89e1",
+            "921e82833538286e",
+            "9e15131ae9f9016a",
+            "3fece4b9c65aca03",
+            "af531b1305234e23",
+            "0a0ae7f6fc13bd76"
+          ],
+          "common_cand_dag_gates": 15,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 36,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 36,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 421,
+          "ref_expansions": 395,
+          "delta_expansions": 26,
+          "required_expansion_saving": 8
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1044,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 50213,
+            "obs_ops": 1023706,
+            "qf_lia_ops": 0,
+            "obj_exp": 1044,
+            "meta_exp": 0,
+            "U": 410765026
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 716,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 9342,
+            "obs_ops": 731776,
+            "qf_lia_ops": 0,
+            "obj_exp": 716,
+            "meta_exp": 0,
+            "U": 278333440
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 278333440,
+          "ref_U": 410765026,
+          "cand_expansions": 716,
+          "ref_expansions": 1044
+        }
+      }
+    }
+  },
+  {
+    "seed": 60344,
+    "g": 14,
+    "inc": {
+      "id": "858cb764df505269",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "nodes"
+          ],
+          [
+            "v",
+            "matched"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_sub",
+        [
+          "v",
+          "nodes"
+        ],
+        [
+          "v",
+          "matched"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 9
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 360,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 18879,
+            "obs_ops": 262175,
+            "qf_lia_ops": 0,
+            "obj_exp": 360,
+            "meta_exp": 0,
+            "U": 108665579
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 393,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4599,
+            "obs_ops": 304517,
+            "qf_lia_ops": 0,
+            "obj_exp": 393,
+            "meta_exp": 0,
+            "U": 116233865
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "02b3faa1bfd311e1",
+            "dbc69f084692c047",
+            "30d74c5576d5a239",
+            "f27094ec82d6b2b5",
+            "77dc90b59f1fca4f",
+            "fc9ee000a8661cad"
+          ],
+          "common_cand_dag_gates": 14,
+          "common_ref_dag_gates": 14,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 34,
+          "common_ref_compressed_nodes": 34,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 34,
+          "common_ref_tree_nodes": 34,
+          "cand_expansions": 393,
+          "ref_expansions": 360,
+          "delta_expansions": 33,
+          "required_expansion_saving": 8
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 448,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 22618,
+            "obs_ops": 326751,
+            "qf_lia_ops": 0,
+            "obj_exp": 448,
+            "meta_exp": 0,
+            "U": 134906091
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 614,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 6577,
+            "obs_ops": 510491,
+            "qf_lia_ops": 0,
+            "obj_exp": 614,
+            "meta_exp": 0,
+            "U": 194201495
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "occam_gate_bloat",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "e4768a4941b0282f",
+            "6b49538b6154c017",
+            "2b10e05e39414a33",
+            "24a5dcce500de096",
+            "9417088e53aa9b4d",
+            "90f64ffa56cebf12"
+          ],
+          "common_cand_dag_gates": 17,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 2,
+          "common_cand_compressed_nodes": 40,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 4,
+          "common_cand_tree_nodes": 40,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 614,
+          "ref_expansions": 448,
+          "delta_expansions": 166,
+          "required_expansion_saving": 9
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1662,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 97785,
+            "obs_ops": 1647817,
+            "qf_lia_ops": 0,
+            "obj_exp": 1662,
+            "meta_exp": 0,
+            "U": 670959901
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 1005,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 11773,
+            "obs_ops": 1006277,
+            "qf_lia_ops": 0,
+            "obj_exp": 1005,
+            "meta_exp": 0,
+            "U": 382122569
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 382122569,
+          "ref_U": 670959901,
+          "cand_expansions": 1005,
+          "ref_expansions": 1662
+        }
+      }
+    }
+  },
+  {
+    "seed": 60344,
+    "g": 19,
+    "inc": {
+      "id": "858cb764df505269",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "nodes"
+          ],
+          [
+            "v",
+            "matched"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_sub",
+        [
+          "v",
+          "nodes"
+        ],
+        [
+          "v",
+          "matched"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 9
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 338,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 18357,
+            "obs_ops": 258069,
+            "qf_lia_ops": 0,
+            "obj_exp": 338,
+            "meta_exp": 0,
+            "U": 106833369
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 337,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4068,
+            "obs_ops": 255781,
+            "qf_lia_ops": 0,
+            "obj_exp": 337,
+            "meta_exp": 0,
+            "U": 97749481
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "8ad2398f2cd20644",
+            "189ec5ae4357b2a2",
+            "b87ad919ef2cd77f",
+            "37661c2307b67b4c",
+            "9e7a9372294e2acb",
+            "9428487c301ddaed"
+          ],
+          "common_cand_dag_gates": 14,
+          "common_ref_dag_gates": 14,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 34,
+          "common_ref_compressed_nodes": 34,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 34,
+          "common_ref_tree_nodes": 34,
+          "cand_expansions": 337,
+          "ref_expansions": 338,
+          "delta_expansions": -1,
+          "required_expansion_saving": 7
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 233,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 14761,
+            "obs_ops": 186789,
+            "qf_lia_ops": 0,
+            "obj_exp": 233,
+            "meta_exp": 0,
+            "U": 78174633
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 280,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4490,
+            "obs_ops": 271567,
+            "qf_lia_ops": 0,
+            "obj_exp": 280,
+            "meta_exp": 0,
+            "U": 103880731
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "6261e70c387ee76f",
+            "f0ba1d77b673387d",
+            "f582b14da100cdcf",
+            "ec829c0d7d372e79",
+            "4179ab15769abe17",
+            "6580a12b91449b9c"
+          ],
+          "common_cand_dag_gates": 13,
+          "common_ref_dag_gates": 13,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 32,
+          "common_ref_compressed_nodes": 32,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 32,
+          "common_ref_tree_nodes": 32,
+          "cand_expansions": 280,
+          "ref_expansions": 233,
+          "delta_expansions": 47,
+          "required_expansion_saving": 5
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1662,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 97785,
+            "obs_ops": 1647817,
+            "qf_lia_ops": 0,
+            "obj_exp": 1662,
+            "meta_exp": 0,
+            "U": 670959901
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 1005,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 11773,
+            "obs_ops": 1006277,
+            "qf_lia_ops": 0,
+            "obj_exp": 1005,
+            "meta_exp": 0,
+            "U": 382122569
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 382122569,
+          "ref_U": 670959901,
+          "cand_expansions": 1005,
+          "ref_expansions": 1662
+        }
+      }
+    }
+  },
+  {
+    "seed": 60348,
+    "g": 11,
+    "inc": {
+      "id": "16219e8f5ccfefb7",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "refuted"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 10
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 266,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 12961,
+            "obs_ops": 216609,
+            "qf_lia_ops": 0,
+            "obj_exp": 266,
+            "meta_exp": 0,
+            "U": 88260693
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 280,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 3939,
+            "obs_ops": 230279,
+            "qf_lia_ops": 0,
+            "obj_exp": 280,
+            "meta_exp": 0,
+            "U": 88162931
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "428e126a6aeb2ec3",
+            "655a5f87730a0f57",
+            "d5909a38af19f9e1",
+            "156e92fcf88152b4",
+            "331abde0a8669b8e",
+            "2db31807bb9dc451"
+          ],
+          "common_cand_dag_gates": 13,
+          "common_ref_dag_gates": 13,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 32,
+          "common_ref_compressed_nodes": 32,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 32,
+          "common_ref_tree_nodes": 32,
+          "cand_expansions": 280,
+          "ref_expansions": 266,
+          "delta_expansions": 14,
+          "required_expansion_saving": 6
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 236,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 11072,
+            "obs_ops": 185126,
+            "qf_lia_ops": 0,
+            "obj_exp": 236,
+            "meta_exp": 0,
+            "U": 75429470
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 241,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 3751,
+            "obs_ops": 211920,
+            "qf_lia_ops": 0,
+            "obj_exp": 241,
+            "meta_exp": 0,
+            "U": 81206736
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "7c67e7237c82ad04",
+            "83bccb16441a5040",
+            "63398043b27f1567",
+            "05a290f47d507546",
+            "c70c6abc7006af8f",
+            "7e22f207e106a007"
+          ],
+          "common_cand_dag_gates": 13,
+          "common_ref_dag_gates": 13,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 32,
+          "common_ref_compressed_nodes": 32,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 32,
+          "common_ref_tree_nodes": 32,
+          "cand_expansions": 241,
+          "ref_expansions": 236,
+          "delta_expansions": 5,
+          "required_expansion_saving": 5
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1982,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 92012,
+            "obs_ops": 2069970,
+            "qf_lia_ops": 0,
+            "obj_exp": 1982,
+            "meta_exp": 0,
+            "U": 825097722
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 1393,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 14792,
+            "obs_ops": 1429826,
+            "qf_lia_ops": 0,
+            "obj_exp": 1393,
+            "meta_exp": 0,
+            "U": 541845290
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 541845290,
+          "ref_U": 825097722,
+          "cand_expansions": 1393,
+          "ref_expansions": 1982
+        }
+      }
+    }
+  },
+  {
+    "seed": 60351,
+    "g": 5,
+    "inc": {
+      "id": "5b9772cfbf7521b6",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "remaining"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "remaining"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 10
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 484,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 19153,
+            "obs_ops": 352954,
+            "qf_lia_ops": 0,
+            "obj_exp": 484,
+            "meta_exp": 0,
+            "U": 142683970
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 484,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 5540,
+            "obs_ops": 387917,
+            "qf_lia_ops": 0,
+            "obj_exp": 484,
+            "meta_exp": 0,
+            "U": 147884081
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "02ce562a0bbd48fe",
+            "df1eb53f41f84edf",
+            "c100e4a054e30b62",
+            "52cffb33dafa8f08",
+            "1bb9bb7d1088a780",
+            "e32ff4af841b2c9d"
+          ],
+          "common_cand_dag_gates": 15,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 36,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 36,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 484,
+          "ref_expansions": 484,
+          "delta_expansions": 0,
+          "required_expansion_saving": 10
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 444,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 15538,
+            "obs_ops": 284543,
+            "qf_lia_ops": 0,
+            "obj_exp": 444,
+            "meta_exp": 0,
+            "U": 115084427
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 506,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 5506,
+            "obs_ops": 389252,
+            "qf_lia_ops": 0,
+            "obj_exp": 506,
+            "meta_exp": 0,
+            "U": 148362452
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "0ac532d3faced598",
+            "054aaf78916eddb2",
+            "1fe9bef775caa15f",
+            "4636e05a820f77c3",
+            "7049383539083af5",
+            "b5218011cb24bea4"
+          ],
+          "common_cand_dag_gates": 16,
+          "common_ref_dag_gates": 16,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 38,
+          "common_ref_compressed_nodes": 38,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 38,
+          "common_ref_tree_nodes": 38,
+          "cand_expansions": 506,
+          "ref_expansions": 444,
+          "delta_expansions": 62,
+          "required_expansion_saving": 9
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1431,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 74981,
+            "obs_ops": 1532828,
+            "qf_lia_ops": 0,
+            "obj_exp": 1431,
+            "meta_exp": 0,
+            "U": 614933900
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 867,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 10820,
+            "obs_ops": 880599,
+            "qf_lia_ops": 0,
+            "obj_exp": 867,
+            "meta_exp": 0,
+            "U": 334695747
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 334695747,
+          "ref_U": 614933900,
+          "cand_expansions": 867,
+          "ref_expansions": 1431
+        }
+      }
+    }
+  },
+  {
+    "seed": 60351,
+    "g": 12,
+    "inc": {
+      "id": "16219e8f5ccfefb7",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "refuted"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 10
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 236,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 11449,
+            "obs_ops": 184503,
+            "qf_lia_ops": 0,
+            "obj_exp": 236,
+            "meta_exp": 0,
+            "U": 75414243
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 263,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 3748,
+            "obs_ops": 214590,
+            "qf_lia_ops": 0,
+            "obj_exp": 263,
+            "meta_exp": 0,
+            "U": 82200918
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "60ed47c589db3e5f",
+            "677255be2a9176b6",
+            "20901501413ee47a",
+            "f8905ff1709fd5c4",
+            "1199f3a7a25c4851",
+            "33c3fd9c1cec727d"
+          ],
+          "common_cand_dag_gates": 13,
+          "common_ref_dag_gates": 13,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 32,
+          "common_ref_compressed_nodes": 32,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 32,
+          "common_ref_tree_nodes": 32,
+          "cand_expansions": 263,
+          "ref_expansions": 236,
+          "delta_expansions": 27,
+          "required_expansion_saving": 5
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 390,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 15155,
+            "obs_ops": 278751,
+            "qf_lia_ops": 0,
+            "obj_exp": 390,
+            "meta_exp": 0,
+            "U": 112703403
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 561,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 5954,
+            "obs_ops": 455938,
+            "qf_lia_ops": 0,
+            "obj_exp": 561,
+            "meta_exp": 0,
+            "U": 173494378
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "occam_gate_bloat",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "7a7a8eb37013081b",
+            "72660d60c8bc84dc",
+            "cd69ec1cc233173d",
+            "91f13eb99e09bc37",
+            "321d0b186200e257",
+            "5d462473351d4657"
+          ],
+          "common_cand_dag_gates": 17,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 2,
+          "common_cand_compressed_nodes": 40,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 4,
+          "common_cand_tree_nodes": 40,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 561,
+          "ref_expansions": 390,
+          "delta_expansions": 171,
+          "required_expansion_saving": 8
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1349,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 63460,
+            "obs_ops": 1326362,
+            "qf_lia_ops": 0,
+            "obj_exp": 1349,
+            "meta_exp": 0,
+            "U": 531285986
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 867,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 10820,
+            "obs_ops": 880599,
+            "qf_lia_ops": 0,
+            "obj_exp": 867,
+            "meta_exp": 0,
+            "U": 334695747
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 334695747,
+          "ref_U": 531285986,
+          "cand_expansions": 867,
+          "ref_expansions": 1349
+        }
+      }
+    }
+  },
+  {
+    "seed": 60351,
+    "g": 19,
+    "inc": {
+      "id": "16219e8f5ccfefb7",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "refuted"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 10
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 445,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 17568,
+            "obs_ops": 325407,
+            "qf_lia_ops": 0,
+            "obj_exp": 445,
+            "meta_exp": 0,
+            "U": 131495979
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 468,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 5296,
+            "obs_ops": 370434,
+            "qf_lia_ops": 0,
+            "obj_exp": 468,
+            "meta_exp": 0,
+            "U": 141222378
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "22ef90808e69271d",
+            "aa07fc14edf94f27",
+            "dfc98d09da911f93",
+            "288e3b70fbfeb8b3",
+            "bbdd5aa1a24c693f",
+            "65248866220da078"
+          ],
+          "common_cand_dag_gates": 15,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 36,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 36,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 468,
+          "ref_expansions": 445,
+          "delta_expansions": 23,
+          "required_expansion_saving": 9
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 331,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 14182,
+            "obs_ops": 249238,
+            "qf_lia_ops": 0,
+            "obj_exp": 331,
+            "meta_exp": 0,
+            "U": 101134606
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 345,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4257,
+            "obs_ops": 269855,
+            "qf_lia_ops": 0,
+            "obj_exp": 345,
+            "meta_exp": 0,
+            "U": 103107947
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "acd7e4900036dd84",
+            "cb54e2fcbfb17e31",
+            "640bfe6c2f40b026",
+            "32d84cf9f7ca138a",
+            "8bef6b1b55da3363",
+            "faf03f852c9f4b61"
+          ],
+          "common_cand_dag_gates": 14,
+          "common_ref_dag_gates": 14,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 34,
+          "common_ref_compressed_nodes": 34,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 34,
+          "common_ref_tree_nodes": 34,
+          "cand_expansions": 345,
+          "ref_expansions": 331,
+          "delta_expansions": 14,
+          "required_expansion_saving": 7
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1349,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 63460,
+            "obs_ops": 1326362,
+            "qf_lia_ops": 0,
+            "obj_exp": 1349,
+            "meta_exp": 0,
+            "U": 531285986
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 867,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 10820,
+            "obs_ops": 880599,
+            "qf_lia_ops": 0,
+            "obj_exp": 867,
+            "meta_exp": 0,
+            "U": 334695747
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 334695747,
+          "ref_U": 531285986,
+          "cand_expansions": 867,
+          "ref_expansions": 1349
+        }
+      }
+    }
+  },
+  {
+    "seed": 60348,
+    "g": 4,
+    "inc": {
+      "id": "16219e8f5ccfefb7",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "refuted"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 10
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 331,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 13754,
+            "obs_ops": 242599,
+            "qf_lia_ops": 0,
+            "obj_exp": 331,
+            "meta_exp": 0,
+            "U": 98411731
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 364,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4681,
+            "obs_ops": 304597,
+            "qf_lia_ops": 0,
+            "obj_exp": 364,
+            "meta_exp": 0,
+            "U": 116310937
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "9ba6262b88cb19db",
+            "172ec9aed530e9bf",
+            "c52643b567cc809b",
+            "d6153ee660f5a4e4",
+            "f4662d777bd52521",
+            "bedfb58883008203"
+          ],
+          "common_cand_dag_gates": 14,
+          "common_ref_dag_gates": 14,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 34,
+          "common_ref_compressed_nodes": 34,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 34,
+          "common_ref_tree_nodes": 34,
+          "cand_expansions": 364,
+          "ref_expansions": 331,
+          "delta_expansions": 33,
+          "required_expansion_saving": 7
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 334,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 13425,
+            "obs_ops": 233900,
+            "qf_lia_ops": 0,
+            "obj_exp": 334,
+            "meta_exp": 0,
+            "U": 94977500
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 358,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4608,
+            "obs_ops": 294345,
+            "qf_lia_ops": 0,
+            "obj_exp": 358,
+            "meta_exp": 0,
+            "U": 112444893
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "e05d34319ac19851",
+            "1182ecfc55749dfc",
+            "490e0c695a35f4d9",
+            "9e5f4ebe8474c2b0",
+            "a38d6ccc4df569bf",
+            "0d37b2585f41cda9"
+          ],
+          "common_cand_dag_gates": 14,
+          "common_ref_dag_gates": 14,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 34,
+          "common_ref_compressed_nodes": 34,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 34,
+          "common_ref_tree_nodes": 34,
+          "cand_expansions": 358,
+          "ref_expansions": 334,
+          "delta_expansions": 24,
+          "required_expansion_saving": 7
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1982,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 92012,
+            "obs_ops": 2069970,
+            "qf_lia_ops": 0,
+            "obj_exp": 1982,
+            "meta_exp": 0,
+            "U": 825097722
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 1393,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 14792,
+            "obs_ops": 1429826,
+            "qf_lia_ops": 0,
+            "obj_exp": 1393,
+            "meta_exp": 0,
+            "U": 541845290
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 541845290,
+          "ref_U": 825097722,
+          "cand_expansions": 1393,
+          "ref_expansions": 1982
+        }
+      }
+    }
+  },
+  {
+    "seed": 60348,
+    "g": 17,
+    "inc": {
+      "id": "16219e8f5ccfefb7",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "bound"
+        ],
+        0,
+        [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "refuted"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "bound"
+      ],
+      "hole": 0,
+      "prune": [
+        "call",
+        "p_ifpos",
+        [
+          "v",
+          "matched"
+        ],
+        [
+          "v",
+          "refuted"
+        ],
+        [
+          "v",
+          "cost"
+        ]
+      ],
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 10
+    },
+    "candidate": {
+      "id": "73117a55bda2ebdd",
+      "body": [
+        "call",
+        "policy_bundle",
+        [
+          "v",
+          "undecided"
+        ],
+        0,
+        0,
+        0,
+        0,
+        [
+          "v",
+          "bound"
+        ]
+      ],
+      "queue": [
+        "v",
+        "undecided"
+      ],
+      "hole": 0,
+      "prune": 0,
+      "library": 0,
+      "hindsight": 0,
+      "meta_queue": [
+        "v",
+        "bound"
+      ],
+      "nodes": 7
+    },
+    "banks": {
+      "development": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 396,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 15208,
+            "obs_ops": 276260,
+            "qf_lia_ops": 0,
+            "obj_exp": 396,
+            "meta_exp": 0,
+            "U": 111804788
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 439,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4852,
+            "obs_ops": 329667,
+            "qf_lia_ops": 0,
+            "obj_exp": 439,
+            "meta_exp": 0,
+            "U": 125760543
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "1d627b5564213ad7",
+            "7030d31d30f3033e",
+            "2ecbfa8ce62b5055",
+            "bc0e173f8f6b6509",
+            "d4e652affe957558",
+            "1cd2e8b52b24049d"
+          ],
+          "common_cand_dag_gates": 15,
+          "common_ref_dag_gates": 15,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 36,
+          "common_ref_compressed_nodes": 36,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 36,
+          "common_ref_tree_nodes": 36,
+          "cand_expansions": 439,
+          "ref_expansions": 396,
+          "delta_expansions": 43,
+          "required_expansion_saving": 8
+        }
+      },
+      "validation": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 405,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 17761,
+            "obs_ops": 323970,
+            "qf_lia_ops": 0,
+            "obj_exp": 405,
+            "meta_exp": 0,
+            "U": 131071146
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 399,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 4657,
+            "obs_ops": 311377,
+            "qf_lia_ops": 0,
+            "obj_exp": 399,
+            "meta_exp": 0,
+            "U": 118826053
+          }
+        },
+        "comparison": {
+          "accepted": false,
+          "reason": "insufficient_gain",
+          "total_tasks": 6,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "gained_ids": [],
+          "lost_ids": [],
+          "common_ids": [
+            "a242b5ec8a6204bd",
+            "2ecd42ce9eea0c29",
+            "7f77d302c7364866",
+            "94f3068c7bde4b77",
+            "6c4e978daa49e2b1",
+            "45bb802127710e05"
+          ],
+          "common_cand_dag_gates": 14,
+          "common_ref_dag_gates": 14,
+          "delta_common_dag_gates": 0,
+          "common_cand_compressed_nodes": 34,
+          "common_ref_compressed_nodes": 34,
+          "delta_common_compressed_nodes": 0,
+          "common_cand_tree_nodes": 34,
+          "common_ref_tree_nodes": 34,
+          "cand_expansions": 399,
+          "ref_expansions": 405,
+          "delta_expansions": -6,
+          "required_expansion_saving": 9
+        }
+      },
+      "val_bridge": {
+        "ref": {
+          "consistent": 6,
+          "total_expansions": 1982,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 92012,
+            "obs_ops": 2069970,
+            "qf_lia_ops": 0,
+            "obj_exp": 1982,
+            "meta_exp": 0,
+            "U": 825097722
+          }
+        },
+        "cand": {
+          "consistent": 6,
+          "total_expansions": 1393,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 14792,
+            "obs_ops": 1429826,
+            "qf_lia_ops": 0,
+            "obj_exp": 1393,
+            "meta_exp": 0,
+            "U": 541845290
+          }
+        },
+        "comparison": {
+          "passed": true,
+          "cand_consistent": 6,
+          "ref_consistent": 6,
+          "cand_U": 541845290,
+          "ref_U": 825097722,
+          "cand_expansions": 1393,
+          "ref_expansions": 1982
+        }
+      }
+    }
+  }
+]

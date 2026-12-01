@@ -1,0 +1,32 @@
+[
+  {
+    "generations": 20,
+    "null_transitions": 4,
+    "semantic_checks": 265733,
+    "cost_identities": 347,
+    "hard_commit_failures": 0,
+    "passed": true,
+    "seed": 60332,
+    "exit_code": 0
+  },
+  {
+    "generations": 20,
+    "null_transitions": 4,
+    "semantic_checks": 334467,
+    "cost_identities": 329,
+    "hard_commit_failures": 0,
+    "passed": true,
+    "seed": 60351,
+    "exit_code": 0
+  },
+  {
+    "generations": 20,
+    "null_transitions": 4,
+    "semantic_checks": 327017,
+    "cost_identities": 342,
+    "hard_commit_failures": 0,
+    "passed": true,
+    "seed": 60341,
+    "exit_code": 0
+  }
+]

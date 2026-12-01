@@ -1,0 +1,11 @@
+test_generation_banks (__main__.Contracts.test_generation_banks) ... ok
+test_guard_zero_charge (__main__.Contracts.test_guard_zero_charge) ... ok
+test_macro_real_assay (__main__.Contracts.test_macro_real_assay) ... ok
+test_new_ranking_no_fixture (__main__.Contracts.test_new_ranking_no_fixture) ... ok
+test_real_route_and_freeze (__main__.Contracts.test_real_route_and_freeze) ... ok
+test_reference_namespace_and_closure (__main__.Contracts.test_reference_namespace_and_closure) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.465s
+
+OK

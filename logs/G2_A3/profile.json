@@ -1,0 +1,114 @@
+[
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 544,
+    "U": 282530541,
+    "status": "completed",
+    "limit": 900000000
+  },
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 560,
+    "U": 347716528,
+    "status": "completed",
+    "limit": 900000000
+  },
+  {
+    "stage": "conflict_extraction",
+    "caller": "evolve_policy",
+    "line": 574,
+    "U": 12680508,
+    "status": "completed",
+    "limit": 900000000
+  },
+  {
+    "stage": "meta_depth2",
+    "caller": "evolve_policy",
+    "line": 703,
+    "U": 53887447,
+    "status": "completed",
+    "limit": 900000000
+  },
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 879,
+    "U": 107463533,
+    "status": "completed",
+    "limit": 900000000
+  },
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 909,
+    "U": 76746902,
+    "status": "truncated",
+    "limit": 900000000
+  },
+  {
+    "stage": "bridge_or_acquisition_bank",
+    "caller": "run_productivity_assay",
+    "line": 160,
+    "U": 599999290,
+    "status": "truncated",
+    "limit": 600000000
+  },
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 544,
+    "U": 282530541,
+    "status": "completed",
+    "limit": 900000000
+  },
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 560,
+    "U": 347716528,
+    "status": "completed",
+    "limit": 900000000
+  },
+  {
+    "stage": "conflict_extraction",
+    "caller": "evolve_policy",
+    "line": 574,
+    "U": 12680508,
+    "status": "completed",
+    "limit": 900000000
+  },
+  {
+    "stage": "meta_depth2",
+    "caller": "evolve_policy",
+    "line": 703,
+    "U": 53887447,
+    "status": "completed",
+    "limit": 900000000
+  },
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 879,
+    "U": 107463533,
+    "status": "completed",
+    "limit": 900000000
+  },
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 909,
+    "U": 76746902,
+    "status": "truncated",
+    "limit": 900000000
+  },
+  {
+    "stage": "bridge_or_acquisition_bank",
+    "caller": "run_productivity_assay",
+    "line": 160,
+    "U": 599999290,
+    "status": "truncated",
+    "limit": 600000000
+  }
+]

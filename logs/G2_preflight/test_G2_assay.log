@@ -1,0 +1,9 @@
+test_amortization_no_double_charge (__main__.Assay.test_amortization_no_double_charge) ... ok
+test_child_cap_and_parent_charge (__main__.Assay.test_child_cap_and_parent_charge) ... ok
+test_depth2_roots_and_mechanism (__main__.Assay.test_depth2_roots_and_mechanism) ... ok
+test_real_assay (__main__.Assay.test_real_assay) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.010s
+
+OK

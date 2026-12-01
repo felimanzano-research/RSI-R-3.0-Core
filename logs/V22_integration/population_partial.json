@@ -1,0 +1,289 @@
+{
+  "groups": {
+    "G2_meta": {
+      "completed": 4,
+      "totals": {
+        "transfer_solved": 14,
+        "transfer_U": 1403047081,
+        "held_solved": 3,
+        "held_U": 549491272,
+        "learning_U": 287034719506,
+        "commit_failures": 0,
+        "meta_mutations": 0,
+        "assays": 187,
+        "assay_complete": 108,
+        "assay_informative": 108,
+        "assay_U": 49190953464,
+        "library_rollbacks": 15,
+        "nonnull_transitions": 61,
+        "promoted_seeds": 0
+      },
+      "rows": [
+        {
+          "seed": 60332,
+          "transfer_solved": 4,
+          "transfer_U": 256986840,
+          "held_solved": 0,
+          "held_U": 100760828,
+          "learning_U": 71758682124,
+          "commit_failures": 0,
+          "meta_mutations": 0,
+          "promotions": [],
+          "assays": 36,
+          "assay_complete": 21,
+          "assay_informative": 21,
+          "assay_U": 10268435869,
+          "reasons": {
+            "real_v1:inactive_library_slot": 15,
+            "real_v1:no_strict_gain": 21
+          },
+          "distinct_assayed_policy_bodies": 14,
+          "library_rollbacks": 8,
+          "nonnull_transitions": 13
+        },
+        {
+          "seed": 60333,
+          "transfer_solved": 4,
+          "transfer_U": 453545462,
+          "held_solved": 2,
+          "held_U": 188919407,
+          "learning_U": 71758681309,
+          "commit_failures": 0,
+          "meta_mutations": 0,
+          "promotions": [],
+          "assays": 48,
+          "assay_complete": 27,
+          "assay_informative": 27,
+          "assay_U": 12977058664,
+          "reasons": {
+            "real_v1:inactive_library_slot": 19,
+            "real_v1:incomplete": 2,
+            "real_v1:no_strict_gain": 27
+          },
+          "distinct_assayed_policy_bodies": 20,
+          "library_rollbacks": 3,
+          "nonnull_transitions": 16
+        },
+        {
+          "seed": 60334,
+          "transfer_solved": 2,
+          "transfer_U": 296988643,
+          "held_solved": 1,
+          "held_U": 161788516,
+          "learning_U": 71758754083,
+          "commit_failures": 0,
+          "meta_mutations": 0,
+          "promotions": [],
+          "assays": 52,
+          "assay_complete": 30,
+          "assay_informative": 30,
+          "assay_U": 13128406860,
+          "reasons": {
+            "real_v1:inactive_library_slot": 22,
+            "real_v1:no_strict_gain": 30
+          },
+          "distinct_assayed_policy_bodies": 20,
+          "library_rollbacks": 2,
+          "nonnull_transitions": 16
+        },
+        {
+          "seed": 60335,
+          "transfer_solved": 4,
+          "transfer_U": 395526136,
+          "held_solved": 0,
+          "held_U": 98022521,
+          "learning_U": 71758601990,
+          "commit_failures": 0,
+          "meta_mutations": 0,
+          "promotions": [],
+          "assays": 51,
+          "assay_complete": 30,
+          "assay_informative": 30,
+          "assay_U": 12817052071,
+          "reasons": {
+            "real_v1:inactive_library_slot": 21,
+            "real_v1:no_strict_gain": 30
+          },
+          "distinct_assayed_policy_bodies": 18,
+          "library_rollbacks": 2,
+          "nonnull_transitions": 16
+        }
+      ]
+    },
+    "G2_frozen_meta": {
+      "completed": 0,
+      "totals": {
+        "transfer_solved": 0,
+        "transfer_U": 0,
+        "held_solved": 0,
+        "held_U": 0,
+        "learning_U": 0,
+        "commit_failures": 0,
+        "meta_mutations": 0,
+        "assays": 0,
+        "assay_complete": 0,
+        "assay_informative": 0,
+        "assay_U": 0,
+        "library_rollbacks": 0,
+        "nonnull_transitions": 0,
+        "promoted_seeds": 0
+      },
+      "rows": []
+    }
+  },
+  "missing": [
+    {
+      "arm": "G2_meta",
+      "seed": 60336
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60337
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60338
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60339
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60340
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60341
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60342
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60343
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60344
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60345
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60346
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60347
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60348
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60349
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60350
+    },
+    {
+      "arm": "G2_meta",
+      "seed": 60351
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60332
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60333
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60334
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60335
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60336
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60337
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60338
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60339
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60340
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60341
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60342
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60343
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60344
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60345
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60346
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60347
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60348
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60349
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60350
+    },
+    {
+      "arm": "G2_frozen_meta",
+      "seed": 60351
+    }
+  ],
+  "gate": {
+    "population_complete": false,
+    "noninferiority": null,
+    "acquisition": null,
+    "commit_and_freeze": null,
+    "transplant": null,
+    "cold_audit": null,
+    "gate_2_meta": "NOT_EVALUABLE"
+  }
+}

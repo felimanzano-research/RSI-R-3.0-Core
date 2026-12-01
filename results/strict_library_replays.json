@@ -1,0 +1,3880 @@
+[
+  {
+    "seed": 60338,
+    "generation": 8,
+    "historical_proposed": [
+      "abs_0"
+    ],
+    "historical_admitted": [
+      "abs_0"
+    ],
+    "strict_proposed": [
+      "abs_0"
+    ],
+    "strict_admitted": [],
+    "strict_reason": "val_strict_cost_regression",
+    "strict_passed": false,
+    "logical_cost": {
+      "vm_steps": 108946,
+      "obs_ops": 1439464,
+      "qf_lia_ops": 15609,
+      "obj_exp": 1524,
+      "meta_exp": 0,
+      "U": 609584683
+    },
+    "library_step": {
+      "policy": {
+        "id": "f201e44f68bd1a29",
+        "body": [
+          "call",
+          "policy_bundle",
+          [
+            "v",
+            "bound"
+          ],
+          0,
+          [
+            "call",
+            "p_ifpos",
+            [
+              "v",
+              "matched"
+            ],
+            [
+              "v",
+              "refuted"
+            ],
+            [
+              "v",
+              "cost"
+            ]
+          ],
+          [
+            "call",
+            "p_sub",
+            [
+              "v",
+              "cost"
+            ],
+            [
+              "v",
+              "bound"
+            ]
+          ],
+          0,
+          [
+            "v",
+            "bound"
+          ]
+        ],
+        "queue": [
+          "v",
+          "bound"
+        ],
+        "hole": 0,
+        "prune": [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "refuted"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        "library": [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "cost"
+          ],
+          [
+            "v",
+            "bound"
+          ]
+        ],
+        "hindsight": 0,
+        "meta_queue": [
+          "v",
+          "bound"
+        ],
+        "nodes": 12
+      },
+      "library": {
+        "max_task": 4,
+        "max_meta": 4,
+        "task_primitives": [],
+        "meta_primitives": []
+      },
+      "archive_ids": [
+        "f201e44f68bd1a29",
+        "16219e8f5ccfefb7",
+        "35afe237df94d933",
+        "2eb3a9d3c029a78a",
+        "cd09a3cdd5613406"
+      ],
+      "dev_corpus_size": 24,
+      "admitted_task": [],
+      "admitted_meta": [],
+      "proposed_task": [
+        "abs_0"
+      ],
+      "reverted_task": true,
+      "compressed_policy": false,
+      "guard_passed": false,
+      "guard_reason": "val_strict_cost_regression",
+      "validation_obs": {
+        "contract": "hybrid",
+        "total": 6,
+        "consistent": 6,
+        "consistent_dag_gates": 15,
+        "consistent_dag_nodes": 35,
+        "consistent_compressed_nodes": 36,
+        "total_expansions": 400,
+        "total_pops": 537,
+        "policy_calls": 2825,
+        "cpu_ns": 230807341,
+        "policy_id": "f201e44f68bd1a29",
+        "library_task_primitives": [],
+        "library_meta_primitives": [],
+        "total_algebra_pruned": 1070,
+        "total_refuted_pruned": 0,
+        "total_policy_pruned": 638,
+        "total_policy_deferred": 506,
+        "total_deferred_reactivated": 312,
+        "total_size_pruned": 1133,
+        "total_equivalent_states": 1,
+        "expose_semantics": true,
+        "use_quotient": true,
+        "use_algebra": true,
+        "resource_cost": {
+          "version": "F0-events-v3",
+          "vm_steps": 15712,
+          "obs_ops": 288379,
+          "qf_lia_ops": 0,
+          "obj_exp": 400,
+          "meta_exp": 0,
+          "U": 116615479
+        },
+        "rows": [
+          {
+            "id": "2ac7be9f28045ae1",
+            "width": 3,
+            "family": "mux_routing",
+            "term": [
+              "call",
+              "op_or",
+              [
+                "v",
+                "x0"
+              ],
+              [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "v",
+                  "x2"
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 2,
+            "dag_nodes": 5,
+            "shared_gates": 0,
+            "depth": 2,
+            "tree_gates": 2,
+            "tree_nodes": 5,
+            "compressed_gates": 2,
+            "compressed_nodes": 5,
+            "stats": {
+              "expanded": 36,
+              "best_at_expanded": 36,
+              "improvements": 2,
+              "completed": 2,
+              "peak": 55,
+              "remaining": 11,
+              "remaining_primary": 1,
+              "remaining_deferred": 10,
+              "depth": 3,
+              "algebra_pruned": 88,
+              "refuted_pruned": 0,
+              "policy_pruned": 69,
+              "policy_deferred": 13,
+              "deferred_reactivated": 3,
+              "size_pruned": 87,
+              "found": [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "x0"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "v",
+                    "x2"
+                  ]
+                ]
+              ],
+              "generated": 92,
+              "initial_count": 1,
+              "pops": 81,
+              "priority_calls": 92,
+              "hole_calls": 53,
+              "prune_calls": 161,
+              "scheduler_cpu_ns": 4318869,
+              "equivalent_states": 0,
+              "scanned": 2,
+              "filtered": 0,
+              "candidate_digest": "7dd2382b4ecf090a96a6aad16146a2f22b9ff71ffc2b3becc7912fc7d5057968",
+              "status": "found",
+              "truncated": false,
+              "cpu_ns": 23203694,
+              "best_dag_gates_obs": 2,
+              "best_compressed_nodes_obs": 5,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "34649c1dbb440759",
+            "width": 3,
+            "family": "arith_carry",
+            "term": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "x1"
+              ],
+              [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "x2"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  1,
+                  [
+                    "v",
+                    "x0"
+                  ]
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 3,
+            "dag_nodes": 7,
+            "shared_gates": 0,
+            "depth": 3,
+            "tree_gates": 3,
+            "tree_nodes": 7,
+            "compressed_gates": 3,
+            "compressed_nodes": 7,
+            "stats": {
+              "expanded": 107,
+              "best_at_expanded": 27,
+              "improvements": 1,
+              "completed": 1,
+              "peak": 78,
+              "remaining": 37,
+              "remaining_primary": 0,
+              "remaining_deferred": 37,
+              "depth": 3,
+              "algebra_pruned": 297,
+              "refuted_pruned": 0,
+              "policy_pruned": 161,
+              "policy_deferred": 123,
+              "deferred_reactivated": 86,
+              "size_pruned": 341,
+              "found": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "call",
+                  "op_or",
+                  [
+                    "v",
+                    "x2"
+                  ],
+                  [
+                    "call",
+                    "op_xor",
+                    1,
+                    [
+                      "v",
+                      "x0"
+                    ]
+                  ]
+                ]
+              ],
+              "generated": 166,
+              "initial_count": 1,
+              "pops": 129,
+              "priority_calls": 166,
+              "hole_calls": 161,
+              "prune_calls": 327,
+              "scheduler_cpu_ns": 10956822,
+              "equivalent_states": 0,
+              "scanned": 1,
+              "filtered": 0,
+              "candidate_digest": "e573da3bb51f70ede85f517fe42c1f51376e9e7f82022442c6de15dd8879f7cb",
+              "status": "anytime_budget",
+              "truncated": true,
+              "cpu_ns": 56890775,
+              "best_dag_gates_obs": 3,
+              "best_compressed_nodes_obs": 7,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "f6cb822051f2da07",
+            "width": 3,
+            "family": "cmp_equiv",
+            "term": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "x0"
+              ],
+              [
+                "call",
+                "op_and",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "call",
+                  "op_or",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "v",
+                    "x2"
+                  ]
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 3,
+            "dag_nodes": 6,
+            "shared_gates": 0,
+            "depth": 3,
+            "tree_gates": 3,
+            "tree_nodes": 7,
+            "compressed_gates": 3,
+            "compressed_nodes": 7,
+            "stats": {
+              "expanded": 95,
+              "best_at_expanded": 15,
+              "improvements": 1,
+              "completed": 1,
+              "peak": 43,
+              "remaining": 29,
+              "remaining_primary": 9,
+              "remaining_deferred": 20,
+              "depth": 3,
+              "algebra_pruned": 254,
+              "refuted_pruned": 0,
+              "policy_pruned": 146,
+              "policy_deferred": 82,
+              "deferred_reactivated": 62,
+              "size_pruned": 319,
+              "found": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x0"
+                ],
+                [
+                  "call",
+                  "op_and",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "call",
+                    "op_or",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x2"
+                    ]
+                  ]
+                ]
+              ],
+              "generated": 128,
+              "initial_count": 1,
+              "pops": 99,
+              "priority_calls": 128,
+              "hole_calls": 142,
+              "prune_calls": 274,
+              "scheduler_cpu_ns": 9447365,
+              "equivalent_states": 0,
+              "scanned": 1,
+              "filtered": 0,
+              "candidate_digest": "1b61fe7831d612af2560477bbf82f4e491caa6f76e866483b51b17199edacf5b",
+              "status": "anytime_budget",
+              "truncated": true,
+              "cpu_ns": 46778778,
+              "best_dag_gates_obs": 3,
+              "best_compressed_nodes_obs": 7,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "6e4f47b7731c2b67",
+            "width": 3,
+            "family": "shared_dag",
+            "term": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "x0"
+              ],
+              [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "v",
+                  "x2"
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 2,
+            "dag_nodes": 5,
+            "shared_gates": 0,
+            "depth": 2,
+            "tree_gates": 2,
+            "tree_nodes": 5,
+            "compressed_gates": 2,
+            "compressed_nodes": 5,
+            "stats": {
+              "expanded": 15,
+              "best_at_expanded": 15,
+              "improvements": 1,
+              "completed": 1,
+              "peak": 56,
+              "remaining": 55,
+              "remaining_primary": 0,
+              "remaining_deferred": 55,
+              "depth": 3,
+              "algebra_pruned": 34,
+              "refuted_pruned": 0,
+              "policy_pruned": 31,
+              "policy_deferred": 70,
+              "deferred_reactivated": 15,
+              "size_pruned": 0,
+              "found": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x0"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "v",
+                    "x2"
+                  ]
+                ]
+              ],
+              "generated": 71,
+              "initial_count": 1,
+              "pops": 16,
+              "priority_calls": 71,
+              "hole_calls": 22,
+              "prune_calls": 102,
+              "scheduler_cpu_ns": 3278658,
+              "equivalent_states": 0,
+              "scanned": 1,
+              "filtered": 0,
+              "candidate_digest": "c697d0584890f9efb51f7514c088786c39455442fdc17fb17d773a6f9de58acc",
+              "status": "found",
+              "truncated": false,
+              "cpu_ns": 11234467,
+              "best_dag_gates_obs": 2,
+              "best_compressed_nodes_obs": 5,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "be3658cd5a2a2d89",
+            "width": 3,
+            "family": "mux_routing",
+            "term": [
+              "call",
+              "op_xor",
+              1,
+              [
+                "call",
+                "op_and",
+                [
+                  "v",
+                  "x2"
+                ],
+                [
+                  "call",
+                  "op_or",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "v",
+                    "x1"
+                  ]
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 3,
+            "dag_nodes": 7,
+            "shared_gates": 0,
+            "depth": 3,
+            "tree_gates": 3,
+            "tree_nodes": 7,
+            "compressed_gates": 3,
+            "compressed_nodes": 7,
+            "stats": {
+              "expanded": 132,
+              "best_at_expanded": 52,
+              "improvements": 1,
+              "completed": 1,
+              "peak": 139,
+              "remaining": 62,
+              "remaining_primary": 0,
+              "remaining_deferred": 62,
+              "depth": 3,
+              "algebra_pruned": 356,
+              "refuted_pruned": 0,
+              "policy_pruned": 207,
+              "policy_deferred": 205,
+              "deferred_reactivated": 143,
+              "size_pruned": 386,
+              "found": [
+                "call",
+                "op_xor",
+                1,
+                [
+                  "call",
+                  "op_and",
+                  [
+                    "v",
+                    "x2"
+                  ],
+                  [
+                    "call",
+                    "op_or",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x1"
+                    ]
+                  ]
+                ]
+              ],
+              "generated": 258,
+              "initial_count": 1,
+              "pops": 196,
+              "priority_calls": 258,
+              "hole_calls": 215,
+              "prune_calls": 466,
+              "scheduler_cpu_ns": 15235618,
+              "equivalent_states": 1,
+              "scanned": 1,
+              "filtered": 0,
+              "candidate_digest": "6ab5b6604f718b5ac5ad904decc451bbcd1b8aced90fd78b33083f99acad17a2",
+              "status": "anytime_budget",
+              "truncated": true,
+              "cpu_ns": 77689427,
+              "best_dag_gates_obs": 3,
+              "best_compressed_nodes_obs": 7,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "63f58dfb949eee03",
+            "width": 3,
+            "family": "arith_carry",
+            "term": [
+              "call",
+              "op_or",
+              [
+                "v",
+                "x2"
+              ],
+              [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "v",
+                  "x0"
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 2,
+            "dag_nodes": 5,
+            "shared_gates": 0,
+            "depth": 2,
+            "tree_gates": 2,
+            "tree_nodes": 5,
+            "compressed_gates": 2,
+            "compressed_nodes": 5,
+            "stats": {
+              "expanded": 15,
+              "best_at_expanded": 15,
+              "improvements": 1,
+              "completed": 1,
+              "peak": 56,
+              "remaining": 55,
+              "remaining_primary": 45,
+              "remaining_deferred": 10,
+              "depth": 3,
+              "algebra_pruned": 41,
+              "refuted_pruned": 0,
+              "policy_pruned": 24,
+              "policy_deferred": 13,
+              "deferred_reactivated": 3,
+              "size_pruned": 0,
+              "found": [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "x2"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "v",
+                    "x0"
+                  ]
+                ]
+              ],
+              "generated": 71,
+              "initial_count": 1,
+              "pops": 16,
+              "priority_calls": 71,
+              "hole_calls": 21,
+              "prune_calls": 95,
+              "scheduler_cpu_ns": 2413807,
+              "equivalent_states": 0,
+              "scanned": 1,
+              "filtered": 0,
+              "candidate_digest": "dc5e6f98cc9efcb7bab4195d607dd9ec40c94a236db25d3e2ace5cc8ec814178",
+              "status": "found",
+              "truncated": false,
+              "cpu_ns": 11828810,
+              "best_dag_gates_obs": 2,
+              "best_compressed_nodes_obs": 5,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          }
+        ]
+      },
+      "validation_comparison": {
+        "accepted": true,
+        "reason": "ast_compression_gain",
+        "total_tasks": 6,
+        "cand_consistent": 6,
+        "ref_consistent": 6,
+        "gained_ids": [],
+        "lost_ids": [],
+        "common_ids": [
+          "2ac7be9f28045ae1",
+          "34649c1dbb440759",
+          "f6cb822051f2da07",
+          "6e4f47b7731c2b67",
+          "be3658cd5a2a2d89",
+          "63f58dfb949eee03"
+        ],
+        "common_cand_dag_gates": 15,
+        "common_ref_dag_gates": 15,
+        "delta_common_dag_gates": 0,
+        "common_cand_compressed_nodes": 35,
+        "common_ref_compressed_nodes": 36,
+        "delta_common_compressed_nodes": -1,
+        "common_cand_tree_nodes": 36,
+        "common_ref_tree_nodes": 36,
+        "cand_expansions": 544,
+        "ref_expansions": 400,
+        "delta_expansions": 144,
+        "required_expansion_saving": 8
+      },
+      "stitch_telemetry": {
+        "added_task": [
+          "abs_0"
+        ],
+        "added_meta": [],
+        "task_candidates": [
+          {
+            "name": "abs_5",
+            "domain": "task",
+            "params": [
+              "h0"
+            ],
+            "body": [
+              "call",
+              "op_xor",
+              1,
+              [
+                "v",
+                "h0"
+              ]
+            ],
+            "arity": 1,
+            "body_nodes": 3,
+            "body_depth": 1,
+            "before_nodes": 140,
+            "rewritten_nodes": 134,
+            "helper_cost": 3,
+            "after_nodes": 137,
+            "corpus_gain": 6,
+            "mdl_gain": 3,
+            "uses": 6,
+            "programs_covered": 6,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 79,
+            "expansions_with": 83,
+            "features": [
+              979,
+              21,
+              3,
+              1,
+              1,
+              4,
+              0,
+              750,
+              250,
+              1051,
+              21,
+              -51
+            ],
+            "truth_table_code": 1
+          },
+          {
+            "name": "abs_3",
+            "domain": "task",
+            "params": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "body": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "h0"
+              ],
+              [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "h1"
+                ],
+                [
+                  "v",
+                  "h2"
+                ]
+              ]
+            ],
+            "arity": 3,
+            "body_nodes": 5,
+            "body_depth": 2,
+            "before_nodes": 140,
+            "rewritten_nodes": 134,
+            "helper_cost": 5,
+            "after_nodes": 139,
+            "corpus_gain": 6,
+            "mdl_gain": 1,
+            "uses": 6,
+            "programs_covered": 6,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 79,
+            "expansions_with": 91,
+            "features": [
+              993,
+              36,
+              5,
+              3,
+              2,
+              4,
+              0,
+              750,
+              250,
+              1152,
+              7,
+              -152
+            ],
+            "truth_table_code": 30
+          },
+          {
+            "name": "abs_11",
+            "domain": "task",
+            "params": [
+              "h0",
+              "h1"
+            ],
+            "body": [
+              "call",
+              "op_or",
+              [
+                "v",
+                "h0"
+              ],
+              [
+                "call",
+                "op_xor",
+                1,
+                [
+                  "v",
+                  "h1"
+                ]
+              ]
+            ],
+            "arity": 2,
+            "body_nodes": 5,
+            "body_depth": 2,
+            "before_nodes": 140,
+            "rewritten_nodes": 134,
+            "helper_cost": 5,
+            "after_nodes": 139,
+            "corpus_gain": 6,
+            "mdl_gain": 1,
+            "uses": 3,
+            "programs_covered": 3,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 79,
+            "expansions_with": 85,
+            "features": [
+              993,
+              36,
+              5,
+              2,
+              2,
+              4,
+              0,
+              875,
+              125,
+              1076,
+              7,
+              -76
+            ],
+            "truth_table_code": 13
+          },
+          {
+            "name": "abs_4",
+            "domain": "task",
+            "params": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "body": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "h0"
+              ],
+              [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "h1"
+                ],
+                [
+                  "v",
+                  "h2"
+                ]
+              ]
+            ],
+            "arity": 3,
+            "body_nodes": 5,
+            "body_depth": 2,
+            "before_nodes": 140,
+            "rewritten_nodes": 135,
+            "helper_cost": 5,
+            "after_nodes": 140,
+            "corpus_gain": 5,
+            "mdl_gain": 0,
+            "uses": 5,
+            "programs_covered": 5,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 79,
+            "expansions_with": 91,
+            "features": [
+              1000,
+              36,
+              5,
+              3,
+              2,
+              4,
+              0,
+              792,
+              208,
+              1152,
+              0,
+              -152
+            ],
+            "truth_table_code": 180
+          },
+          {
+            "name": "abs_6",
+            "domain": "task",
+            "params": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "body": [
+              "call",
+              "op_diff",
+              [
+                "v",
+                "h0"
+              ],
+              [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "h1"
+                ],
+                [
+                  "v",
+                  "h2"
+                ]
+              ]
+            ],
+            "arity": 3,
+            "body_nodes": 5,
+            "body_depth": 2,
+            "before_nodes": 140,
+            "rewritten_nodes": 135,
+            "helper_cost": 5,
+            "after_nodes": 140,
+            "corpus_gain": 5,
+            "mdl_gain": 0,
+            "uses": 5,
+            "programs_covered": 5,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 79,
+            "expansions_with": 85,
+            "features": [
+              1000,
+              36,
+              5,
+              3,
+              2,
+              4,
+              0,
+              792,
+              208,
+              1076,
+              0,
+              -76
+            ],
+            "truth_table_code": 176
+          },
+          {
+            "name": "abs_12",
+            "domain": "task",
+            "params": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "body": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "h0"
+              ],
+              [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "h1"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  1,
+                  [
+                    "v",
+                    "h2"
+                  ]
+                ]
+              ]
+            ],
+            "arity": 3,
+            "body_nodes": 7,
+            "body_depth": 3,
+            "before_nodes": 140,
+            "rewritten_nodes": 134,
+            "helper_cost": 7,
+            "after_nodes": 141,
+            "corpus_gain": 6,
+            "mdl_gain": -1,
+            "uses": 2,
+            "programs_covered": 2,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 79,
+            "expansions_with": 66,
+            "features": [
+              1007,
+              50,
+              7,
+              3,
+              3,
+              4,
+              0,
+              917,
+              83,
+              835,
+              -7,
+              165
+            ],
+            "truth_table_code": 45
+          }
+        ],
+        "task_decisions": [
+          {
+            "name": "abs_5",
+            "domain": "task",
+            "score": 958,
+            "admitted_by_ast": true,
+            "selected": false,
+            "corpus_gain": 6,
+            "mdl_gain": 3,
+            "uses": 6,
+            "redundant": false,
+            "features": [
+              979,
+              21,
+              3,
+              1,
+              1,
+              4,
+              0,
+              750,
+              250,
+              1051,
+              21,
+              -51
+            ]
+          },
+          {
+            "name": "abs_3",
+            "domain": "task",
+            "score": 957,
+            "admitted_by_ast": true,
+            "selected": false,
+            "corpus_gain": 6,
+            "mdl_gain": 1,
+            "uses": 6,
+            "redundant": false,
+            "features": [
+              993,
+              36,
+              5,
+              3,
+              2,
+              4,
+              0,
+              750,
+              250,
+              1152,
+              7,
+              -152
+            ]
+          },
+          {
+            "name": "abs_11",
+            "domain": "task",
+            "score": 957,
+            "admitted_by_ast": true,
+            "selected": false,
+            "corpus_gain": 6,
+            "mdl_gain": 1,
+            "uses": 3,
+            "redundant": false,
+            "features": [
+              993,
+              36,
+              5,
+              2,
+              2,
+              4,
+              0,
+              875,
+              125,
+              1076,
+              7,
+              -76
+            ]
+          },
+          {
+            "name": "abs_4",
+            "domain": "task",
+            "score": 964,
+            "admitted_by_ast": true,
+            "selected": true,
+            "corpus_gain": 5,
+            "mdl_gain": 0,
+            "uses": 5,
+            "redundant": false,
+            "features": [
+              1000,
+              36,
+              5,
+              3,
+              2,
+              4,
+              0,
+              792,
+              208,
+              1152,
+              0,
+              -152
+            ]
+          },
+          {
+            "name": "abs_6",
+            "domain": "task",
+            "score": 964,
+            "admitted_by_ast": true,
+            "selected": false,
+            "corpus_gain": 5,
+            "mdl_gain": 0,
+            "uses": 5,
+            "redundant": false,
+            "features": [
+              1000,
+              36,
+              5,
+              3,
+              2,
+              4,
+              0,
+              792,
+              208,
+              1076,
+              0,
+              -76
+            ]
+          },
+          {
+            "name": "abs_12",
+            "domain": "task",
+            "score": 957,
+            "admitted_by_ast": true,
+            "selected": false,
+            "corpus_gain": 6,
+            "mdl_gain": -1,
+            "uses": 2,
+            "redundant": false,
+            "features": [
+              1007,
+              50,
+              7,
+              3,
+              3,
+              4,
+              0,
+              917,
+              83,
+              835,
+              -7,
+              165
+            ]
+          }
+        ],
+        "meta_candidates": [],
+        "meta_decisions": [],
+        "vm_library_calls": 6,
+        "strict_val_candidate_obs": {
+          "contract": "hybrid",
+          "total": 6,
+          "consistent": 6,
+          "consistent_dag_gates": 15,
+          "consistent_dag_nodes": 35,
+          "consistent_compressed_nodes": 35,
+          "total_expansions": 544,
+          "total_pops": 865,
+          "policy_calls": 4127,
+          "cpu_ns": 384669899,
+          "policy_id": "f201e44f68bd1a29",
+          "library_task_primitives": [
+            "abs_0"
+          ],
+          "library_meta_primitives": [],
+          "total_algebra_pruned": 1280,
+          "total_refuted_pruned": 0,
+          "total_policy_pruned": 1035,
+          "total_policy_deferred": 806,
+          "total_deferred_reactivated": 529,
+          "total_size_pruned": 2145,
+          "total_equivalent_states": 0,
+          "expose_semantics": true,
+          "use_quotient": true,
+          "use_algebra": true,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 23769,
+            "obs_ops": 472240,
+            "qf_lia_ops": 0,
+            "obj_exp": 544,
+            "meta_exp": 0,
+            "U": 189836464
+          },
+          "rows": [
+            {
+              "id": "2ac7be9f28045ae1",
+              "width": 3,
+              "family": "mux_routing",
+              "term": [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "x0"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "v",
+                    "x2"
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 2,
+              "dag_nodes": 5,
+              "shared_gates": 0,
+              "depth": 2,
+              "tree_gates": 2,
+              "tree_nodes": 5,
+              "compressed_gates": 2,
+              "compressed_nodes": 5,
+              "stats": {
+                "expanded": 66,
+                "best_at_expanded": 43,
+                "improvements": 3,
+                "completed": 3,
+                "peak": 70,
+                "remaining": 0,
+                "remaining_primary": 0,
+                "remaining_deferred": 0,
+                "depth": 3,
+                "algebra_pruned": 136,
+                "refuted_pruned": 0,
+                "policy_pruned": 140,
+                "policy_deferred": 30,
+                "deferred_reactivated": 30,
+                "size_pruned": 276,
+                "found": [
+                  "call",
+                  "op_or",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "call",
+                    "op_diff",
+                    [
+                      "v",
+                      "x1"
+                    ],
+                    [
+                      "v",
+                      "x2"
+                    ]
+                  ]
+                ],
+                "generated": 138,
+                "initial_count": 1,
+                "pops": 138,
+                "priority_calls": 138,
+                "hole_calls": 96,
+                "prune_calls": 278,
+                "scheduler_cpu_ns": 8032692,
+                "equivalent_states": 0,
+                "scanned": 3,
+                "filtered": 0,
+                "candidate_digest": "24a24b960867e9c561b41a41a22e8678d6f4a715ff71c0271937b6e7db884605",
+                "status": "optimal",
+                "truncated": false,
+                "cpu_ns": 45507147,
+                "best_dag_gates_obs": 2,
+                "best_compressed_nodes_obs": 5,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            },
+            {
+              "id": "34649c1dbb440759",
+              "width": 3,
+              "family": "arith_carry",
+              "term": [
+                "call",
+                "abs_0",
+                [
+                  "v",
+                  "x1"
+                ],
+                1,
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "v",
+                    "x2"
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 3,
+              "dag_nodes": 7,
+              "shared_gates": 0,
+              "depth": 3,
+              "tree_gates": 3,
+              "tree_nodes": 7,
+              "compressed_gates": 2,
+              "compressed_nodes": 6,
+              "stats": {
+                "expanded": 186,
+                "best_at_expanded": 106,
+                "improvements": 2,
+                "completed": 2,
+                "peak": 105,
+                "remaining": 78,
+                "remaining_primary": 0,
+                "remaining_deferred": 78,
+                "depth": 3,
+                "algebra_pruned": 492,
+                "refuted_pruned": 0,
+                "policy_pruned": 284,
+                "policy_deferred": 219,
+                "deferred_reactivated": 141,
+                "size_pruned": 794,
+                "found": [
+                  "call",
+                  "abs_0",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  1,
+                  [
+                    "call",
+                    "op_diff",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x2"
+                    ]
+                  ]
+                ],
+                "generated": 301,
+                "initial_count": 1,
+                "pops": 223,
+                "priority_calls": 301,
+                "hole_calls": 285,
+                "prune_calls": 585,
+                "scheduler_cpu_ns": 20077416,
+                "equivalent_states": 0,
+                "scanned": 2,
+                "filtered": 0,
+                "candidate_digest": "ec4feb9cb41e45f069cc0070cff454b3700ef1d4b23faf9843f8689e4a05fd2c",
+                "status": "anytime_budget",
+                "truncated": true,
+                "cpu_ns": 125139391,
+                "best_dag_gates_obs": 3,
+                "best_compressed_nodes_obs": 6,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            },
+            {
+              "id": "f6cb822051f2da07",
+              "width": 3,
+              "family": "cmp_equiv",
+              "term": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x0"
+                ],
+                [
+                  "call",
+                  "op_and",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "call",
+                    "op_or",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x2"
+                    ]
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 3,
+              "dag_nodes": 6,
+              "shared_gates": 0,
+              "depth": 3,
+              "tree_gates": 3,
+              "tree_nodes": 7,
+              "compressed_gates": 3,
+              "compressed_nodes": 7,
+              "stats": {
+                "expanded": 95,
+                "best_at_expanded": 15,
+                "improvements": 1,
+                "completed": 1,
+                "peak": 75,
+                "remaining": 69,
+                "remaining_primary": 0,
+                "remaining_deferred": 69,
+                "depth": 3,
+                "algebra_pruned": 219,
+                "refuted_pruned": 0,
+                "policy_pruned": 196,
+                "policy_deferred": 145,
+                "deferred_reactivated": 76,
+                "size_pruned": 356,
+                "found": [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "call",
+                    "op_and",
+                    [
+                      "v",
+                      "x1"
+                    ],
+                    [
+                      "call",
+                      "op_or",
+                      [
+                        "v",
+                        "x0"
+                      ],
+                      [
+                        "v",
+                        "x2"
+                      ]
+                    ]
+                  ]
+                ],
+                "generated": 169,
+                "initial_count": 1,
+                "pops": 100,
+                "priority_calls": 169,
+                "hole_calls": 137,
+                "prune_calls": 365,
+                "scheduler_cpu_ns": 11440225,
+                "equivalent_states": 0,
+                "scanned": 1,
+                "filtered": 0,
+                "candidate_digest": "1b61fe7831d612af2560477bbf82f4e491caa6f76e866483b51b17199edacf5b",
+                "status": "anytime_budget",
+                "truncated": true,
+                "cpu_ns": 60029662,
+                "best_dag_gates_obs": 3,
+                "best_compressed_nodes_obs": 7,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            },
+            {
+              "id": "6e4f47b7731c2b67",
+              "width": 3,
+              "family": "shared_dag",
+              "term": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x0"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "v",
+                    "x2"
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 2,
+              "dag_nodes": 5,
+              "shared_gates": 0,
+              "depth": 2,
+              "tree_gates": 2,
+              "tree_nodes": 5,
+              "compressed_gates": 2,
+              "compressed_nodes": 5,
+              "stats": {
+                "expanded": 26,
+                "best_at_expanded": 15,
+                "improvements": 1,
+                "completed": 1,
+                "peak": 71,
+                "remaining": 0,
+                "remaining_primary": 0,
+                "remaining_deferred": 0,
+                "depth": 3,
+                "algebra_pruned": 44,
+                "refuted_pruned": 0,
+                "policy_pruned": 66,
+                "policy_deferred": 95,
+                "deferred_reactivated": 95,
+                "size_pruned": 124,
+                "found": [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "call",
+                    "op_xor",
+                    [
+                      "v",
+                      "x1"
+                    ],
+                    [
+                      "v",
+                      "x2"
+                    ]
+                  ]
+                ],
+                "generated": 96,
+                "initial_count": 1,
+                "pops": 96,
+                "priority_calls": 96,
+                "hole_calls": 40,
+                "prune_calls": 162,
+                "scheduler_cpu_ns": 5019474,
+                "equivalent_states": 0,
+                "scanned": 1,
+                "filtered": 0,
+                "candidate_digest": "c697d0584890f9efb51f7514c088786c39455442fdc17fb17d773a6f9de58acc",
+                "status": "optimal",
+                "truncated": false,
+                "cpu_ns": 21574011,
+                "best_dag_gates_obs": 2,
+                "best_compressed_nodes_obs": 5,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            },
+            {
+              "id": "be3658cd5a2a2d89",
+              "width": 3,
+              "family": "mux_routing",
+              "term": [
+                "call",
+                "op_xor",
+                1,
+                [
+                  "call",
+                  "op_and",
+                  [
+                    "v",
+                    "x2"
+                  ],
+                  [
+                    "call",
+                    "op_or",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x1"
+                    ]
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 3,
+              "dag_nodes": 7,
+              "shared_gates": 0,
+              "depth": 3,
+              "tree_gates": 3,
+              "tree_nodes": 7,
+              "compressed_gates": 3,
+              "compressed_nodes": 7,
+              "stats": {
+                "expanded": 136,
+                "best_at_expanded": 56,
+                "improvements": 2,
+                "completed": 2,
+                "peak": 169,
+                "remaining": 130,
+                "remaining_primary": 0,
+                "remaining_deferred": 130,
+                "depth": 3,
+                "algebra_pruned": 316,
+                "refuted_pruned": 0,
+                "policy_pruned": 274,
+                "policy_deferred": 286,
+                "deferred_reactivated": 156,
+                "size_pruned": 428,
+                "found": [
+                  "call",
+                  "op_xor",
+                  1,
+                  [
+                    "call",
+                    "op_and",
+                    [
+                      "v",
+                      "x2"
+                    ],
+                    [
+                      "call",
+                      "op_or",
+                      [
+                        "v",
+                        "x0"
+                      ],
+                      [
+                        "v",
+                        "x1"
+                      ]
+                    ]
+                  ]
+                ],
+                "generated": 335,
+                "initial_count": 1,
+                "pops": 205,
+                "priority_calls": 335,
+                "hole_calls": 200,
+                "prune_calls": 609,
+                "scheduler_cpu_ns": 17880171,
+                "equivalent_states": 0,
+                "scanned": 2,
+                "filtered": 0,
+                "candidate_digest": "91aef560709883834b49352f224e39e5166ed28fe840a636e5c1a8de96ac383f",
+                "status": "anytime_budget",
+                "truncated": true,
+                "cpu_ns": 102206153,
+                "best_dag_gates_obs": 3,
+                "best_compressed_nodes_obs": 7,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            },
+            {
+              "id": "63f58dfb949eee03",
+              "width": 3,
+              "family": "arith_carry",
+              "term": [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "x2"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "v",
+                    "x0"
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 2,
+              "dag_nodes": 5,
+              "shared_gates": 0,
+              "depth": 2,
+              "tree_gates": 2,
+              "tree_nodes": 5,
+              "compressed_gates": 2,
+              "compressed_nodes": 5,
+              "stats": {
+                "expanded": 35,
+                "best_at_expanded": 15,
+                "improvements": 1,
+                "completed": 1,
+                "peak": 71,
+                "remaining": 0,
+                "remaining_primary": 0,
+                "remaining_deferred": 0,
+                "depth": 3,
+                "algebra_pruned": 73,
+                "refuted_pruned": 0,
+                "policy_pruned": 75,
+                "policy_deferred": 31,
+                "deferred_reactivated": 31,
+                "size_pruned": 167,
+                "found": [
+                  "call",
+                  "op_or",
+                  [
+                    "v",
+                    "x2"
+                  ],
+                  [
+                    "call",
+                    "op_diff",
+                    [
+                      "v",
+                      "x1"
+                    ],
+                    [
+                      "v",
+                      "x0"
+                    ]
+                  ]
+                ],
+                "generated": 103,
+                "initial_count": 1,
+                "pops": 103,
+                "priority_calls": 103,
+                "hole_calls": 50,
+                "prune_calls": 178,
+                "scheduler_cpu_ns": 5583184,
+                "equivalent_states": 0,
+                "scanned": 1,
+                "filtered": 0,
+                "candidate_digest": "dc5e6f98cc9efcb7bab4195d607dd9ec40c94a236db25d3e2ace5cc8ec814178",
+                "status": "optimal",
+                "truncated": false,
+                "cpu_ns": 25955695,
+                "best_dag_gates_obs": 2,
+                "best_compressed_nodes_obs": 5,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            }
+          ]
+        },
+        "strict_val_trial_library": {
+          "max_task": 4,
+          "max_meta": 4,
+          "task_primitives": [
+            {
+              "name": "abs_0",
+              "params": [
+                "h0",
+                "h1",
+                "h2"
+              ],
+              "body": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "h0"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "h1"
+                  ],
+                  [
+                    "v",
+                    "h2"
+                  ]
+                ]
+              ],
+              "arity": 3,
+              "code": 180,
+              "uses": 5,
+              "algebra": {
+                "name": "abs_0",
+                "domain": "task",
+                "arity": 3,
+                "proof_method": "exhaustive_truth_table",
+                "universally_sound": true,
+                "symmetric_pairs": [],
+                "symmetric_orbits": [],
+                "const_specializations": [
+                  [
+                    1,
+                    0,
+                    "arg",
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    "arg",
+                    0
+                  ]
+                ],
+                "equal_pair_collapses": [
+                  [
+                    1,
+                    2,
+                    "arg",
+                    0
+                  ]
+                ],
+                "self_inverse": false,
+                "refuted_hypotheses": []
+              }
+            }
+          ],
+          "meta_primitives": []
+        }
+      },
+      "cpu_ns": 885971599
+    }
+  },
+  {
+    "seed": 60340,
+    "generation": 12,
+    "historical_proposed": [
+      "abs_0"
+    ],
+    "historical_admitted": [
+      "abs_0"
+    ],
+    "strict_proposed": [
+      "abs_0"
+    ],
+    "strict_admitted": [],
+    "strict_reason": "val_strict_no_gain",
+    "strict_passed": false,
+    "logical_cost": {
+      "vm_steps": 92584,
+      "obs_ops": 1102915,
+      "qf_lia_ops": 15609,
+      "obj_exp": 1168,
+      "meta_exp": 0,
+      "U": 474627394
+    },
+    "library_step": {
+      "policy": {
+        "id": "f201e44f68bd1a29",
+        "body": [
+          "call",
+          "policy_bundle",
+          [
+            "v",
+            "bound"
+          ],
+          0,
+          [
+            "call",
+            "p_ifpos",
+            [
+              "v",
+              "matched"
+            ],
+            [
+              "v",
+              "refuted"
+            ],
+            [
+              "v",
+              "cost"
+            ]
+          ],
+          [
+            "call",
+            "p_sub",
+            [
+              "v",
+              "cost"
+            ],
+            [
+              "v",
+              "bound"
+            ]
+          ],
+          0,
+          [
+            "v",
+            "bound"
+          ]
+        ],
+        "queue": [
+          "v",
+          "bound"
+        ],
+        "hole": 0,
+        "prune": [
+          "call",
+          "p_ifpos",
+          [
+            "v",
+            "matched"
+          ],
+          [
+            "v",
+            "refuted"
+          ],
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        "library": [
+          "call",
+          "p_sub",
+          [
+            "v",
+            "cost"
+          ],
+          [
+            "v",
+            "bound"
+          ]
+        ],
+        "hindsight": 0,
+        "meta_queue": [
+          "v",
+          "bound"
+        ],
+        "nodes": 12
+      },
+      "library": {
+        "max_task": 4,
+        "max_meta": 4,
+        "task_primitives": [],
+        "meta_primitives": []
+      },
+      "archive_ids": [
+        "f201e44f68bd1a29",
+        "16219e8f5ccfefb7",
+        "35afe237df94d933",
+        "2eb3a9d3c029a78a",
+        "cd09a3cdd5613406"
+      ],
+      "dev_corpus_size": 24,
+      "admitted_task": [],
+      "admitted_meta": [],
+      "proposed_task": [
+        "abs_0"
+      ],
+      "reverted_task": true,
+      "compressed_policy": false,
+      "guard_passed": false,
+      "guard_reason": "val_strict_no_gain",
+      "validation_obs": {
+        "contract": "hybrid",
+        "total": 6,
+        "consistent": 6,
+        "consistent_dag_gates": 14,
+        "consistent_dag_nodes": 33,
+        "consistent_compressed_nodes": 34,
+        "total_expansions": 353,
+        "total_pops": 488,
+        "policy_calls": 2670,
+        "cpu_ns": 907754474,
+        "policy_id": "f201e44f68bd1a29",
+        "library_task_primitives": [],
+        "library_meta_primitives": [],
+        "total_algebra_pruned": 907,
+        "total_refuted_pruned": 0,
+        "total_policy_pruned": 632,
+        "total_policy_deferred": 468,
+        "total_deferred_reactivated": 220,
+        "total_size_pruned": 833,
+        "total_equivalent_states": 1,
+        "expose_semantics": true,
+        "use_quotient": true,
+        "use_algebra": true,
+        "resource_cost": {
+          "version": "F0-events-v3",
+          "vm_steps": 15189,
+          "obs_ops": 261783,
+          "qf_lia_ops": 0,
+          "obj_exp": 353,
+          "meta_exp": 0,
+          "U": 106393923
+        },
+        "rows": [
+          {
+            "id": "5b11e20e818b155c",
+            "width": 3,
+            "family": "mux_routing",
+            "term": [
+              "call",
+              "op_or",
+              [
+                "v",
+                "x1"
+              ],
+              [
+                "call",
+                "op_xor",
+                1,
+                [
+                  "call",
+                  "op_or",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "v",
+                    "x2"
+                  ]
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 3,
+            "dag_nodes": 7,
+            "shared_gates": 0,
+            "depth": 3,
+            "tree_gates": 3,
+            "tree_nodes": 7,
+            "compressed_gates": 3,
+            "compressed_nodes": 7,
+            "stats": {
+              "expanded": 113,
+              "best_at_expanded": 33,
+              "improvements": 1,
+              "completed": 1,
+              "peak": 50,
+              "remaining": 12,
+              "remaining_primary": 0,
+              "remaining_deferred": 12,
+              "depth": 3,
+              "algebra_pruned": 289,
+              "refuted_pruned": 0,
+              "policy_pruned": 212,
+              "policy_deferred": 79,
+              "deferred_reactivated": 67,
+              "size_pruned": 314,
+              "found": [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  1,
+                  [
+                    "call",
+                    "op_or",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x2"
+                    ]
+                  ]
+                ]
+              ],
+              "generated": 149,
+              "initial_count": 1,
+              "pops": 137,
+              "priority_calls": 149,
+              "hole_calls": 179,
+              "prune_calls": 362,
+              "scheduler_cpu_ns": 709984769,
+              "equivalent_states": 1,
+              "scanned": 1,
+              "filtered": 0,
+              "candidate_digest": "8123ed6a1dfc86aebf44de6554441fb20e73066bca2ba2efef2beae9af7b319b",
+              "status": "anytime_budget",
+              "truncated": true,
+              "cpu_ns": 757471005,
+              "best_dag_gates_obs": 3,
+              "best_compressed_nodes_obs": 7,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "198731126002f186",
+            "width": 3,
+            "family": "arith_carry",
+            "term": [
+              "call",
+              "op_diff",
+              [
+                "v",
+                "x2"
+              ],
+              [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "v",
+                  "x0"
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 2,
+            "dag_nodes": 5,
+            "shared_gates": 0,
+            "depth": 2,
+            "tree_gates": 2,
+            "tree_nodes": 5,
+            "compressed_gates": 2,
+            "compressed_nodes": 5,
+            "stats": {
+              "expanded": 42,
+              "best_at_expanded": 42,
+              "improvements": 2,
+              "completed": 2,
+              "peak": 55,
+              "remaining": 35,
+              "remaining_primary": 2,
+              "remaining_deferred": 33,
+              "depth": 3,
+              "algebra_pruned": 108,
+              "refuted_pruned": 0,
+              "policy_pruned": 73,
+              "policy_deferred": 42,
+              "deferred_reactivated": 9,
+              "size_pruned": 87,
+              "found": [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "x2"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "v",
+                    "x0"
+                  ]
+                ]
+              ],
+              "generated": 122,
+              "initial_count": 1,
+              "pops": 87,
+              "priority_calls": 122,
+              "hole_calls": 61,
+              "prune_calls": 195,
+              "scheduler_cpu_ns": 6582111,
+              "equivalent_states": 0,
+              "scanned": 2,
+              "filtered": 0,
+              "candidate_digest": "94ad7192761e8986e208abdd1cac50829bb9bf9e3c14d9a49309dad2668b4f1e",
+              "status": "found",
+              "truncated": false,
+              "cpu_ns": 27237913,
+              "best_dag_gates_obs": 2,
+              "best_compressed_nodes_obs": 5,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "3634f41fa72c434d",
+            "width": 3,
+            "family": "cmp_equiv",
+            "term": [
+              "call",
+              "op_diff",
+              [
+                "v",
+                "x2"
+              ],
+              [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x0"
+                ],
+                [
+                  "v",
+                  "x1"
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 2,
+            "dag_nodes": 5,
+            "shared_gates": 0,
+            "depth": 2,
+            "tree_gates": 2,
+            "tree_nodes": 5,
+            "compressed_gates": 2,
+            "compressed_nodes": 5,
+            "stats": {
+              "expanded": 35,
+              "best_at_expanded": 35,
+              "improvements": 2,
+              "completed": 2,
+              "peak": 51,
+              "remaining": 37,
+              "remaining_primary": 4,
+              "remaining_deferred": 33,
+              "depth": 3,
+              "algebra_pruned": 86,
+              "refuted_pruned": 0,
+              "policy_pruned": 65,
+              "policy_deferred": 42,
+              "deferred_reactivated": 9,
+              "size_pruned": 59,
+              "found": [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "x2"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "v",
+                    "x1"
+                  ]
+                ]
+              ],
+              "generated": 113,
+              "initial_count": 1,
+              "pops": 76,
+              "priority_calls": 113,
+              "hole_calls": 53,
+              "prune_calls": 178,
+              "scheduler_cpu_ns": 5243693,
+              "equivalent_states": 0,
+              "scanned": 2,
+              "filtered": 0,
+              "candidate_digest": "f9d09afa1fdd925554e156ba900e0cbad54e61cb9ae54696d5516d4b026078a1",
+              "status": "found",
+              "truncated": false,
+              "cpu_ns": 22914382,
+              "best_dag_gates_obs": 2,
+              "best_compressed_nodes_obs": 5,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "13c805ae3078d6c1",
+            "width": 3,
+            "family": "shared_dag",
+            "term": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "x1"
+              ],
+              [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "x0"
+                ],
+                [
+                  "v",
+                  "x2"
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 2,
+            "dag_nodes": 5,
+            "shared_gates": 0,
+            "depth": 2,
+            "tree_gates": 2,
+            "tree_nodes": 5,
+            "compressed_gates": 2,
+            "compressed_nodes": 5,
+            "stats": {
+              "expanded": 22,
+              "best_at_expanded": 22,
+              "improvements": 1,
+              "completed": 1,
+              "peak": 81,
+              "remaining": 80,
+              "remaining_primary": 6,
+              "remaining_deferred": 74,
+              "depth": 3,
+              "algebra_pruned": 51,
+              "refuted_pruned": 0,
+              "policy_pruned": 45,
+              "policy_deferred": 95,
+              "deferred_reactivated": 21,
+              "size_pruned": 0,
+              "found": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "call",
+                  "op_or",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "v",
+                    "x2"
+                  ]
+                ]
+              ],
+              "generated": 103,
+              "initial_count": 1,
+              "pops": 23,
+              "priority_calls": 103,
+              "hole_calls": 32,
+              "prune_calls": 148,
+              "scheduler_cpu_ns": 4214388,
+              "equivalent_states": 0,
+              "scanned": 1,
+              "filtered": 0,
+              "candidate_digest": "a1acff533fc3123fc3d41f28beff46826af5f2b05a6d8c040f734c0b822f16f4",
+              "status": "found",
+              "truncated": false,
+              "cpu_ns": 18342578,
+              "best_dag_gates_obs": 2,
+              "best_compressed_nodes_obs": 5,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "83e6d9e2c5dc00a7",
+            "width": 3,
+            "family": "mux_routing",
+            "term": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "x1"
+              ],
+              [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "x2"
+                ],
+                [
+                  "v",
+                  "x0"
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 2,
+            "dag_nodes": 5,
+            "shared_gates": 0,
+            "depth": 2,
+            "tree_gates": 2,
+            "tree_nodes": 5,
+            "compressed_gates": 2,
+            "compressed_nodes": 5,
+            "stats": {
+              "expanded": 33,
+              "best_at_expanded": 33,
+              "improvements": 2,
+              "completed": 2,
+              "peak": 75,
+              "remaining": 69,
+              "remaining_primary": 0,
+              "remaining_deferred": 69,
+              "depth": 3,
+              "algebra_pruned": 80,
+              "refuted_pruned": 0,
+              "policy_pruned": 63,
+              "policy_deferred": 96,
+              "deferred_reactivated": 27,
+              "size_pruned": 35,
+              "found": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x2"
+                  ],
+                  [
+                    "v",
+                    "x0"
+                  ]
+                ]
+              ],
+              "generated": 107,
+              "initial_count": 1,
+              "pops": 38,
+              "priority_calls": 107,
+              "hole_calls": 48,
+              "prune_calls": 170,
+              "scheduler_cpu_ns": 5178099,
+              "equivalent_states": 0,
+              "scanned": 2,
+              "filtered": 0,
+              "candidate_digest": "917c5acac6c4ac4fccecd8dacd118598860a6502cc8b949a646f88b1020e45cc",
+              "status": "found",
+              "truncated": false,
+              "cpu_ns": 22175226,
+              "best_dag_gates_obs": 2,
+              "best_compressed_nodes_obs": 5,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          },
+          {
+            "id": "190189982c22384e",
+            "width": 3,
+            "family": "arith_carry",
+            "term": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "x0"
+              ],
+              [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "v",
+                    "x2"
+                  ]
+                ]
+              ]
+            ],
+            "consistent": true,
+            "dag_gates": 3,
+            "dag_nodes": 6,
+            "shared_gates": 0,
+            "depth": 3,
+            "tree_gates": 3,
+            "tree_nodes": 7,
+            "compressed_gates": 3,
+            "compressed_nodes": 7,
+            "stats": {
+              "expanded": 108,
+              "best_at_expanded": 28,
+              "improvements": 1,
+              "completed": 1,
+              "peak": 69,
+              "remaining": 27,
+              "remaining_primary": 0,
+              "remaining_deferred": 27,
+              "depth": 3,
+              "algebra_pruned": 293,
+              "refuted_pruned": 0,
+              "policy_pruned": 174,
+              "policy_deferred": 114,
+              "deferred_reactivated": 87,
+              "size_pruned": 338,
+              "found": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x0"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "call",
+                    "op_xor",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x2"
+                    ]
+                  ]
+                ]
+              ],
+              "generated": 154,
+              "initial_count": 1,
+              "pops": 127,
+              "priority_calls": 154,
+              "hole_calls": 168,
+              "prune_calls": 328,
+              "scheduler_cpu_ns": 10687663,
+              "equivalent_states": 0,
+              "scanned": 1,
+              "filtered": 0,
+              "candidate_digest": "a71668d83bdffe1cfa8ea2675b0c60355269cb66ededaf5adb7c21342cd1338c",
+              "status": "anytime_budget",
+              "truncated": true,
+              "cpu_ns": 56545995,
+              "best_dag_gates_obs": 3,
+              "best_compressed_nodes_obs": 7,
+              "provable_min_dag_gates": 2,
+              "contract": "hybrid"
+            }
+          }
+        ]
+      },
+      "validation_comparison": {
+        "accepted": false,
+        "reason": "insufficient_gain",
+        "total_tasks": 6,
+        "cand_consistent": 6,
+        "ref_consistent": 6,
+        "gained_ids": [],
+        "lost_ids": [],
+        "common_ids": [
+          "5b11e20e818b155c",
+          "198731126002f186",
+          "3634f41fa72c434d",
+          "13c805ae3078d6c1",
+          "83e6d9e2c5dc00a7",
+          "190189982c22384e"
+        ],
+        "common_cand_dag_gates": 14,
+        "common_ref_dag_gates": 14,
+        "delta_common_dag_gates": 0,
+        "common_cand_compressed_nodes": 34,
+        "common_ref_compressed_nodes": 34,
+        "delta_common_compressed_nodes": 0,
+        "common_cand_tree_nodes": 34,
+        "common_ref_tree_nodes": 34,
+        "cand_expansions": 397,
+        "ref_expansions": 353,
+        "delta_expansions": 44,
+        "required_expansion_saving": 8
+      },
+      "stitch_telemetry": {
+        "added_task": [
+          "abs_0"
+        ],
+        "added_meta": [],
+        "task_candidates": [
+          {
+            "name": "abs_2",
+            "domain": "task",
+            "params": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "body": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "h0"
+              ],
+              [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "h1"
+                ],
+                [
+                  "v",
+                  "h2"
+                ]
+              ]
+            ],
+            "arity": 3,
+            "body_nodes": 5,
+            "body_depth": 2,
+            "before_nodes": 138,
+            "rewritten_nodes": 128,
+            "helper_cost": 5,
+            "after_nodes": 133,
+            "corpus_gain": 10,
+            "mdl_gain": 5,
+            "uses": 10,
+            "programs_covered": 10,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 78,
+            "expansions_with": 90,
+            "features": [
+              964,
+              36,
+              5,
+              3,
+              2,
+              4,
+              0,
+              583,
+              417,
+              1154,
+              36,
+              -154
+            ],
+            "truth_table_code": 30
+          },
+          {
+            "name": "abs_5",
+            "domain": "task",
+            "params": [
+              "h0",
+              "h1"
+            ],
+            "body": [
+              "call",
+              "op_xor",
+              1,
+              [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "h0"
+                ],
+                [
+                  "v",
+                  "h1"
+                ]
+              ]
+            ],
+            "arity": 2,
+            "body_nodes": 5,
+            "body_depth": 2,
+            "before_nodes": 138,
+            "rewritten_nodes": 128,
+            "helper_cost": 5,
+            "after_nodes": 133,
+            "corpus_gain": 10,
+            "mdl_gain": 5,
+            "uses": 5,
+            "programs_covered": 5,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 78,
+            "expansions_with": 48,
+            "features": [
+              964,
+              36,
+              5,
+              2,
+              2,
+              4,
+              0,
+              792,
+              208,
+              615,
+              36,
+              385
+            ],
+            "truth_table_code": 1
+          },
+          {
+            "name": "abs_3",
+            "domain": "task",
+            "params": [
+              "h0"
+            ],
+            "body": [
+              "call",
+              "op_xor",
+              1,
+              [
+                "v",
+                "h0"
+              ]
+            ],
+            "arity": 1,
+            "body_nodes": 3,
+            "body_depth": 1,
+            "before_nodes": 138,
+            "rewritten_nodes": 130,
+            "helper_cost": 3,
+            "after_nodes": 133,
+            "corpus_gain": 8,
+            "mdl_gain": 5,
+            "uses": 8,
+            "programs_covered": 8,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 78,
+            "expansions_with": 34,
+            "features": [
+              964,
+              22,
+              3,
+              1,
+              1,
+              4,
+              0,
+              667,
+              333,
+              436,
+              36,
+              564
+            ],
+            "truth_table_code": 1
+          },
+          {
+            "name": "abs_8",
+            "domain": "task",
+            "params": [
+              "h0",
+              "h1"
+            ],
+            "body": [
+              "call",
+              "op_or",
+              [
+                "v",
+                "h0"
+              ],
+              [
+                "call",
+                "op_xor",
+                1,
+                [
+                  "v",
+                  "h1"
+                ]
+              ]
+            ],
+            "arity": 2,
+            "body_nodes": 5,
+            "body_depth": 2,
+            "before_nodes": 138,
+            "rewritten_nodes": 130,
+            "helper_cost": 5,
+            "after_nodes": 135,
+            "corpus_gain": 8,
+            "mdl_gain": 3,
+            "uses": 4,
+            "programs_covered": 4,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 78,
+            "expansions_with": 52,
+            "features": [
+              978,
+              36,
+              5,
+              2,
+              2,
+              4,
+              0,
+              833,
+              167,
+              667,
+              22,
+              333
+            ],
+            "truth_table_code": 13
+          },
+          {
+            "name": "abs_7",
+            "domain": "task",
+            "params": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "body": [
+              "call",
+              "op_xor",
+              [
+                "v",
+                "h0"
+              ],
+              [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "h1"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  1,
+                  [
+                    "v",
+                    "h2"
+                  ]
+                ]
+              ]
+            ],
+            "arity": 3,
+            "body_nodes": 7,
+            "body_depth": 3,
+            "before_nodes": 138,
+            "rewritten_nodes": 129,
+            "helper_cost": 7,
+            "after_nodes": 136,
+            "corpus_gain": 9,
+            "mdl_gain": 2,
+            "uses": 3,
+            "programs_covered": 3,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 78,
+            "expansions_with": 57,
+            "features": [
+              986,
+              51,
+              7,
+              3,
+              3,
+              4,
+              0,
+              875,
+              125,
+              731,
+              14,
+              269
+            ],
+            "truth_table_code": 45
+          },
+          {
+            "name": "abs_4",
+            "domain": "task",
+            "params": [
+              "h0",
+              "h1",
+              "h2"
+            ],
+            "body": [
+              "call",
+              "op_or",
+              [
+                "v",
+                "h0"
+              ],
+              [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "h1"
+                ],
+                [
+                  "v",
+                  "h2"
+                ]
+              ]
+            ],
+            "arity": 3,
+            "body_nodes": 5,
+            "body_depth": 2,
+            "before_nodes": 138,
+            "rewritten_nodes": 131,
+            "helper_cost": 5,
+            "after_nodes": 136,
+            "corpus_gain": 7,
+            "mdl_gain": 2,
+            "uses": 7,
+            "programs_covered": 7,
+            "corpus_size": 24,
+            "redundant": false,
+            "expansions_without": 78,
+            "expansions_with": 59,
+            "features": [
+              986,
+              36,
+              5,
+              3,
+              2,
+              4,
+              0,
+              708,
+              292,
+              756,
+              14,
+              244
+            ],
+            "truth_table_code": 246
+          }
+        ],
+        "task_decisions": [
+          {
+            "name": "abs_2",
+            "domain": "task",
+            "score": 928,
+            "admitted_by_ast": true,
+            "selected": false,
+            "corpus_gain": 10,
+            "mdl_gain": 5,
+            "uses": 10,
+            "redundant": false,
+            "features": [
+              964,
+              36,
+              5,
+              3,
+              2,
+              4,
+              0,
+              583,
+              417,
+              1154,
+              36,
+              -154
+            ]
+          },
+          {
+            "name": "abs_5",
+            "domain": "task",
+            "score": 928,
+            "admitted_by_ast": true,
+            "selected": false,
+            "corpus_gain": 10,
+            "mdl_gain": 5,
+            "uses": 5,
+            "redundant": false,
+            "features": [
+              964,
+              36,
+              5,
+              2,
+              2,
+              4,
+              0,
+              792,
+              208,
+              615,
+              36,
+              385
+            ]
+          },
+          {
+            "name": "abs_3",
+            "domain": "task",
+            "score": 942,
+            "admitted_by_ast": true,
+            "selected": false,
+            "corpus_gain": 8,
+            "mdl_gain": 5,
+            "uses": 8,
+            "redundant": false,
+            "features": [
+              964,
+              22,
+              3,
+              1,
+              1,
+              4,
+              0,
+              667,
+              333,
+              436,
+              36,
+              564
+            ]
+          },
+          {
+            "name": "abs_8",
+            "domain": "task",
+            "score": 942,
+            "admitted_by_ast": true,
+            "selected": false,
+            "corpus_gain": 8,
+            "mdl_gain": 3,
+            "uses": 4,
+            "redundant": false,
+            "features": [
+              978,
+              36,
+              5,
+              2,
+              2,
+              4,
+              0,
+              833,
+              167,
+              667,
+              22,
+              333
+            ]
+          },
+          {
+            "name": "abs_7",
+            "domain": "task",
+            "score": 935,
+            "admitted_by_ast": true,
+            "selected": false,
+            "corpus_gain": 9,
+            "mdl_gain": 2,
+            "uses": 3,
+            "redundant": false,
+            "features": [
+              986,
+              51,
+              7,
+              3,
+              3,
+              4,
+              0,
+              875,
+              125,
+              731,
+              14,
+              269
+            ]
+          },
+          {
+            "name": "abs_4",
+            "domain": "task",
+            "score": 950,
+            "admitted_by_ast": true,
+            "selected": true,
+            "corpus_gain": 7,
+            "mdl_gain": 2,
+            "uses": 7,
+            "redundant": false,
+            "features": [
+              986,
+              36,
+              5,
+              3,
+              2,
+              4,
+              0,
+              708,
+              292,
+              756,
+              14,
+              244
+            ]
+          }
+        ],
+        "meta_candidates": [],
+        "meta_decisions": [],
+        "vm_library_calls": 6,
+        "strict_val_candidate_obs": {
+          "contract": "hybrid",
+          "total": 6,
+          "consistent": 6,
+          "consistent_dag_gates": 14,
+          "consistent_dag_nodes": 33,
+          "consistent_compressed_nodes": 34,
+          "total_expansions": 397,
+          "total_pops": 844,
+          "policy_calls": 3250,
+          "cpu_ns": 288662658,
+          "policy_id": "f201e44f68bd1a29",
+          "library_task_primitives": [
+            "abs_0"
+          ],
+          "library_meta_primitives": [],
+          "total_algebra_pruned": 962,
+          "total_refuted_pruned": 0,
+          "total_policy_pruned": 759,
+          "total_policy_deferred": 600,
+          "total_deferred_reactivated": 511,
+          "total_size_pruned": 1486,
+          "total_equivalent_states": 0,
+          "expose_semantics": true,
+          "use_quotient": true,
+          "use_algebra": true,
+          "resource_cost": {
+            "version": "F0-events-v3",
+            "vm_steps": 19108,
+            "obs_ops": 358840,
+            "qf_lia_ops": 0,
+            "obj_exp": 397,
+            "meta_exp": 0,
+            "U": 144853528
+          },
+          "rows": [
+            {
+              "id": "5b11e20e818b155c",
+              "width": 3,
+              "family": "mux_routing",
+              "term": [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  1,
+                  [
+                    "call",
+                    "op_or",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x2"
+                    ]
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 3,
+              "dag_nodes": 7,
+              "shared_gates": 0,
+              "depth": 3,
+              "tree_gates": 3,
+              "tree_nodes": 7,
+              "compressed_gates": 3,
+              "compressed_nodes": 7,
+              "stats": {
+                "expanded": 113,
+                "best_at_expanded": 33,
+                "improvements": 1,
+                "completed": 1,
+                "peak": 64,
+                "remaining": 52,
+                "remaining_primary": 22,
+                "remaining_deferred": 30,
+                "depth": 3,
+                "algebra_pruned": 270,
+                "refuted_pruned": 0,
+                "policy_pruned": 230,
+                "policy_deferred": 86,
+                "deferred_reactivated": 56,
+                "size_pruned": 370,
+                "found": [
+                  "call",
+                  "op_or",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "call",
+                    "op_xor",
+                    1,
+                    [
+                      "call",
+                      "op_or",
+                      [
+                        "v",
+                        "x0"
+                      ],
+                      [
+                        "v",
+                        "x2"
+                      ]
+                    ]
+                  ]
+                ],
+                "generated": 199,
+                "initial_count": 1,
+                "pops": 147,
+                "priority_calls": 199,
+                "hole_calls": 168,
+                "prune_calls": 429,
+                "scheduler_cpu_ns": 13478597,
+                "equivalent_states": 0,
+                "scanned": 1,
+                "filtered": 0,
+                "candidate_digest": "8123ed6a1dfc86aebf44de6554441fb20e73066bca2ba2efef2beae9af7b319b",
+                "status": "anytime_budget",
+                "truncated": true,
+                "cpu_ns": 76115886,
+                "best_dag_gates_obs": 3,
+                "best_compressed_nodes_obs": 7,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            },
+            {
+              "id": "198731126002f186",
+              "width": 3,
+              "family": "arith_carry",
+              "term": [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "x2"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "v",
+                    "x0"
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 2,
+              "dag_nodes": 5,
+              "shared_gates": 0,
+              "depth": 2,
+              "tree_gates": 2,
+              "tree_nodes": 5,
+              "compressed_gates": 2,
+              "compressed_nodes": 5,
+              "stats": {
+                "expanded": 54,
+                "best_at_expanded": 46,
+                "improvements": 3,
+                "completed": 3,
+                "peak": 70,
+                "remaining": 0,
+                "remaining_primary": 0,
+                "remaining_deferred": 0,
+                "depth": 3,
+                "algebra_pruned": 134,
+                "refuted_pruned": 0,
+                "policy_pruned": 93,
+                "policy_deferred": 50,
+                "deferred_reactivated": 50,
+                "size_pruned": 217,
+                "found": [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x2"
+                  ],
+                  [
+                    "call",
+                    "op_diff",
+                    [
+                      "v",
+                      "x1"
+                    ],
+                    [
+                      "v",
+                      "x0"
+                    ]
+                  ]
+                ],
+                "generated": 151,
+                "initial_count": 1,
+                "pops": 151,
+                "priority_calls": 151,
+                "hole_calls": 79,
+                "prune_calls": 244,
+                "scheduler_cpu_ns": 7403092,
+                "equivalent_states": 0,
+                "scanned": 3,
+                "filtered": 0,
+                "candidate_digest": "5f91b4ab164c7a737aa8995fb94bb29ed0c6453c9cf1c9f7f59c12d04815b8b2",
+                "status": "optimal",
+                "truncated": false,
+                "cpu_ns": 38897424,
+                "best_dag_gates_obs": 2,
+                "best_compressed_nodes_obs": 5,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            },
+            {
+              "id": "3634f41fa72c434d",
+              "width": 3,
+              "family": "cmp_equiv",
+              "term": [
+                "call",
+                "op_diff",
+                [
+                  "v",
+                  "x2"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "v",
+                    "x1"
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 2,
+              "dag_nodes": 5,
+              "shared_gates": 0,
+              "depth": 2,
+              "tree_gates": 2,
+              "tree_nodes": 5,
+              "compressed_gates": 2,
+              "compressed_nodes": 5,
+              "stats": {
+                "expanded": 50,
+                "best_at_expanded": 42,
+                "improvements": 2,
+                "completed": 2,
+                "peak": 65,
+                "remaining": 0,
+                "remaining_primary": 0,
+                "remaining_deferred": 0,
+                "depth": 3,
+                "algebra_pruned": 120,
+                "refuted_pruned": 0,
+                "policy_pruned": 94,
+                "policy_deferred": 57,
+                "deferred_reactivated": 57,
+                "size_pruned": 195,
+                "found": [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x2"
+                  ],
+                  [
+                    "call",
+                    "op_xor",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x1"
+                    ]
+                  ]
+                ],
+                "generated": 147,
+                "initial_count": 1,
+                "pops": 147,
+                "priority_calls": 147,
+                "hole_calls": 74,
+                "prune_calls": 241,
+                "scheduler_cpu_ns": 7256405,
+                "equivalent_states": 0,
+                "scanned": 2,
+                "filtered": 0,
+                "candidate_digest": "f9d09afa1fdd925554e156ba900e0cbad54e61cb9ae54696d5516d4b026078a1",
+                "status": "optimal",
+                "truncated": false,
+                "cpu_ns": 38932575,
+                "best_dag_gates_obs": 2,
+                "best_compressed_nodes_obs": 5,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            },
+            {
+              "id": "13c805ae3078d6c1",
+              "width": 3,
+              "family": "shared_dag",
+              "term": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "call",
+                  "op_or",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "v",
+                    "x2"
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 2,
+              "dag_nodes": 5,
+              "shared_gates": 0,
+              "depth": 2,
+              "tree_gates": 2,
+              "tree_nodes": 5,
+              "compressed_gates": 2,
+              "compressed_nodes": 5,
+              "stats": {
+                "expanded": 29,
+                "best_at_expanded": 22,
+                "improvements": 1,
+                "completed": 1,
+                "peak": 103,
+                "remaining": 0,
+                "remaining_primary": 0,
+                "remaining_deferred": 0,
+                "depth": 3,
+                "algebra_pruned": 67,
+                "refuted_pruned": 0,
+                "policy_pruned": 58,
+                "policy_deferred": 122,
+                "deferred_reactivated": 122,
+                "size_pruned": 136,
+                "found": [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "call",
+                    "op_or",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x2"
+                    ]
+                  ]
+                ],
+                "generated": 131,
+                "initial_count": 1,
+                "pops": 131,
+                "priority_calls": 131,
+                "hole_calls": 42,
+                "prune_calls": 189,
+                "scheduler_cpu_ns": 5256060,
+                "equivalent_states": 0,
+                "scanned": 1,
+                "filtered": 0,
+                "candidate_digest": "a1acff533fc3123fc3d41f28beff46826af5f2b05a6d8c040f734c0b822f16f4",
+                "status": "optimal",
+                "truncated": false,
+                "cpu_ns": 25823654,
+                "best_dag_gates_obs": 2,
+                "best_compressed_nodes_obs": 5,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            },
+            {
+              "id": "83e6d9e2c5dc00a7",
+              "width": 3,
+              "family": "mux_routing",
+              "term": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x1"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x2"
+                  ],
+                  [
+                    "v",
+                    "x0"
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 2,
+              "dag_nodes": 5,
+              "shared_gates": 0,
+              "depth": 2,
+              "tree_gates": 2,
+              "tree_nodes": 5,
+              "compressed_gates": 2,
+              "compressed_nodes": 5,
+              "stats": {
+                "expanded": 40,
+                "best_at_expanded": 33,
+                "improvements": 2,
+                "completed": 2,
+                "peak": 96,
+                "remaining": 0,
+                "remaining_primary": 0,
+                "remaining_deferred": 0,
+                "depth": 3,
+                "algebra_pruned": 96,
+                "refuted_pruned": 0,
+                "policy_pruned": 76,
+                "policy_deferred": 122,
+                "deferred_reactivated": 122,
+                "size_pruned": 167,
+                "found": [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "call",
+                    "op_diff",
+                    [
+                      "v",
+                      "x2"
+                    ],
+                    [
+                      "v",
+                      "x0"
+                    ]
+                  ]
+                ],
+                "generated": 134,
+                "initial_count": 1,
+                "pops": 134,
+                "priority_calls": 134,
+                "hole_calls": 58,
+                "prune_calls": 210,
+                "scheduler_cpu_ns": 6173113,
+                "equivalent_states": 0,
+                "scanned": 2,
+                "filtered": 0,
+                "candidate_digest": "917c5acac6c4ac4fccecd8dacd118598860a6502cc8b949a646f88b1020e45cc",
+                "status": "optimal",
+                "truncated": false,
+                "cpu_ns": 31859498,
+                "best_dag_gates_obs": 2,
+                "best_compressed_nodes_obs": 5,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            },
+            {
+              "id": "190189982c22384e",
+              "width": 3,
+              "family": "arith_carry",
+              "term": [
+                "call",
+                "op_xor",
+                [
+                  "v",
+                  "x0"
+                ],
+                [
+                  "call",
+                  "op_diff",
+                  [
+                    "v",
+                    "x1"
+                  ],
+                  [
+                    "call",
+                    "op_xor",
+                    [
+                      "v",
+                      "x0"
+                    ],
+                    [
+                      "v",
+                      "x2"
+                    ]
+                  ]
+                ]
+              ],
+              "consistent": true,
+              "dag_gates": 3,
+              "dag_nodes": 6,
+              "shared_gates": 0,
+              "depth": 3,
+              "tree_gates": 3,
+              "tree_nodes": 7,
+              "compressed_gates": 3,
+              "compressed_nodes": 7,
+              "stats": {
+                "expanded": 111,
+                "best_at_expanded": 31,
+                "improvements": 2,
+                "completed": 2,
+                "peak": 80,
+                "remaining": 59,
+                "remaining_primary": 0,
+                "remaining_deferred": 59,
+                "depth": 3,
+                "algebra_pruned": 275,
+                "refuted_pruned": 0,
+                "policy_pruned": 208,
+                "policy_deferred": 163,
+                "deferred_reactivated": 104,
+                "size_pruned": 401,
+                "found": [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "x0"
+                  ],
+                  [
+                    "call",
+                    "op_diff",
+                    [
+                      "v",
+                      "x1"
+                    ],
+                    [
+                      "call",
+                      "op_xor",
+                      [
+                        "v",
+                        "x0"
+                      ],
+                      [
+                        "v",
+                        "x2"
+                      ]
+                    ]
+                  ]
+                ],
+                "generated": 193,
+                "initial_count": 1,
+                "pops": 134,
+                "priority_calls": 193,
+                "hole_calls": 160,
+                "prune_calls": 401,
+                "scheduler_cpu_ns": 12844459,
+                "equivalent_states": 0,
+                "scanned": 2,
+                "filtered": 0,
+                "candidate_digest": "b0bd3d20763a92cd1383355088f381f58f7e9abc3ca2206c33b525cda67da0bf",
+                "status": "anytime_budget",
+                "truncated": true,
+                "cpu_ns": 73115529,
+                "best_dag_gates_obs": 3,
+                "best_compressed_nodes_obs": 7,
+                "provable_min_dag_gates": 2,
+                "contract": "hybrid"
+              }
+            }
+          ]
+        },
+        "strict_val_trial_library": {
+          "max_task": 4,
+          "max_meta": 4,
+          "task_primitives": [
+            {
+              "name": "abs_0",
+              "params": [
+                "h0",
+                "h1",
+                "h2"
+              ],
+              "body": [
+                "call",
+                "op_or",
+                [
+                  "v",
+                  "h0"
+                ],
+                [
+                  "call",
+                  "op_xor",
+                  [
+                    "v",
+                    "h1"
+                  ],
+                  [
+                    "v",
+                    "h2"
+                  ]
+                ]
+              ],
+              "arity": 3,
+              "code": 246,
+              "uses": 7,
+              "algebra": {
+                "name": "abs_0",
+                "domain": "task",
+                "arity": 3,
+                "proof_method": "exhaustive_truth_table",
+                "universally_sound": true,
+                "symmetric_pairs": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "symmetric_orbits": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "const_specializations": [
+                  [
+                    0,
+                    1,
+                    "const",
+                    1
+                  ]
+                ],
+                "equal_pair_collapses": [
+                  [
+                    1,
+                    2,
+                    "arg",
+                    0
+                  ]
+                ],
+                "self_inverse": false,
+                "refuted_hypotheses": []
+              }
+            }
+          ],
+          "meta_primitives": []
+        }
+      },
+      "cpu_ns": 646443901
+    }
+  }
+]

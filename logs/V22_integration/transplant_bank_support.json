@@ -1,0 +1,429 @@
+{
+  "note": "Strict truth-table disjunction from all scheduled outer and inner banks. Provisioning only, before actual population; unused banks may in fact not be evaluated.",
+  "catalog_sizes": {
+    "3": 40,
+    "4": 160
+  },
+  "rows": [
+    {
+      "seed": 60332,
+      "unique_w3": 40,
+      "unique_w4": 43,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60333,
+      "unique_w3": 40,
+      "unique_w4": 42,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60334,
+      "unique_w3": 40,
+      "unique_w4": 45,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60335,
+      "unique_w3": 40,
+      "unique_w4": 47,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60336,
+      "unique_w3": 40,
+      "unique_w4": 39,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60337,
+      "unique_w3": 40,
+      "unique_w4": 46,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60338,
+      "unique_w3": 40,
+      "unique_w4": 42,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60339,
+      "unique_w3": 40,
+      "unique_w4": 45,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60340,
+      "unique_w3": 40,
+      "unique_w4": 46,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60341,
+      "unique_w3": 40,
+      "unique_w4": 42,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60342,
+      "unique_w3": 40,
+      "unique_w4": 44,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60343,
+      "unique_w3": 40,
+      "unique_w4": 48,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60344,
+      "unique_w3": 40,
+      "unique_w4": 42,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60345,
+      "unique_w3": 40,
+      "unique_w4": 45,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60346,
+      "unique_w3": 40,
+      "unique_w4": 47,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60347,
+      "unique_w3": 40,
+      "unique_w4": 45,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60348,
+      "unique_w3": 40,
+      "unique_w4": 47,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60349,
+      "unique_w3": 40,
+      "unique_w4": 45,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60350,
+      "unique_w3": 40,
+      "unique_w4": 45,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    },
+    {
+      "seed": 60351,
+      "unique_w3": 40,
+      "unique_w4": 43,
+      "new_banks": {
+        "dev": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "val": {
+          "available": 0,
+          "requested": 3,
+          "error": "Exhausted distinct modular tasks for width=3, max_depth=3, family='modular', contract='hybrid' (found 0/3)"
+        },
+        "bridge": {
+          "available": 6,
+          "requested": 6
+        }
+      }
+    }
+  ]
+}

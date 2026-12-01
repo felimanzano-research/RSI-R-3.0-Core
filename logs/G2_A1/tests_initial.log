@@ -1,0 +1,29 @@
+test_budget_and_off (__main__.Memory.test_budget_and_off) ... ok
+test_cap_and_bad_dependencies (__main__.Memory.test_cap_and_bad_dependencies) ... ok
+test_hidden_label_invariance (__main__.Memory.test_hidden_label_invariance) ... ok
+test_nested_executable_only_dependency (__main__.Memory.test_nested_executable_only_dependency) ... ok
+test_occurrence_aware_meta_discovery (__main__.Memory.test_occurrence_aware_meta_discovery) ... ok
+test_positive_literals_only_baseline (__main__.Memory.test_positive_literals_only_baseline) ... ok
+test_real_evaluation_and_cold_audit (__main__.Memory.test_real_evaluation_and_cold_audit) ... FAIL
+test_selector_uses_library_slot_and_cap (__main__.Memory.test_selector_uses_library_slot_and_cap) ... ok
+
+======================================================================
+FAIL: test_real_evaluation_and_cold_audit (__main__.Memory.test_real_evaluation_and_cold_audit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/g2_close/diagnostics/test_G2_memory_A1.py", line 71, in test_real_evaluation_and_cold_audit
+    self.assertEqual(x['visible_productions'],['abs_1','abs_0']);self.assertIn('abs_0',x['executable_dependency_closure'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['abs_0', 'abs_1'] != ['abs_1', 'abs_0']
+
+First differing element 0:
+'abs_0'
+'abs_1'
+
+- ['abs_0', 'abs_1']
++ ['abs_1', 'abs_0']
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.741s
+
+FAILED (failures=1)

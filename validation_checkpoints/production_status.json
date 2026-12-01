@@ -1,0 +1,38 @@
+[
+  {
+    "arm": "H_capped",
+    "seed": 60342,
+    "generations": 20,
+    "status": "complete_files"
+  },
+  {
+    "arm": "H_capped",
+    "seed": 60349,
+    "generations": 20,
+    "status": "complete_files"
+  },
+  {
+    "arm": "F_bridge",
+    "seed": 60332,
+    "generations": 20,
+    "status": "complete_files"
+  },
+  {
+    "arm": "F_bridge",
+    "seed": 60333,
+    "generations": 20,
+    "status": "complete_files"
+  },
+  {
+    "arm": "F_bridge",
+    "seed": 60334,
+    "generations": 20,
+    "status": "complete_files"
+  },
+  {
+    "arm": "F_bridge",
+    "seed": 60335,
+    "generations": 20,
+    "status": "complete_files"
+  }
+]

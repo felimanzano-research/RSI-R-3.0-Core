@@ -1,0 +1,315 @@
+{
+  "status": "pass",
+  "identity": {
+    "sources": {
+      "U_ABSTRACT_MANIFEST.json": "18dd49f8ef4c7a84b7aea6fb32a2e7d2be21d95bc2ddd567ad81ff208e5f7798",
+      "checkpoint_manager.py": "7e107250891f2e64d28c3fb89474011fe0f45f32262627363ddf5eee7537e195",
+      "results/calibration_v4/calibration.json": "11bab7db79e173c4080c45bdc368faf06501591aaf51ebdfa75671c2d6eb2403",
+      "rsi_r_2/__init__.py": "aeaef55cb79c3256e2568c57242e3866f4ac800024683691accd9b65b0b4ff27",
+      "rsi_r_2/__main__.py": "f3d64753eb52c212823bc779f4e62690789a079361e74fbbc23924009e1237d4",
+      "rsi_r_2/algebra.py": "18706b8e5a2eca36dece8e93f0c915aec9cf326399ab4d046d197d172a6b779f",
+      "rsi_r_2/baselines.py": "3fa9d54d16cc5313ba9a8a26cc79dfbe4ebffe37d293d1da0bae2c31f9991bcb",
+      "rsi_r_2/campaign.py": "b1277d4d439c2e9624b187b3aec897951591f0d1d15a9a352a788390fdd65495",
+      "rsi_r_2/circuit.py": "93afffcc6cef3760ac251bf1d2f4605cff2d9670a0f528e73616ab1b260c71fd",
+      "rsi_r_2/cli.py": "23a0315e040b93dd5e2bdc0268022c9fc1cd4f5297be5edc3d52f1f368c8d1b2",
+      "rsi_r_2/contextual_memory.py": "e739747ac24408b30f804d5d43bd22026a67466c131bf002381a5f328be1b3fa",
+      "rsi_r_2/core.py": "fc1330662365b3a2e9a9964f2b9ef1581b7226b92dc1438d48471eaf53175b7d",
+      "rsi_r_2/hindsight.py": "16126050010feec6c0feec5d993f56ee9b0ec113a1a61702f7f4dd0af495715e",
+      "rsi_r_2/meta_cegar.py": "ee343067d55ab13cc5a112dc521b2980d62c157e4d5f63072ff46fcf08df010b",
+      "rsi_r_2/meta_frontier.py": "be6b85e7fd32d6408e27e1c8dde9bdeccf7e1b99265b693bcf7274d65e953558",
+      "rsi_r_2/meta_search.py": "004838872beb38c77b1e8f84bcf17cc3dd424a186a3756a39f5b590f88451e97",
+      "rsi_r_2/meta_selection.py": "52121c96f37e67559a9df493a4ba5714c9672e927b152e63ef9b823f2bf51049",
+      "rsi_r_2/phase_law.py": "f65916e151482a15a3b3f3787ad138e58739137171da4cb2845ac8721c2e1ac9",
+      "rsi_r_2/policy.py": "f4cf550fd4c2c1947827e6b8f84986ef43d5926eda97ef48924a361570d35b12",
+      "rsi_r_2/probe_bank.py": "827bb1dac7b0cd551105e259df9db4a9f1bbcb9ecb9ce7b95bc80159aac9cdfc",
+      "rsi_r_2/productivity_assay.py": "d231d1db2b5e2882eb139521add3bdb85cafb13ac0a2bb78a85acc8f72567a75",
+      "rsi_r_2/qf_lia.py": "cd881208f8abe79f3aa7e319b9a6aa6f0994933a00e424f16eb3513f67ee02c9",
+      "rsi_r_2/reachability.py": "bb0526ed5f63929b28c3794d2f7d241ab2e4ecea438f601808404c798042e499",
+      "rsi_r_2/resource_meter.py": "3cdc21471e7e2f344f8ddf8d384e8207f4284d1f98669a143e8c15cb262abf57",
+      "rsi_r_2/rsi.py": "fa030af09169401b513ed4ad4ac6b87ce5822ddc30d8a78e3e5607e149585d6c",
+      "rsi_r_2/search.py": "89934d808f78bbf05a50c028f11b26cca4975e379dbfd6b7ec1e0e8b26ad5b45",
+      "rsi_r_2/stitch.py": "ef153adf0b8820fcea7ca814c9657648c51781feb8f27193cff5f80e805375ef",
+      "rsi_r_2/task_families.py": "a7fcfbf0c91a7ea6dba4f69f69573e3cd8c932ff3b05fda444f2e861b88d6120",
+      "rsi_r_2/tasks.py": "7623ee88c7f80fa8dc6e84d7b206bc8a3e88d97bd0168db2cb4c14db7f0eb5ed",
+      "rsi_r_2/vm.py": "fe18551ec89a5d23fc2c905de0452d4281bba23f314f9d27ad27d26443975909",
+      "run_capped_population.py": "4c9e332fb19593ee81ac7ebb93adb861c374cd1bef5bbebe580d559320d66f90"
+    },
+    "tests": {
+      "diagnostics/analyze_F_escape.py": "e4cec0ea390761ebf4ab06247094377b0b6f47f8f91ff0f4de7cdc95326cb06b",
+      "diagnostics/analyze_capped.py": "bf10b764af8cdae565f6567f012588bc33f3c6ee90e3905014a1cc11f07bacd0",
+      "diagnostics/audit_capped.py": "7cd91fabc02d651a7860fde2742460d2f899265de27e6a60b96ee0cc7c58676d",
+      "diagnostics/benchmark_checkpoint_io.py": "b886cec3b7f9bb58e4a65639da5bc5f4ca3f4905cea0c10db4d5cac6defb092c",
+      "diagnostics/build_AH_report.py": "afbcef6560d2f5da5d88665d700dfc9c23f94d05d8b37b8ae63d0a4a2ab91932",
+      "diagnostics/build_F_escape_report.py": "be2f3acbf2f0687faf1c1207a3cc6b79a90324f3f6021d530b9361a0ec6df4a0",
+      "diagnostics/calibrate.py": "ac73df28e3604bd5f97bdf64ac7f99ff84d83e6162fc68a62f909d67083ea16b",
+      "diagnostics/calibrate_group.py": "ca55614d445c23955e8dd2ba24a3f6345e5df1e16323bd97bf7c2783d0eb7f95",
+      "diagnostics/check_isolated_u_ratio.py": "50c20167b0f8e63da0cdafcb492300f2322dad95ec146c357790ee5066f6451f",
+      "diagnostics/check_reference_cpu.py": "939e3b24689eb97a32da11888a09c971a01117ed8b0600df5bb5133078d34b04",
+      "diagnostics/check_strict_library_replay.py": "d6f1842ee6c8d0694306b07bf758aa040bb0ffc5276f21e2826e54c5bcb2a1db",
+      "diagnostics/checkpoint_status.py": "b2921820e3621c88abf8a26f2d5d6f55e47a2097707d43ebd4b98278c198a29d",
+      "diagnostics/probe_G2_A3_costs.py": "b38fc347dc7ee488c701b9f17260477612021d8ae0208743ccac18b7332272cf",
+      "diagnostics/probe_v22_shared.py": "80478e5af764e0d8ef3d315dd809b2d77feb15f4bcd771c8342397c3197ad33f",
+      "diagnostics/profile_G2_A3.py": "29709b0395c274980b38e49302ac0e0eb6bdd738a741f7bcddf0b8fde8e53b7c",
+      "diagnostics/replay_checkpoints.py": "5919d0b177e28c275a5d834e34c53ffa71c4b4fbfb09fcd93ad195cf3bf22214",
+      "diagnostics/replay_control_cap.py": "44c2ddb6be13102dee42aba52d218aa70f73863e837366baedb9069b7a700724",
+      "diagnostics/replay_full_campaign.py": "71105c36ea730dd609ebbbc883e99f98105bf5702959403f9c78bc3dbc956477",
+      "diagnostics/report_AH_metered.py": "65aadc2015fa3ac85d0d6bc458a2bea724a67b657d6cea8971a4abee928e429e",
+      "diagnostics/report_capped.py": "b57cce171c76fee72fb3b65bab6f35fda82eac1f5b34305fdc9856e90dbe819a",
+      "diagnostics/run_G2_A2_acquisition_probe.py": "32e1b0040dd01c1e79c6f99a9bad97f9ac74c93643cd7317bb7f0defba320b00",
+      "diagnostics/run_G2_A2_assay.py": "922e756a456cf8c7116079b51e8c7bc438950995a73980f2aa9891ca8b0874d9",
+      "diagnostics/run_G2_A3_assay.py": "d6d75991287b824ac03f9628a731d3668b44f0dc5ac07690d2e321d13d458c5f",
+      "diagnostics/run_G2_A3_assay_snapshot.py": "7338c46d9af41f7243897444503badfa416539abd2874a9910ce5029c4669119",
+      "diagnostics/run_G2_A3_assay_snapshot_verified.py": "c98512c0f98ddc7f623bd2258c4e2e342c4eac96e5b8c55bfd88779937bbccdf",
+      "diagnostics/run_G2_A3_assay_verified.py": "5ac164314609d086aa9ac365ee18c3890eee09f8bee1eae36eaa998ae003c5a6",
+      "diagnostics/run_G2_A3_memory.py": "e291533f31d06b080e9ee7582e6fe6755777502dd7e239022b9548a5816557b3",
+      "diagnostics/run_G2_memory_preflight.py": "4c6bd8f87344cbeebc63e44e15642c448b1226f00397a232f587a580c96911cc",
+      "diagnostics/smoke_campaign.py": "d5162b5cc15983adeb30c2af06720e8a8cd61ccb327d30f315c4cbf5adeb9f2d",
+      "diagnostics/status_F_escape.py": "7178644ce731ff5e77144bb304e69b0930d96d3d2f246a99ec8cbd238bf0532f",
+      "diagnostics/summarize_AH.py": "1ea858b6000660aff471fa718a655dc47179569c546964f627afa11e2ad3975b",
+      "diagnostics/test_F0.py": "8b50a44c39a688f65843e3b848c4f62c9f62fd50b2891053b77fad502a2cb23b",
+      "diagnostics/test_F1_fast.py": "e6dcd132e3f4183d69f1e572ddab0407db29308b815840025fe0d76c6d43a860",
+      "diagnostics/test_F_escape.py": "f9cd42b7795ffc6101ca5ff93a96fc9e409eadbd1cb74e8e776d59d5ba8653cd",
+      "diagnostics/test_G2_A3.py": "d5c03982456e4a2b7d99f96d96a728d1780d0f9d8ed7081e916737a73fffee24",
+      "diagnostics/test_G2_A3_legacy_isolated.py": "fc99453c0180482b507a97347e0a5e389f9f43417488fac64ba542e99ce32da6",
+      "diagnostics/test_G2_assay.py": "2119113a26c976684fdd9ab56005860f68ddeea25c537749652eb83f726828fb",
+      "diagnostics/test_G2_assay_A2.py": "f1d1d418de26aa4773e7831af8af3ec48168567cda1b3e9ba2c70c79b595733c",
+      "diagnostics/test_G2_memory.py": "87c6bd738830e192e74a2a209bac3d53527b11803e3c434e4e0ef3709b53ba88",
+      "diagnostics/test_G2_memory_A1.py": "4de210decd34b9f989368bb781d88eef4dff5eccda64e33a2dd07b3b6a8bc488",
+      "diagnostics/test_G2_meta_components.py": "c008a24d22f60d707d8bad8facae1c35a55b7d263e89f9b37b1fa73b7947ef6a",
+      "diagnostics/test_G2_meta_integration.py": "d7fcd2e1d17b73ca5edf4e8069edfeaf694e6437f393fe673ab9492ee8327081",
+      "diagnostics/test_checkpoint_library.py": "f0dd3dd4ab373deaa31a727fbc956efe98cf16b88bc3de2096809b6b5c4adffb",
+      "diagnostics/test_checkpoints.py": "6eb42e6347f692db3fb68ab15c806cf2960e661b1dc422d2338718887eb17f13",
+      "diagnostics/test_v22_shared_diagnostic.py": "d7b5c8cc23b8ab35dcb29ea22b5bfdf31c317991a01f782d600ff423c95577cc",
+      "diagnostics/transplant_G2_A2.py": "f790b342878fca272339bc1b3c6ef8777281dec7efd58463c92a373881a21605",
+      "diagnostics/transplant_preflight.py": "d017384d45ceeb14e54301f5a68efa1620e183145402b6567ebeb3343b639df8",
+      "diagnostics/validate_G2_phaseC.py": "06570b6add202f2424ea7be2bb1b9109dfc70c81699b5cc81de71bcd24d17db7",
+      "diagnostics/verify_G2_A3_integrity.py": "94ddb96c1f8ea6b16b7e19d5ac8284de3ce89109c7e1c39841b4771ee8c14a41",
+      "diagnostics/verify_G2_off.py": "65f434d9d2e2d5350a93f8b7f81876e7e881a25d55f1f18ecb2c7e7ef452e9e9",
+      "diagnostics/verify_checkpoint_release.py": "715607badd9cbe2c9bab71778be32fe7c283ce4959e02021745427d6664ed555",
+      "diagnostics/verify_escape_dag.py": "f59146d7d968c0299dc64ad124318dbe8bfa771f1c8c3fef0f702edbab425309",
+      "diagnostics/verify_escape_prefixes.py": "237b97bff7a74d8fe7fc5ad05381b62da18fd9cdb109778a9e30064745266bd1",
+      "diagnostics/verify_reuse.py": "020a62b1ec2e7ffb46c14c5b7bf858311baa51a75630994212bb1e34a2b4b73d",
+      "rsi_r_2/tests/test_1_1_core.py": "9cd9d2158fcfdcdc63eea58192c6498c07648240fc1a6d4b61e1f88e945d0c34",
+      "rsi_r_2/tests/test_1_2_qf_lia.py": "ba9056c235271de8a62149b8f6677748572aa2c94b4f69e253a0c7efae87ad47",
+      "rsi_r_2/tests/test_1_3_algebra.py": "48b756d0828684263446269ae1dea1ded9499d3b79b98b4d5dcc60901a043a45",
+      "rsi_r_2/tests/test_1_4_1_probe_bank.py": "155c34064ab9f3d9c2fcb45f3a1465f493362e5ed4fd0cb3d5fb5bbf141a4a4a",
+      "rsi_r_2/tests/test_1_4_2_slot_quotient.py": "e71c4b2c822fc39a797744ccaf7b478f02c0a84cb9ab264361c27e73242f137a",
+      "rsi_r_2/tests/test_1_4_3_observer.py": "2e6a35f1157ad5fc8e40bd9db05d1f1fef3e61e5efd4dfc001d77521a3a03c7f",
+      "rsi_r_2/tests/test_2_1_circuit.py": "6568a25edfc89622a0fca50a2fec41fa968d616b963dc7ce44e0562bb2a7b870",
+      "rsi_r_2/tests/test_2_2_task_families.py": "c7b78f323cab54f80584a8c6cb5fb2366cebfec3f28cc3506b95ef23880db6b1",
+      "rsi_r_2/tests/test_2_3_baselines.py": "8b7164f0cd280b45a56fa5e54572a13305090ee53b9f0d79fa7050d342a5f4c1",
+      "rsi_r_2/tests/test_3_1_safe_search.py": "d8b51375ffec20f4e1e977bd5f9795b0832a700dd7c366da3a70201ec3c58bb8",
+      "rsi_r_2/tests/test_3_2_policy_stitch.py": "15bcaedd35aea2e7c45a62cef71bc59a10f66af61b36c5eada3603595d54b271",
+      "rsi_r_2/tests/test_3_3_1_task_eval.py": "3a3083b4d1aefc2d4d091141c2664bcf2c6f85cacde8da5520ce4245c62619d2",
+      "rsi_r_2/tests/test_3_3_2_occam_gate.py": "15ad0e7801dc973667914b3058d98e54e19cac088b03bfcd758d0c93413f2bde",
+      "rsi_r_2/tests/test_3_3_3a_audit_eval.py": "785cef589f831e22fd22d26e1e731c8d46434593c27c41ee93cc6d6ace091d43",
+      "rsi_r_2/tests/test_3_3_3b_transfer_alignment.py": "7474b344321cf1b87dc84eb2275e491e6069a797ff0363490f5322dcb5770c72",
+      "rsi_r_2/tests/test_3_3_3c_point3_closure.py": "89e8452718f734ed479073da6dab7f2d4d89f3f1c421287483585b2abcaaa758",
+      "rsi_r_2/tests/test_4_1_1_conflict_extract.py": "d5be3e8fa3e93cd68bfd040b126b9f0fdf54a16af3b7cfd94602ce8676cb18b5",
+      "rsi_r_2/tests/test_4_1_2_curation_filter.py": "c082678db4cf76d6ee28e5c92571385d318171e80c9b6ede57aa2eba340cd530",
+      "rsi_r_2/tests/test_4_1_3_hindsight_audit.py": "21130f8a3490c1c56849765bd4fb780f66cdc321148368fa25ed6ebbfd8c5d26",
+      "rsi_r_2/tests/test_4_2_meta_search.py": "dfeaada5ceb203580a70b70cd4c43a3f5f031d38d875bf908dd326703ad34531",
+      "rsi_r_2/tests/test_4_3_1a_state_contracts.py": "55a3027165223cc518a9896b40f73dc399e8dd6be2f186ea81628656d47d2558",
+      "rsi_r_2/tests/test_4_3_1b_guarded_stitch.py": "00e0e37d830dd920e20e1b3c13b4404e73ed64f17ee98b9b50f51a2a40463e53",
+      "rsi_r_2/tests/test_4_3_1c1_gen_result.py": "7fb4b71330330effc6c998a059e6b6ee9757f0b6113a097daf000af458b536a5",
+      "rsi_r_2/tests/test_4_3_1c2_learning_step.py": "ced0bf65139589c2e273dc423d2eb8b9eb9d78cb058647231cdcd06912180400",
+      "rsi_r_2/tests/test_4_3_1c3a_holdout_banks.py": "380c64bf2b27e4bd1d6f9513ea22e7b24ed5677f9a7ec454a284d39e80bbb723",
+      "rsi_r_2/tests/test_4_3_1c3b_holdout_wiring.py": "648252ab9a64f8a968d7ffd088e1dcd3852b3fe3e4602a58f05386956752f424",
+      "rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py": "1d3f50364c1883db9499e4f818ddf99cce89fde5a78ba0034813f0947e3c13bf",
+      "rsi_r_2/tests/test_4_3_2a_holdout_baselines.py": "857500e42b64295e155111751c7800f73345236fa74db141550c26ff30894c08",
+      "rsi_r_2/tests/test_4_3_2b_trajectory_digest.py": "2c79158675a235d3991c34014549378e1a7cc89e67fd5e755a5a00a4f5827adf",
+      "rsi_r_2/tests/test_4_3_2c_run_campaign.py": "eba79aa66e10d1e689538284753a3250f31492a4e55bd8c16bc469fbfe8f8ae5",
+      "rsi_r_2/tests/test_4_3_3a_generation_audit.py": "d4ef174ea4d5bf35af566fc36875f9acde4b093eb1742c46c23c91cf917d9254",
+      "rsi_r_2/tests/test_4_3_3b_campaign_audit.py": "b6312b5889a71509a089b2a0133fc0446876db6d3b2a655231c60ee3b54ca4a4",
+      "rsi_r_2/tests/test_4_4_cli_ablation.py": "eceedb0b7d880510515125f9f26a7d2c998bd6d27a1d59ec662d2ab9f56402b1",
+      "rsi_r_2/tests/test_4_4a_ablation_matrix.py": "8e231bd1c0773e927668ee234d72c6c05d056f29b527bbdd1474fb877ef4a3a3",
+      "rsi_r_2/tests/test_4_4b_cli_commands.py": "cddb39432d1dde22b12d2da55dcf8637a916db314bd6274c45c11f4e6f95ff29",
+      "rsi_r_2/tests/test_5_1_diagnostics.py": "90d18618f432c96c0709ea10aeeb3459108f4e1fad1aba2deeaab5bcdd8e2061"
+    },
+    "commands": [
+      [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "rsi_r_2/tests"
+      ],
+      [
+        "diagnostics/test_F0.py"
+      ],
+      [
+        "diagnostics/test_F1_fast.py"
+      ],
+      [
+        "diagnostics/test_checkpoints.py"
+      ],
+      [
+        "diagnostics/test_F_escape.py"
+      ],
+      [
+        "diagnostics/test_G2_A3.py"
+      ],
+      [
+        "diagnostics/test_v22_shared_diagnostic.py"
+      ],
+      [
+        "diagnostics/test_G2_meta_integration.py"
+      ],
+      [
+        "diagnostics/verify_G2_off.py",
+        "F_bridge"
+      ],
+      [
+        "diagnostics/verify_G2_off.py",
+        "F_escape"
+      ]
+    ],
+    "python": [
+      3,
+      13,
+      5
+    ]
+  },
+  "runs": [
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "rsi_r_2/tests"
+      ],
+      "exit": 0,
+      "elapsed_s": 301.152,
+      "log": "logs/V22_integration/phaseC/01.log",
+      "sha256": "7735eed31ae1d98c2c8dfc31eddf248cc35fb095f69be7dc1f489450a3b8b9c6"
+    },
+    {
+      "command": [
+        "diagnostics/test_F0.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 2.849,
+      "log": "logs/V22_integration/phaseC/02.log",
+      "sha256": "38dc65bdaafe7aa6347994c9aba9bf01d652248a47ee349808e56fbc2c694987"
+    },
+    {
+      "command": [
+        "diagnostics/test_F1_fast.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 7.463,
+      "log": "logs/V22_integration/phaseC/03.log",
+      "sha256": "cc79efbbe8b17653a2d9bd02ed76f04f6cd6836e1adc278f0a08554635d50b39"
+    },
+    {
+      "command": [
+        "diagnostics/test_checkpoints.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 18.104,
+      "log": "logs/V22_integration/phaseC/04.log",
+      "sha256": "1e6e4cfdc02ecfed2ab4b3e0ab86336b1e9f689bb3fefb3efe5fa6336d7bddcb"
+    },
+    {
+      "command": [
+        "diagnostics/test_F_escape.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 97.779,
+      "log": "logs/V22_integration/phaseC/05.log",
+      "sha256": "d467b197c6302987d74c49a3d1feb6d8a4b62f32b2e8af532e1da429d48fe491"
+    },
+    {
+      "command": [
+        "diagnostics/test_G2_A3.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 5.09,
+      "log": "logs/V22_integration/phaseC/06.log",
+      "sha256": "c5e2350ea2be5efb26b83b2c391c822c0f6cdb73489e6f2aa99e76711648dfb9"
+    },
+    {
+      "command": [
+        "diagnostics/test_v22_shared_diagnostic.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.897,
+      "log": "logs/V22_integration/phaseC/07.log",
+      "sha256": "4a8fb540798fac92b4686e9fe38ec2d37d9ae47f0fa15a1f96909635ee13dc3a"
+    },
+    {
+      "command": [
+        "diagnostics/test_G2_meta_integration.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 19.289,
+      "log": "logs/V22_integration/phaseC/08.log",
+      "sha256": "5cc7d9e66f9023ca7b210694e902530b0ad0046695b9da0c4b68972fd3f806d8"
+    },
+    {
+      "command": [
+        "diagnostics/verify_G2_off.py",
+        "F_bridge"
+      ],
+      "exit": 0,
+      "elapsed_s": 22.972,
+      "log": "logs/V22_integration/phaseC/09.log",
+      "sha256": "9de295425be6b75b49e4df3475e536436665469bb6191578d86fef10acec3d82"
+    },
+    {
+      "command": [
+        "diagnostics/verify_G2_off.py",
+        "F_escape"
+      ],
+      "exit": 0,
+      "elapsed_s": 22.076,
+      "log": "logs/V22_integration/phaseC/10.log",
+      "sha256": "e6ab56e9788b8d9d18d5b0b7147a591fd29a9583c92fa84fcaab015a9f922799"
+    }
+  ],
+  "dag": {
+    "module_count": 27,
+    "acyclic": true,
+    "clean_hygiene": true,
+    "isolated_modules": [
+      "reachability",
+      "search",
+      "policy",
+      "stitch",
+      "tasks",
+      "hindsight",
+      "meta_search",
+      "rsi"
+    ],
+    "topological_order": [
+      "__init__",
+      "meta_frontier",
+      "meta_selection",
+      "phase_law",
+      "resource_meter",
+      "vm",
+      "core",
+      "circuit",
+      "qf_lia",
+      "reachability",
+      "search",
+      "task_families",
+      "algebra",
+      "probe_bank",
+      "baselines",
+      "meta_cegar",
+      "policy",
+      "stitch",
+      "contextual_memory",
+      "tasks",
+      "hindsight",
+      "productivity_assay",
+      "meta_search",
+      "rsi",
+      "campaign",
+      "cli",
+      "__main__"
+    ]
+  }
+}

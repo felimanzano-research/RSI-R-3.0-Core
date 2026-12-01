@@ -1,0 +1,93 @@
+{
+  "old_modules": 24,
+  "new_modules": 27,
+  "old_edges": 93,
+  "new_edges": 103,
+  "added": [
+    [
+      "contextual_memory",
+      "algebra"
+    ],
+    [
+      "contextual_memory",
+      "core"
+    ],
+    [
+      "contextual_memory",
+      "policy"
+    ],
+    [
+      "contextual_memory",
+      "resource_meter"
+    ],
+    [
+      "contextual_memory",
+      "stitch"
+    ],
+    [
+      "productivity_assay",
+      "core"
+    ],
+    [
+      "productivity_assay",
+      "policy"
+    ],
+    [
+      "productivity_assay",
+      "resource_meter"
+    ],
+    [
+      "productivity_assay",
+      "tasks"
+    ],
+    [
+      "tasks",
+      "contextual_memory"
+    ]
+  ],
+  "removed": [],
+  "architecture": {
+    "module_count": 27,
+    "acyclic": true,
+    "clean_hygiene": true,
+    "isolated_modules": [
+      "reachability",
+      "search",
+      "policy",
+      "stitch",
+      "tasks",
+      "hindsight",
+      "meta_search",
+      "rsi"
+    ],
+    "topological_order": [
+      "__init__",
+      "meta_frontier",
+      "meta_selection",
+      "phase_law",
+      "resource_meter",
+      "vm",
+      "core",
+      "circuit",
+      "qf_lia",
+      "reachability",
+      "search",
+      "task_families",
+      "algebra",
+      "probe_bank",
+      "baselines",
+      "meta_cegar",
+      "policy",
+      "stitch",
+      "contextual_memory",
+      "tasks",
+      "hindsight",
+      "productivity_assay",
+      "meta_search",
+      "rsi",
+      "campaign",
+      "cli",
+      "__main__"
+    ]
+  }
+}

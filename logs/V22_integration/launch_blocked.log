@@ -1,0 +1,12 @@
+{"new_campaigns": 1, "jobs": [{"arm": "G2_meta", "seed": 60332}]}
+Traceback (most recent call last):
+  File "/mnt/data/v22_integration/run_capped_population.py", line 260, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/v22_integration/run_capped_population.py", line 257, in main
+    if any(v in ('G2_meta','G2_frozen_meta') for v in a.variants):require_g2_phase_c()
+                                                                  ~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/v22_integration/run_capped_population.py", line 57, in require_g2_phase_c
+    if not G2_PHASE_C_CERT.is_file():raise ValueError('G2 population blocked: Phase C certificate missing')
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: G2 population blocked: Phase C certificate missing

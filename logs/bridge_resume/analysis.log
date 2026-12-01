@@ -1,0 +1,60 @@
+{
+  "partial": [],
+  "unstarted": [],
+  "aggregate_complete": {
+    "learning_U": 1372269348656,
+    "transfer_solved": 86,
+    "transfer_U": 13103704104,
+    "held_solved": 7,
+    "held_U": 2177467560,
+    "hard_commit_failures": 0,
+    "bridge_candidates": 77,
+    "bridge_passed": 70,
+    "bridge_rejected": 7,
+    "bridge_prune_passed": 48,
+    "bridge_prune_rejected": 6,
+    "selected_regressive_compression": 0,
+    "null_transitions": 9,
+    "denials": 33,
+    "meta_promotions": 24,
+    "object_promotions": 49,
+    "joint_promotions": 0,
+    "bridge_U": 138270693592,
+    "cpu_ns": 3940315100862,
+    "seeds": 20,
+    "peak_regressed": 1
+  },
+  "paired_complete": {
+    "A_capped": {
+      "learning_U": 1001859813577,
+      "transfer_solved": 84,
+      "transfer_U": 10704179613,
+      "held_solved": 8,
+      "held_U": 2624882947,
+      "seeds": 20,
+      "transfer_U_ratio_F": 1.224167061629443,
+      "transfer_solved_delta_F": 2,
+      "median_paired_transfer_U_ratio_F": 1.1689057336951763
+    },
+    "H_capped": {
+      "learning_U": 1304487894158,
+      "transfer_solved": 85,
+      "transfer_U": 13262447963,
+      "held_solved": 7,
+      "held_U": 2203890015,
+      "seeds": 20,
+      "transfer_U_ratio_F": 0.9880305762976135,
+      "transfer_solved_delta_F": 1,
+      "median_paired_transfer_U_ratio_F": 1.0
+    }
+  },
+  "bounds": {
+    "remaining": 0,
+    "maximum_solved": 86,
+    "minimum_final_transfer_U": 13103704104,
+    "minimum_additional_solved_to_pass": 0,
+    "maximum_additional_U_to_pass": -1864315511,
+    "mathematical_no_go": true
+  },
+  "full_arm_evaluable": true
+}

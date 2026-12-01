@@ -1,0 +1,9 @@
+D 31167202 retained [('abs_0', 1), ('abs_1', 3)] candidates 6 checks 22
+2c92378c65a3407f [('no_memory', 37599531, 1, None), ('global', 66816308, 1, None), ('contextual', 56704656, 1, ['abs_0'])]
+d8b9218cc2a920b1 [('no_memory', 41660979, 1, None), ('global', 73887818, 1, None), ('contextual', 41810009, 1, [])]
+efa4eb1387a597dd [('no_memory', 79049848, 1, None), ('global', 118849017, 1, None), ('contextual', 79198878, 1, [])]
+d8aeba8e36e2f7d5 [('no_memory', 248252570, 1, None), ('global', 278698842, 1, None), ('contextual', 244181339, 1, ['abs_0'])]
+19c67c1d02ca3c05 [('no_memory', 91641059, 1, None), ('global', 89140470, 1, None), ('contextual', 115600305, 1, ['abs_0'])]
+f7b7ca540956f25b [('no_memory', 45112983, 1, None), ('global', 78796854, 1, None), ('contextual', 45262013, 1, [])]
+no_memory {'N': 6, 'beneficial': 1, 'harmful': 5, 'neutral': 0, 'rho': {'numerator': 1, 'denominator': 6}, 'B_c': {'numerator': 4212428, 'denominator': 1}, 'A_c': {'numerator': 42844641, 'denominator': 5}, 'gross_solver_saving_U': -38632213, 'D_U': 31167202, 'M_U': 808017, 'activation_U': 808017, 'net_before_discovery_U': -39440230, 'net_U': -70607432}
+global {'N': 6, 'beneficial': 5, 'harmful': 1, 'neutral': 0, 'rho': {'numerator': 5, 'denominator': 6}, 'B_c': {'numerator': 150558764, 'denominator': 5}, 'A_c': {'numerator': 26318638, 'denominator': 1}, 'gross_solver_saving_U': 124240126, 'D_U': 0, 'M_U': 808017, 'activation_U': 808017, 'net_before_discovery_U': 123432109, 'net_U': 123432109}

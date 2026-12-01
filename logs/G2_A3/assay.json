@@ -1,0 +1,321 @@
+{
+  "schema": "G2_preflight_real_assay_v1",
+  "learning_u_limit": 300000000,
+  "bridge_u_limit": 205000000,
+  "parent_U": 1009993604,
+  "comparison_U": 0,
+  "bank_ids": [
+    [
+      "6203cac3e63706e0",
+      "5e8c99098dbed3b5"
+    ],
+    [
+      "0ac6457043d8a78a",
+      "dab73390b6146795"
+    ],
+    [
+      "cd78d3b5cc072615",
+      "f02d9119e9bab830"
+    ]
+  ],
+  "arms": [
+    {
+      "arm": "reference",
+      "initial_policy": {
+        "id": "cd09a3cdd5613406",
+        "body": [
+          "call",
+          "policy_bundle",
+          [
+            "v",
+            "cost"
+          ],
+          0,
+          0,
+          0,
+          0,
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        "queue": [
+          "v",
+          "cost"
+        ],
+        "hole": 0,
+        "prune": 0,
+        "library": 0,
+        "hindsight": 0,
+        "meta_queue": [
+          "v",
+          "cost"
+        ],
+        "nodes": 7
+      },
+      "final_policy": {
+        "id": "cd09a3cdd5613406",
+        "body": [
+          "call",
+          "policy_bundle",
+          [
+            "v",
+            "cost"
+          ],
+          0,
+          0,
+          0,
+          0,
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        "queue": [
+          "v",
+          "cost"
+        ],
+        "hole": 0,
+        "prune": 0,
+        "library": 0,
+        "hindsight": 0,
+        "meta_queue": [
+          "v",
+          "cost"
+        ],
+        "nodes": 7
+      },
+      "learning": {
+        "version": "F0-events-v3",
+        "vm_steps": 12424,
+        "obs_ops": 758193,
+        "qf_lia_ops": 15807,
+        "obj_exp": 600,
+        "meta_exp": 20,
+        "U": 299999658,
+        "limit": 300000000,
+        "denied": {
+          "kind": "obs_ops",
+          "count": 12,
+          "cost": 4476
+        }
+      },
+      "bridge_cost": {
+        "version": "F0-events-v3",
+        "vm_steps": 6029,
+        "obs_ops": 540280,
+        "qf_lia_ops": 0,
+        "obj_exp": 379,
+        "meta_exp": 0,
+        "U": 204997144,
+        "limit": 205000000,
+        "denied": {
+          "kind": "obs_ops",
+          "count": 12,
+          "cost": 4476
+        }
+      },
+      "bridge_obs": null,
+      "learning_returned": false,
+      "promoted": false,
+      "reason": null,
+      "evaluated_candidates": 0,
+      "acquisition": {
+        "accepted": false,
+        "reason": "no_completed_learning",
+        "total_cost": {
+          "version": "F0-events-v3",
+          "vm_steps": 0,
+          "obs_ops": 0,
+          "qf_lia_ops": 0,
+          "obj_exp": 0,
+          "meta_exp": 0,
+          "U": 0
+        }
+      },
+      "result_library": {
+        "max_task": 4,
+        "max_meta": 4,
+        "task_primitives": [],
+        "meta_primitives": []
+      },
+      "acquisition_cost": {
+        "version": "F0-events-v3",
+        "vm_steps": 0,
+        "obs_ops": 0,
+        "qf_lia_ops": 0,
+        "obj_exp": 0,
+        "meta_exp": 0,
+        "U": 0,
+        "limit": 90000000,
+        "denied": null
+      }
+    },
+    {
+      "arm": "candidate",
+      "initial_policy": {
+        "id": "4094d712ab7671ed",
+        "body": [
+          "call",
+          "policy_bundle",
+          [
+            "v",
+            "cost"
+          ],
+          0,
+          0,
+          [
+            "v",
+            "gain"
+          ],
+          0,
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        "queue": [
+          "v",
+          "cost"
+        ],
+        "hole": 0,
+        "prune": 0,
+        "library": [
+          "v",
+          "gain"
+        ],
+        "hindsight": 0,
+        "meta_queue": [
+          "v",
+          "cost"
+        ],
+        "nodes": 7
+      },
+      "final_policy": {
+        "id": "4094d712ab7671ed",
+        "body": [
+          "call",
+          "policy_bundle",
+          [
+            "v",
+            "cost"
+          ],
+          0,
+          0,
+          [
+            "v",
+            "gain"
+          ],
+          0,
+          [
+            "v",
+            "cost"
+          ]
+        ],
+        "queue": [
+          "v",
+          "cost"
+        ],
+        "hole": 0,
+        "prune": 0,
+        "library": [
+          "v",
+          "gain"
+        ],
+        "hindsight": 0,
+        "meta_queue": [
+          "v",
+          "cost"
+        ],
+        "nodes": 7
+      },
+      "learning": {
+        "version": "F0-events-v3",
+        "vm_steps": 12424,
+        "obs_ops": 758193,
+        "qf_lia_ops": 15807,
+        "obj_exp": 600,
+        "meta_exp": 20,
+        "U": 299999658,
+        "limit": 300000000,
+        "denied": {
+          "kind": "obs_ops",
+          "count": 12,
+          "cost": 4476
+        }
+      },
+      "bridge_cost": {
+        "version": "F0-events-v3",
+        "vm_steps": 6029,
+        "obs_ops": 540280,
+        "qf_lia_ops": 0,
+        "obj_exp": 379,
+        "meta_exp": 0,
+        "U": 204997144,
+        "limit": 205000000,
+        "denied": {
+          "kind": "obs_ops",
+          "count": 12,
+          "cost": 4476
+        }
+      },
+      "bridge_obs": null,
+      "learning_returned": false,
+      "promoted": false,
+      "reason": null,
+      "evaluated_candidates": 0,
+      "acquisition": {
+        "accepted": false,
+        "reason": "no_completed_learning",
+        "total_cost": {
+          "version": "F0-events-v3",
+          "vm_steps": 0,
+          "obs_ops": 0,
+          "qf_lia_ops": 0,
+          "obj_exp": 0,
+          "meta_exp": 0,
+          "U": 0
+        }
+      },
+      "result_library": {
+        "max_task": 4,
+        "max_meta": 4,
+        "task_primitives": [],
+        "meta_primitives": []
+      },
+      "acquisition_cost": {
+        "version": "F0-events-v3",
+        "vm_steps": 0,
+        "obs_ops": 0,
+        "qf_lia_ops": 0,
+        "obj_exp": 0,
+        "meta_exp": 0,
+        "U": 0,
+        "limit": 90000000,
+        "denied": null
+      }
+    }
+  ],
+  "comparison": null,
+  "mutation_depth": 2,
+  "meta_limit": 24,
+  "meta_budget": 20,
+  "max_evals": 2,
+  "active_limit": 2,
+  "acquisition_u_limit": 90000000,
+  "evidence_mode": true,
+  "anytime_refine_budget": 40,
+  "parent": {
+    "version": "F0-events-v3",
+    "vm_steps": 36906,
+    "obs_ops": 2596946,
+    "qf_lia_ops": 31614,
+    "obj_exp": 1958,
+    "meta_exp": 40,
+    "U": 1009993604,
+    "limit": 1200000000,
+    "denied": null
+  },
+  "seed": 60332,
+  "note": "Paired diagnostic; mechanism candidate externally defined, not acquired."
+}

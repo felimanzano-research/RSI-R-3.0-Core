@@ -1,0 +1,8 @@
+{
+  "arm": "F_bridge",
+  "seed": 60332,
+  "generations": 1,
+  "semantic_digest": "3d5ed07acf13a15e9f29939fc93cf664f95b846723d312f6943704827789a970",
+  "logical_sha256": "3d5ed07acf13a15e9f29939fc93cf664f95b846723d312f6943704827789a970",
+  "learning_U": 6257793564
+}

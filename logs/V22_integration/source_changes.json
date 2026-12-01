@@ -1,0 +1,147 @@
+[
+  {
+    "path": "checkpoint_manager.py",
+    "old_sha256": "ffcfc5e20918a5ab77dc7682bdc6ed9d278805c136722ef3776d7c35c7ee71f4",
+    "new_sha256": "7e107250891f2e64d28c3fb89474011fe0f45f32262627363ddf5eee7537e195"
+  },
+  {
+    "path": "rsi_r_2/campaign.py",
+    "old_sha256": "cb94e1d6a967df633e1a20ce1e7904d505f267e99f6fd38050ba98d880f73ee4",
+    "new_sha256": "b1277d4d439c2e9624b187b3aec897951591f0d1d15a9a352a788390fdd65495"
+  },
+  {
+    "path": "rsi_r_2/meta_search.py",
+    "old_sha256": "fce4bcbe9a9542c4b66b299d3d997fcee83faa1ca9e76a8ad237c8b4c056287c",
+    "new_sha256": "004838872beb38c77b1e8f84bcf17cc3dd424a186a3756a39f5b590f88451e97"
+  },
+  {
+    "path": "rsi_r_2/meta_selection.py",
+    "old_sha256": "9c58d9715d2b328e501eec735e829c48f602020b6838632627fa774057b76a41",
+    "new_sha256": "52121c96f37e67559a9df493a4ba5714c9672e927b152e63ef9b823f2bf51049"
+  },
+  {
+    "path": "rsi_r_2/productivity_assay.py",
+    "old_sha256": "5b6bfe52ab4e5a9894c1c2c4269d2fd25ea15b5c3eabd8105da9718a0a169aac",
+    "new_sha256": "d231d1db2b5e2882eb139521add3bdb85cafb13ac0a2bb78a85acc8f72567a75"
+  },
+  {
+    "path": "rsi_r_2/rsi.py",
+    "old_sha256": "8ebfdcb0eede658ba8be4ea0d8279bef94b130a8b6c0d24f127a02745d7adbd4",
+    "new_sha256": "fa030af09169401b513ed4ad4ac6b87ce5822ddc30d8a78e3e5607e149585d6c"
+  },
+  {
+    "path": "rsi_r_2/task_families.py",
+    "old_sha256": "10860b191e1d20a09be153d892e44e86f79620f12f335253457ad7e82d92fcef",
+    "new_sha256": "a7fcfbf0c91a7ea6dba4f69f69573e3cd8c932ff3b05fda444f2e861b88d6120"
+  },
+  {
+    "path": "rsi_r_2/tests/test_3_3_1_task_eval.py",
+    "old_sha256": "1c3e459f52d2fcd12e3270786ff23509a914d903d95120194d42df9aee6d8be8",
+    "new_sha256": "3a3083b4d1aefc2d4d091141c2664bcf2c6f85cacde8da5520ce4245c62619d2"
+  },
+  {
+    "path": "rsi_r_2/tests/test_3_3_3a_audit_eval.py",
+    "old_sha256": "099fe948b6dea5049538348f750e22e94398f036b75e9a91d8bec5fc67a0d027",
+    "new_sha256": "785cef589f831e22fd22d26e1e731c8d46434593c27c41ee93cc6d6ace091d43"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_2_meta_search.py",
+    "old_sha256": "2a75a716011925ec6145e0c934ca1c3e25c800bec1bc8aa61f7db16811c72daa",
+    "new_sha256": "dfeaada5ceb203580a70b70cd4c43a3f5f031d38d875bf908dd326703ad34531"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_3_1c3a_holdout_banks.py",
+    "old_sha256": "4d91b656608b0667237f50f7f3e434129c3acfd7d14ffb2b034a2fca12a66bf3",
+    "new_sha256": "380c64bf2b27e4bd1d6f9513ea22e7b24ed5677f9a7ec454a284d39e80bbb723"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_3_1c3b_holdout_wiring.py",
+    "old_sha256": "438bac9a7c0d78adb0e3200f0904abc065d0e3e5775e5cb5df56fcaafa845112",
+    "new_sha256": "648252ab9a64f8a968d7ffd088e1dcd3852b3fe3e4602a58f05386956752f424"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_3_1c3c_holdout_isolation.py",
+    "old_sha256": "2014ebae67019311cf5786f9ce5dfd49a0e6322182a6aee015d1ce89891ef3d1",
+    "new_sha256": "1d3f50364c1883db9499e4f818ddf99cce89fde5a78ba0034813f0947e3c13bf"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_3_2b_trajectory_digest.py",
+    "old_sha256": "ed9ec7f858b5e638f7799937940267287b8180a1a600077838986ab1aeba1458",
+    "new_sha256": "2c79158675a235d3991c34014549378e1a7cc89e67fd5e755a5a00a4f5827adf"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_3_2c_run_campaign.py",
+    "old_sha256": "ee8b9e4112a024c7223ed979033bc7fe4022f31b1cd0f1b5aac137d1c18857d6",
+    "new_sha256": "eba79aa66e10d1e689538284753a3250f31492a4e55bd8c16bc469fbfe8f8ae5"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_3_3a_generation_audit.py",
+    "old_sha256": "3057553d06742618512f39a539dc33d9696a61659d5a25d7674a38f2c296c324",
+    "new_sha256": "d4ef174ea4d5bf35af566fc36875f9acde4b093eb1742c46c23c91cf917d9254"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_3_3b_campaign_audit.py",
+    "old_sha256": "43bcfe9ec7d780f72b461a7d54186f5bde88716ba2a81d1130c928d1a463485c",
+    "new_sha256": "b6312b5889a71509a089b2a0133fc0446876db6d3b2a655231c60ee3b54ca4a4"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_4_cli_ablation.py",
+    "old_sha256": "26c2c770c631a596efb3f51bb20b12bcbe069a620d222418713ebc670e431d46",
+    "new_sha256": "eceedb0b7d880510515125f9f26a7d2c998bd6d27a1d59ec662d2ab9f56402b1"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_4a_ablation_matrix.py",
+    "old_sha256": "a99780be3742cee6ddac63f7c908c36b8656365cfb8fc59ddea01c45619750df",
+    "new_sha256": "8e231bd1c0773e927668ee234d72c6c05d056f29b527bbdd1474fb877ef4a3a3"
+  },
+  {
+    "path": "rsi_r_2/tests/test_4_4b_cli_commands.py",
+    "old_sha256": "ba1712246c40803ad74e13a8bd5659a520efb368d294073ee43b726cdf312e48",
+    "new_sha256": "cddb39432d1dde22b12d2da55dcf8637a916db314bd6274c45c11f4e6f95ff29"
+  },
+  {
+    "path": "run_capped_population.py",
+    "old_sha256": "60982f36a26d09836bb7fefebd5d0f1538c5e8f360fd13d555eee650d08bcdf4",
+    "new_sha256": "4c9e332fb19593ee81ac7ebb93adb861c374cd1bef5bbebe580d559320d66f90"
+  },
+  {
+    "path": "diagnostics/test_G2_meta_components.py",
+    "old_sha256": null,
+    "new_sha256": "c008a24d22f60d707d8bad8facae1c35a55b7d263e89f9b37b1fa73b7947ef6a"
+  },
+  {
+    "path": "diagnostics/test_G2_meta_integration.py",
+    "old_sha256": null,
+    "new_sha256": "d7fcd2e1d17b73ca5edf4e8069edfeaf694e6437f393fe673ab9492ee8327081"
+  },
+  {
+    "path": "diagnostics/validate_G2_phaseC.py",
+    "old_sha256": null,
+    "new_sha256": "06570b6add202f2424ea7be2bb1b9109dfc70c81699b5cc81de71bcd24d17db7"
+  },
+  {
+    "path": "postprocessing_G2/analyze_access_G2.py",
+    "old_sha256": null,
+    "new_sha256": "64f7509f9ecbddfba466b3416b60cd143e1a3d417750d7e5b378147e57b25ebe"
+  },
+  {
+    "path": "postprocessing_G2/analyze_assay_sensitivity.py",
+    "old_sha256": null,
+    "new_sha256": "94ff52ad7bfb284717e2e82e1c90f2080a986076946ad6fc56d5a1c6eba324cf"
+  },
+  {
+    "path": "postprocessing_G2/status_G2_meta.py",
+    "old_sha256": null,
+    "new_sha256": "4a921e7e4046e517529065733c7d771d2faba82500131f5e545be293acff4cf4"
+  },
+  {
+    "path": "postprocessing_G2/summarize_G2_meta.py",
+    "old_sha256": null,
+    "new_sha256": "f0091fdd330e4f7b51eace940cc7f6c19a944f623397031e9d3c193b0168f53b"
+  },
+  {
+    "path": "postprocessing_G2/transplant_G2_meta.py",
+    "old_sha256": null,
+    "new_sha256": "e842977c0dab55913141f3dfde0d2a4a0b80e649ecb09375d9f0511f882ff4cb"
+  }
+]

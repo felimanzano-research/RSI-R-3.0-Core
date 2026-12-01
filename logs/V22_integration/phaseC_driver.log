@@ -1,0 +1,21 @@
+START 1 -m unittest discover -s rsi_r_2/tests
+END 1 0 301.152
+START 2 diagnostics/test_F0.py
+END 2 0 2.849
+START 3 diagnostics/test_F1_fast.py
+END 3 0 7.463
+START 4 diagnostics/test_checkpoints.py
+END 4 0 18.104
+START 5 diagnostics/test_F_escape.py
+END 5 0 97.779
+START 6 diagnostics/test_G2_A3.py
+END 6 0 5.09
+START 7 diagnostics/test_v22_shared_diagnostic.py
+END 7 0 0.897
+START 8 diagnostics/test_G2_meta_integration.py
+END 8 0 19.289
+START 9 diagnostics/verify_G2_off.py F_bridge
+END 9 0 22.972
+START 10 diagnostics/verify_G2_off.py F_escape
+END 10 0 22.076
+PHASE_C_PASS

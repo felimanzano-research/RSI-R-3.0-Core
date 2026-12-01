@@ -1,0 +1,2 @@
+{"generations": 2, "null_transitions": 0, "semantic_checks": 7146, "cost_identities": 33, "hard_commit_failures": 0, "passed": true}
+[('truncated_completed', 'val_accepted:coverage_gain', 592504320), ('completed', 'no_improving_candidate', 252295272)]

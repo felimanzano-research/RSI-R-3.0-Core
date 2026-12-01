@@ -1,0 +1,133 @@
+{
+  "seed": 60332,
+  "method": "historical-record-only append benchmark",
+  "writes": [
+    {
+      "generation": 0,
+      "cpu_ns": 40219166,
+      "wall_ns": 45161346,
+      "bytes": 196608
+    },
+    {
+      "generation": 1,
+      "cpu_ns": 31401901,
+      "wall_ns": 33076077,
+      "bytes": 344064
+    },
+    {
+      "generation": 2,
+      "cpu_ns": 21578447,
+      "wall_ns": 24787164,
+      "bytes": 458752
+    },
+    {
+      "generation": 3,
+      "cpu_ns": 27021907,
+      "wall_ns": 32451638,
+      "bytes": 573440
+    },
+    {
+      "generation": 4,
+      "cpu_ns": 27669862,
+      "wall_ns": 30055268,
+      "bytes": 692224
+    },
+    {
+      "generation": 5,
+      "cpu_ns": 27225761,
+      "wall_ns": 31006272,
+      "bytes": 802816
+    },
+    {
+      "generation": 6,
+      "cpu_ns": 24604537,
+      "wall_ns": 26084534,
+      "bytes": 905216
+    },
+    {
+      "generation": 7,
+      "cpu_ns": 24504542,
+      "wall_ns": 26358865,
+      "bytes": 1015808
+    },
+    {
+      "generation": 8,
+      "cpu_ns": 26686604,
+      "wall_ns": 28183011,
+      "bytes": 1130496
+    },
+    {
+      "generation": 9,
+      "cpu_ns": 29358714,
+      "wall_ns": 30946908,
+      "bytes": 1257472
+    },
+    {
+      "generation": 10,
+      "cpu_ns": 16545738,
+      "wall_ns": 18002757,
+      "bytes": 1327104
+    },
+    {
+      "generation": 11,
+      "cpu_ns": 18998924,
+      "wall_ns": 20554780,
+      "bytes": 1417216
+    },
+    {
+      "generation": 12,
+      "cpu_ns": 25504464,
+      "wall_ns": 26974239,
+      "bytes": 1527808
+    },
+    {
+      "generation": 13,
+      "cpu_ns": 28058378,
+      "wall_ns": 29679875,
+      "bytes": 1650688
+    },
+    {
+      "generation": 14,
+      "cpu_ns": 18265097,
+      "wall_ns": 19905218,
+      "bytes": 1728512
+    },
+    {
+      "generation": 15,
+      "cpu_ns": 24333318,
+      "wall_ns": 26058357,
+      "bytes": 1826816
+    },
+    {
+      "generation": 16,
+      "cpu_ns": 18536443,
+      "wall_ns": 20290793,
+      "bytes": 1912832
+    },
+    {
+      "generation": 17,
+      "cpu_ns": 25753246,
+      "wall_ns": 27677046,
+      "bytes": 2027520
+    },
+    {
+      "generation": 18,
+      "cpu_ns": 20895749,
+      "wall_ns": 22574703,
+      "bytes": 2125824
+    },
+    {
+      "generation": 19,
+      "cpu_ns": 1939657,
+      "wall_ns": 3428902,
+      "bytes": 2129920
+    }
+  ],
+  "total_write_cpu_ns": 479102455,
+  "total_write_wall_ns": 523257753,
+  "max_write_cpu_ns": 40219166,
+  "load_cpu_ns": 1236327511,
+  "load_wall_ns": 1237797647,
+  "source_campaign_cpu_ns": 218012784085,
+  "semantic_digest_equal": true
+}

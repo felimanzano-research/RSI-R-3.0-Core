@@ -1,0 +1,22 @@
+{
+  "weights": [
+    576,
+    373,
+    635
+  ],
+  "generation_limit": 6500000000,
+  "campaign_limit": 72000000000,
+  "commit_reserve_max": 250000000,
+  "eligible": 38,
+  "not_eligible": [
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60342
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60349
+    }
+  ],
+  "note": "Arithmetic eligibility only; capped control semantics also require parity tests."
+}

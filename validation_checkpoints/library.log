@@ -1,0 +1,6 @@
+test_dynamic_primitives_and_ordered_corpus_roundtrip (__main__.Library.test_dynamic_primitives_and_ordered_corpus_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+OK

@@ -1,0 +1,464 @@
+{
+  "weights": [
+    576,
+    373,
+    635
+  ],
+  "generation_limit": 6500000000,
+  "campaign_limit": 72000000000,
+  "commit_reserve_max": 250000000,
+  "rows": [
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60332,
+      "archive_sha256": "0c76b3b2b219683451fa3fd5ab56f032500647ae15ca32862f81126479e4f6a6",
+      "metering_digest": "58437f7bcaf51cf65e9f03407a4b0f9eeb8d82691df60ceb5cf3d0c5ecd5b671",
+      "lineage_digest": "f1b73e4c45f08e170923915e4a4e5c592788c8ad062c6595978348206f7779ef",
+      "max_generation_U": 4400348974,
+      "learning_U": 55879523112,
+      "minimum_margin_to_reserved_ceiling": 2099651026,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60333,
+      "archive_sha256": "741c53325237288ebc526886b084abd39519b5318cef59ca6e2140ab17bd7885",
+      "metering_digest": "55964680a17a990850c4ac624e75e759b17ad9201c6ab5d755e93fc92758f91e",
+      "lineage_digest": "77a34b7b2ce00f3869dd60fb94da779a9bbcf9fcd8eced917f824c0dec3ca2f6",
+      "max_generation_U": 4424027325,
+      "learning_U": 50997901635,
+      "minimum_margin_to_reserved_ceiling": 2075972675,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60334,
+      "archive_sha256": "b70f930a8388c3e1afacf24eab1b674f338eb56e9f8dcac68ea2a1c7c826384a",
+      "metering_digest": "3c9dea815f735e7ecfe054fce1de3f609f8cd8d9cab2e011dfd2da8e1756e2e3",
+      "lineage_digest": "0b360d431602c12721a0eeb3ea93aac6542ce46210702f1d39287f7068bca107",
+      "max_generation_U": 4497635867,
+      "learning_U": 47252672316,
+      "minimum_margin_to_reserved_ceiling": 2002364133,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60335,
+      "archive_sha256": "5f37f730ddb46192941492170126b428c4d82b322f6da85b669478b0505ebaf1",
+      "metering_digest": "3e39e9a9070334d7669c0ee0739a104ce7b70a9d200795584a0cf4d2047c5274",
+      "lineage_digest": "2e84d832e8a19223e49a31a086b57cee31e3639d20fc124d7f7babfc22b696e0",
+      "max_generation_U": 3933179875,
+      "learning_U": 48415780152,
+      "minimum_margin_to_reserved_ceiling": 2566820125,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60336,
+      "archive_sha256": "51e5c56631dde274d895f334e25e624627acb3cd37302af5b4bb8cba3d138650",
+      "metering_digest": "b61efeb0bcd8e81a247191df667a56c30da52edfd6714028ff890f36f88f6241",
+      "lineage_digest": "6afa7ffcbfa3b05a91394fa67b6170d09edb7c2cc9ebd12e8d6797a67f5e28cd",
+      "max_generation_U": 4463169314,
+      "learning_U": 41884596441,
+      "minimum_margin_to_reserved_ceiling": 2036830686,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60337,
+      "archive_sha256": "402179846147ffd977d510cc140cc65bad1ecd9643a48ba3d9f0a07ab6bdea3a",
+      "metering_digest": "c4d12f49a9d91d223a5b3009143f7e2122101c0031379612abc9df281297c163",
+      "lineage_digest": "34016f7e32421c47b47f2c5838fe404a33b71dddc2075c3f416bfad50cc9c8e0",
+      "max_generation_U": 4548110333,
+      "learning_U": 38679327964,
+      "minimum_margin_to_reserved_ceiling": 1951889667,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60338,
+      "archive_sha256": "b451491a660703baada9af75c1cb5bfce8db175602eb6ad3c310aa73bfec1307",
+      "metering_digest": "2805d1a7ff33d5318be0e65a3372bf9b7c1acf368f833071af36117c33a2ae0a",
+      "lineage_digest": "31fd99b8343804cd41d19975be94c11fad8cc27e5484fb361a82b92a2f14a9a8",
+      "max_generation_U": 3886055312,
+      "learning_U": 39874524914,
+      "minimum_margin_to_reserved_ceiling": 2613944688,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60339,
+      "archive_sha256": "4fb9a5229e5468fbbb4ba577aeec0a82c46b7ba945658d49e975b79080ae48bd",
+      "metering_digest": "70fc7ecfecd4621e0b888bb7395c0f7e74ad4f403f8d6be9bfec110677744042",
+      "lineage_digest": "7dde8f2ca138474675ec0b15f90411b78e986434e88cfe1b11032d3f5e182b8b",
+      "max_generation_U": 6491643751,
+      "learning_U": 53102066481,
+      "minimum_margin_to_reserved_ceiling": 8356249,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60340,
+      "archive_sha256": "a101044104e8c140b7bf734914fd0ed017339bfd8f4ef70af1f9f489b175b700",
+      "metering_digest": "7c9577b7d867bc9b23f327a90e385a2c4398cc907d911a7e9933ecf260097c82",
+      "lineage_digest": "d6df30f2697948eb42c3ff9189d48e9e4bf64faa7d55b867350a5d0af60431ae",
+      "max_generation_U": 4109683072,
+      "learning_U": 48020531571,
+      "minimum_margin_to_reserved_ceiling": 2390316928,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60341,
+      "archive_sha256": "1508851f1232526bbccd94373cdad2a5f741c09fd2c6dc9be280f73f97200938",
+      "metering_digest": "a498cd4b713ced5d43f6dfdf803ea8bfeab3395436dd13f81f27b1396e263575",
+      "lineage_digest": "5c39cd290fc62b2275773b7ebac4e5813f72b603153348e817dab09bbdec4a6f",
+      "max_generation_U": 5041543990,
+      "learning_U": 57962141475,
+      "minimum_margin_to_reserved_ceiling": 1458456010,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60342,
+      "archive_sha256": "f1b7c418f8801a527c80387a5873a248799d0d73a952c5637080e8f15ec2e677",
+      "metering_digest": "34424be30bd2b4f13d0fe6bde33550f1405e0228cd5b6f5fbd6c657012eff480",
+      "lineage_digest": "a4bfc0e553debf1cf9aedc986ffd5fc15217642baddc3ad47865deaeeb70b740",
+      "max_generation_U": 4958281210,
+      "learning_U": 64245530926,
+      "minimum_margin_to_reserved_ceiling": 1541718790,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60343,
+      "archive_sha256": "e98e2cc1f9d4e2900fa65717ccfe5ca0e6e8950e7b488e7fdc6380a54e5095aa",
+      "metering_digest": "37c879f665aee6f3ac945e4e80ea00526e33a33e51288cf0308e2f13e668add6",
+      "lineage_digest": "8c00da6a6a0f9b5d9ed7b7a16ab29b615b32f47e72e87f4ef3ea9c6ab04ec683",
+      "max_generation_U": 4065540112,
+      "learning_U": 49915268923,
+      "minimum_margin_to_reserved_ceiling": 2434459888,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60344,
+      "archive_sha256": "3d65a462bafd1b68685cd3ce452b1a43ceb03828a91053a377766bfee451900f",
+      "metering_digest": "0e26135d53cc94c1c508b1fb51da71e73ea4be62203024a578564f62ba2e1fd7",
+      "lineage_digest": "91ffed8f098db937c1554f58b78a467896c247a5e2191462b491a1a712bafde3",
+      "max_generation_U": 4891425237,
+      "learning_U": 47499180685,
+      "minimum_margin_to_reserved_ceiling": 1608574763,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60345,
+      "archive_sha256": "734f0cbb42272fd2ec1056fd5a79e2cde6f94147992d3d87ed9304bd075657f8",
+      "metering_digest": "91f302b24dcdef28aeeb72defbee0fc38620263b31ea1fe2d27faeec8a89a874",
+      "lineage_digest": "1d9b8ef72551826846031918222a6f747797e004f679e40fa42d135c56ee5047",
+      "max_generation_U": 4980749585,
+      "learning_U": 48479570118,
+      "minimum_margin_to_reserved_ceiling": 1519250415,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60346,
+      "archive_sha256": "c5a47ff8251662bc401cc23c98fdda559a18157878306c909460a5e0cd225c16",
+      "metering_digest": "eb9db7f4ae2c55b9848e3049d8509c654306d6c28b1674aca0584fa4ec2e855a",
+      "lineage_digest": "f8aa73fa17bb65cc44a57bc1dc072d3792c28254217a63345b930748b0e634b6",
+      "max_generation_U": 4645416189,
+      "learning_U": 54348842060,
+      "minimum_margin_to_reserved_ceiling": 1854583811,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60347,
+      "archive_sha256": "e7c2ce884a4667a8b20137e048eac20e19be36335eb9587392b8b63ff4b553e2",
+      "metering_digest": "6368dc626939e4364de9bbc5d1246ac2e59af179043e8f046fc073fe699b45b2",
+      "lineage_digest": "9e9e1a665698232a9607494402f075a57247aa1ccedba998013fbe5badfb3f50",
+      "max_generation_U": 4492829872,
+      "learning_U": 54956531368,
+      "minimum_margin_to_reserved_ceiling": 2007170128,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60348,
+      "archive_sha256": "bc97bed2b7f080ba393b11c94c334b7eac0111a750067fa8b7247a3c2fd373f2",
+      "metering_digest": "22bcc474f2dad3e06c182d5158a8e7e5922ce3516d4d9045b63532359444db0c",
+      "lineage_digest": "5bb36d9e8fd6b0e471d5e1be83056e76b3f46d4cda7d3a403cef6e05cb5e182c",
+      "max_generation_U": 4504021826,
+      "learning_U": 51688246723,
+      "minimum_margin_to_reserved_ceiling": 1995978174,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60349,
+      "archive_sha256": "a7feb0fa9c52cab879a5ed2cd620f515ba2e43c50c6d89cd4802c4dd50663ab9",
+      "metering_digest": "2f4ede3d986b4c821414afbc6415ddc62c9ae95627e56ccac137be7075d51176",
+      "lineage_digest": "8faabf6f5ba476c9a15390739713f72d7910c491f2ad97205cad23302c74e785",
+      "max_generation_U": 4367426939,
+      "learning_U": 43889934721,
+      "minimum_margin_to_reserved_ceiling": 2132573061,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60350,
+      "archive_sha256": "aec6eb7bc7ea7c317d8437d22fcc759736d6bfd6ef8d831a1fa341e1ef1e7d34",
+      "metering_digest": "af3274bbe982f91c998aab6213b3565939240354400d8ffaea7a2b8a43cdb5a1",
+      "lineage_digest": "bdd638a085087a6d96744b6ae389b91bd90072ea8660d13c0778789145484485",
+      "max_generation_U": 4900100287,
+      "learning_U": 52165254949,
+      "minimum_margin_to_reserved_ceiling": 1599899713,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "A_R21_no_stitch",
+      "seed": 60351,
+      "archive_sha256": "b22c0551031a1f96c83625977aacf228e90ec28a0370e198a420fcc3add1474e",
+      "metering_digest": "1ad73957fbfd6978757fbe0f7727f67722fc0443f7f9e862f13b035937a7f330",
+      "lineage_digest": "a047f6ea64359fecb2a5485f29ab093c5ef88f300a7d5796ee6820c13012a701",
+      "max_generation_U": 5159322054,
+      "learning_U": 52602387043,
+      "minimum_margin_to_reserved_ceiling": 1340677946,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60332,
+      "archive_sha256": "3de4f88c07b1085c421eadc3cce3c6350913a47031315607e2b835e38361e0e7",
+      "metering_digest": "86e7811cd6b9923c543af76d890f8b49909abd891d8ef9b62ee93d643de15e36",
+      "lineage_digest": "90ccf648839061ae42da49ba80aaa021d2d3ee57e77128ef6bd49876e5041e9e",
+      "max_generation_U": 5017379468,
+      "learning_U": 63649523375,
+      "minimum_margin_to_reserved_ceiling": 1232620532,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60333,
+      "archive_sha256": "b84a56a9cd6668d2ad6fe626c60972cfc67a45619b16cab05de0e6b16d688218",
+      "metering_digest": "074931bfde6a4e411c51a9971746aee6da23fd367f1d27d46e415cc9ce43c9cd",
+      "lineage_digest": "c39efb05fd74104bfffffc37df834a52e88aa4f699b4fa21235a3582af0c6516",
+      "max_generation_U": 5867967429,
+      "learning_U": 67411479685,
+      "minimum_margin_to_reserved_ceiling": 382032571,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60334,
+      "archive_sha256": "5b05715abb959d19c2e0569365eb3a7c3b29691c4e71c784a9e28bca6b4a2afc",
+      "metering_digest": "c6965f1f99731fb15ef56d8b6caa7880f923a5d334b61f6e71324f501825d2ac",
+      "lineage_digest": "67228097bb7da6b11976de124edd9340ceec3cb089151b9bda667120c19657ed",
+      "max_generation_U": 5039062435,
+      "learning_U": 64004387055,
+      "minimum_margin_to_reserved_ceiling": 1210937565,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60335,
+      "archive_sha256": "c82a49d06feb3ac2b3a5e381e341fc890e495491d0dcdc96dc56d2411d89de5c",
+      "metering_digest": "1c841596b0b9d195cd5fde5403cc30c8f22ddb5c10b6c1d7ae27f23b07e9961d",
+      "lineage_digest": "4c1dd6ec8c67aa142def7d8b8a8987965046c0f4021b4205970807fac4125fb3",
+      "max_generation_U": 4840378857,
+      "learning_U": 65733661638,
+      "minimum_margin_to_reserved_ceiling": 1409621143,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60336,
+      "archive_sha256": "5452cac639905e8d243331f055efbd9ed8a969215318b78153ac11c4475df7f8",
+      "metering_digest": "fa1a253348fe8cfb6efee4a2d5dec93ef436ac588678184254b08a95df314a8a",
+      "lineage_digest": "9ae01e72058107cbad5b975aa12a12617b1c183bda0f23cf3348065539837075",
+      "max_generation_U": 4901711292,
+      "learning_U": 58236569149,
+      "minimum_margin_to_reserved_ceiling": 1348288708,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60337,
+      "archive_sha256": "f4c48e0c9434a2c3f181a268d9e88b41222548ea78da3ed3784d0285799942ac",
+      "metering_digest": "7a1c76f77cd6cee6e03938baf6069c4335c9f3462bf79fa7d21d019afee4ae60",
+      "lineage_digest": "6af1b1aefbf41d76bc584b26feeeefdf9a7093d580302180ac32255034565d4e",
+      "max_generation_U": 5726807796,
+      "learning_U": 64690494178,
+      "minimum_margin_to_reserved_ceiling": 523192204,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60338,
+      "archive_sha256": "f2b5524891e4b6397c11a8aa30fbb15aca30efc9a4900f77448d16105f4f8382",
+      "metering_digest": "ffd72b45d841d164cf230c8af7434f33adfc5ed7153f0ec8f6a185e99aea5144",
+      "lineage_digest": "70c710f245683ed7c5e3b125dcfd95229f379edf48e64f3b4a8b3b492950444c",
+      "max_generation_U": 5129289113,
+      "learning_U": 54476675790,
+      "minimum_margin_to_reserved_ceiling": 1120710887,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60339,
+      "archive_sha256": "0d837f4fd92715ef3a55c063dd26d784ad8ff9d1db88ad47396737d53d3823fd",
+      "metering_digest": "98b8963acde7b9e5beb753d085e0c4f9cb63a755ddf8e6530670f03997000365",
+      "lineage_digest": "8315a5759e30c2539f820aa150bf530a04e3ad10b45272655e71af29b83e925e",
+      "max_generation_U": 5707028998,
+      "learning_U": 66600109870,
+      "minimum_margin_to_reserved_ceiling": 542971002,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60340,
+      "archive_sha256": "9dc7468c48cddbc99e3f3317cf70e4406ef3e3982e8e562c1c321c9ccb9cc197",
+      "metering_digest": "da5ec6811788bfed7385f0f4e01c2b093eebea0e515c3920fb718739859a97b4",
+      "lineage_digest": "2eee3627c86b54d7877ad306a0703d3ca738259f716cd2f25eec1daec532b524",
+      "max_generation_U": 6201117868,
+      "learning_U": 59139471723,
+      "minimum_margin_to_reserved_ceiling": 48882132,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60341,
+      "archive_sha256": "7b67f98fe6a46ecee8606dcc12c24f4c74a5a4d81d1ca5d16ed7a7224412aac7",
+      "metering_digest": "2f68a5b366929abee050af1bce6839d1532ab1e0da4066745b6264005ab7fb35",
+      "lineage_digest": "a1b15565bbca1b5117f06fc4329630a881cbad5fc42a4ae3925f1657478059f8",
+      "max_generation_U": 5872758811,
+      "learning_U": 67203848392,
+      "minimum_margin_to_reserved_ceiling": 377241189,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60342,
+      "archive_sha256": "5a994d288bdcbb785cf713ddf94727905f1ffff6a59567c03ce00d59cb416c2a",
+      "metering_digest": "1633928148c7e12a295db6ad40764268edfd12469337130b2f3853d29a9c97a0",
+      "lineage_digest": "b7d87dbbe42325e738580ae536aa2e1ef799eb0af672299a2b497d39e6a9554d",
+      "max_generation_U": 19538516933,
+      "learning_U": 146667140147,
+      "minimum_margin_to_reserved_ceiling": -67533458692,
+      "arithmetically_reusable": false
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60343,
+      "archive_sha256": "5bb404fbdb60b81ca2978c495bcbc0d1ef8889f5d6a2037c38f8b5f1c675274f",
+      "metering_digest": "dc0082da15970479b1905c1d0228c6f342307561dafd4a2d46dafa9268b587e2",
+      "lineage_digest": "e20c834a778e36f48642015ede4786f555c65c2f4d8e1a10ec1e7c82614a9ee5",
+      "max_generation_U": 6090949645,
+      "learning_U": 64809423537,
+      "minimum_margin_to_reserved_ceiling": 159050355,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60344,
+      "archive_sha256": "ad8e6c34ff049cb207d70a9a9c1e35b2e7fc4c00be28290bddd022fe3cbce0e9",
+      "metering_digest": "fc4f1e4999182d2ba97175e04277fa715b0bfae567e3a53ced82151c1717f974",
+      "lineage_digest": "e8f4f37cc4ecdc13106e97ab8a6ec3870f1341347adbb1ea5714b6afe7931c7d",
+      "max_generation_U": 5102416609,
+      "learning_U": 58350405333,
+      "minimum_margin_to_reserved_ceiling": 1147583391,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60345,
+      "archive_sha256": "ecb05382b15fbf8bc5eca8870d4d425da6437b60484d6f86f872f8248b9aeb83",
+      "metering_digest": "28b53acbbd68ae07ed56364b446803a288dfdad14a763da18c9e1ed09cd5338e",
+      "lineage_digest": "e970875770592c24e17495db4dd20ba827891fce6548e63be0cd50cdffe77855",
+      "max_generation_U": 6224177121,
+      "learning_U": 69676314715,
+      "minimum_margin_to_reserved_ceiling": 25822879,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60346,
+      "archive_sha256": "1656e43284b85b6fbdd9c8db765901adf5c3509bcb48f9e130be33ed86ece0d8",
+      "metering_digest": "ba3954c41271a8991d14d70aaa5c408e342951f944f564e5495e017af44e891c",
+      "lineage_digest": "6e55a31a7165efcfa1ed5049cbefa6c75d1c17b1f2b28d3c5cc31dc9d391f434",
+      "max_generation_U": 5465326051,
+      "learning_U": 69793512802,
+      "minimum_margin_to_reserved_ceiling": 784673949,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60347,
+      "archive_sha256": "06f0d9a158c1c67d20646dab373ab8a6a9107203c2c0ef4e269f66d899fe9d5a",
+      "metering_digest": "5b712e7dbef7a61535d1f9a629cf0daad83499d2191dedc9cd709cb848da902d",
+      "lineage_digest": "eb57dacc2e124d60b0f155779156c261780700eea08f4ed5f06191a1fa3d11fe",
+      "max_generation_U": 6201148994,
+      "learning_U": 62439306607,
+      "minimum_margin_to_reserved_ceiling": 48851006,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60348,
+      "archive_sha256": "94e75fe55f6279cbe86eca404110027419b29afb2f37a3ab1b5b426c0b52a21a",
+      "metering_digest": "c0ac9c65fe9978a6f41d1c9f399da873c21519cef1a57e477802e282ee79c5e5",
+      "lineage_digest": "9f1fc0ddb131e4c3b40eecbd6a309dd53bda97b969a39104860caca50bc1a2d2",
+      "max_generation_U": 5582890103,
+      "learning_U": 70476948857,
+      "minimum_margin_to_reserved_ceiling": 667109897,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60349,
+      "archive_sha256": "28fc424aea8cfb5c1fd1bcaf77ea096fd4b5ca4abae111cef3953e5b89aa2013",
+      "metering_digest": "95b7cfbdf71b6c7f9d681705f8af43082ac303c933aab6286ef6ed738f332e84",
+      "lineage_digest": "76fee8dfe467979224343022169562c2222d1b8c6d583545dd4b151cb9f5ca6f",
+      "max_generation_U": 19478471011,
+      "learning_U": 154249497922,
+      "minimum_margin_to_reserved_ceiling": -75938006873,
+      "arithmetically_reusable": false
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60350,
+      "archive_sha256": "ab52e98ca3fb5c476ceacbf3f5e6b40f857896d259838156b19baf2a135ebb31",
+      "metering_digest": "00e160cdc1fbe255d7d6cd1157dca6f208e0765f209956b8413eaf6bffcbd68f",
+      "lineage_digest": "b06a8f751a803eb1dd4fcc3222e7b40e23a852a796b0f15af504567d219cd4f2",
+      "max_generation_U": 5395730198,
+      "learning_U": 68390529575,
+      "minimum_margin_to_reserved_ceiling": 854269802,
+      "arithmetically_reusable": true
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60351,
+      "archive_sha256": "2c62a55c8d48f1d53053ab49d95b46231495055c12d16cf72603bee1c403237f",
+      "metering_digest": "8a3ab532faa5898a7e49ac6b70dab1749d090f617474741c5980eced2901f40c",
+      "lineage_digest": "ef9765a0a7c8cbd2f7427ede42c6ea6672312e5a1bd09f2a656278c229afb319",
+      "max_generation_U": 6159335997,
+      "learning_U": 65905254041,
+      "minimum_margin_to_reserved_ceiling": 90664003,
+      "arithmetically_reusable": true
+    }
+  ],
+  "eligible": 38,
+  "not_eligible": [
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60342
+    },
+    {
+      "arm": "H_E1_no_stitch",
+      "seed": 60349
+    }
+  ],
+  "note": "Arithmetic eligibility only; capped control semantics also require parity tests."
+}

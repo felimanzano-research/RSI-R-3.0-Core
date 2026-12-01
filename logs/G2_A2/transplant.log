@@ -1,0 +1,5 @@
+AA learn_U 765010407 bridge_U 1268917184 consistent 4 promoted True evaluated 2 reason val_accepted:coverage_gain
+AE learn_U 765009425 bridge_U 1268917184 consistent 4 promoted True evaluated 2 reason val_accepted:coverage_gain
+EA learn_U 567761540 bridge_U 812411087 consistent 6 promoted False evaluated 2 reason no_improving_candidate
+EE learn_U 567701624 bridge_U 812411087 consistent 6 promoted False evaluated 2 reason no_improving_candidate
+parent 6828139538

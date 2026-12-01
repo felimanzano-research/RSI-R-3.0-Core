@@ -1,0 +1,22 @@
+{
+  "base_zip_sha256": "2562fd9b4956d43619cb3855cd54a22d0f60791c99b7c23c8c13baffc151ac75",
+  "manifest_entries": 401,
+  "identical": 398,
+  "changed": [
+    {
+      "path": "./rsi_r_2/contextual_memory.py",
+      "before": "cb7051a414781fcc2facbc13ea15efaa5fb9817c51dc37d27c668e41ceb72b47",
+      "after": "e739747ac24408b30f804d5d43bd22026a67466c131bf002381a5f328be1b3fa"
+    },
+    {
+      "path": "./rsi_r_2/productivity_assay.py",
+      "before": "b5d1cfed11e243e8795a2a34e2a4a08f49f1463ba96552460aea0c8d2bace546",
+      "after": "6f05069f5bf23248ba9f99f12f29a76b1c97b0d6a70c8d6072633a24c2b72882"
+    },
+    {
+      "path": "./rsi_r_2/tasks.py",
+      "before": "6570c59a730bc4c29f4066d5fffc969ba6fe399528d8d7d06452e3d3373a68ce",
+      "after": "7623ee88c7f80fa8dc6e84d7b206bc8a3e88d97bd0168db2cb4c14db7f0eb5ed"
+    }
+  ]
+}

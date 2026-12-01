@@ -1,0 +1,9 @@
+{"new_campaigns": 1, "jobs": [{"arm": "F_bridge", "seed": 60332}]}
+/mnt/data/checkpoint_validation_scratch/F_bridge/60332 checkpointed:5/20
+{"new_campaigns": 1, "jobs": [{"arm": "F_bridge", "seed": 60332}]}
+/mnt/data/checkpoint_validation_scratch/F_bridge/60332 checkpointed:10/20
+{"new_campaigns": 1, "jobs": [{"arm": "F_bridge", "seed": 60332}]}
+/mnt/data/checkpoint_validation_scratch/F_bridge/60332 checkpointed:15/20
+{"new_campaigns": 1, "jobs": [{"arm": "F_bridge", "seed": 60332}]}
+/mnt/data/checkpoint_validation_scratch/F_bridge/60332 complete
+{"seed": 60332, "passed": true, "generations": 20, "process_invocations": 4, "elapsed_wall_s": 181.33127628800003, "expected_semantic_digest": "a59134704537989968aff23f2c761c25d870091f4857af84807eda3463d3edc0", "actual_semantic_digest": "a59134704537989968aff23f2c761c25d870091f4857af84807eda3463d3edc0", "expected_logical_sha": "ccee55740907caba6266239772a43c679d94c24087bfa0b8c311bfc94788ba59", "actual_logical_sha": "ccee55740907caba6266239772a43c679d94c24087bfa0b8c311bfc94788ba59", "expected_learning_U": 71922318297, "actual_learning_U": 71922318297, "original_archive_sha256": "71f5ee0787688a5e428890c86c0c07d423e62143e63536584767d6e5bc50aa9a", "replay_archive_sha256": "0d5cdf4ea5c5f1f1521a7e8991f10dd8b9225cacf29e0673f533e8ba3b046594", "all_rows_equal": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]}

@@ -1,0 +1,50 @@
+{
+  "A_capped": {
+    "transfer_solved": 84,
+    "transfer_U": 10704179613,
+    "held_solved": 8,
+    "held_U": 2624882947,
+    "learning_U": 1001859813577,
+    "campaign_exhausted": 0
+  },
+  "H_capped": {
+    "transfer_solved": 85,
+    "transfer_U": 13262447963,
+    "held_solved": 7,
+    "held_U": 2203890015,
+    "learning_U": 1304487894158,
+    "campaign_exhausted": 12
+  },
+  "F_bridge": {
+    "transfer_solved": 86,
+    "transfer_U": 13103704104,
+    "held_solved": 7,
+    "held_U": 2177467560,
+    "learning_U": 1372269348656,
+    "campaign_exhausted": 6
+  },
+  "F_escape": {
+    "transfer_solved": 85,
+    "transfer_U": 10028741528,
+    "held_solved": 8,
+    "held_U": 2335073491,
+    "learning_U": 1435986290186,
+    "campaign_exhausted": 70
+  },
+  "G2_meta": {
+    "transfer_solved": 86,
+    "transfer_U": 9317733685,
+    "held_solved": 8,
+    "held_U": 2380237078,
+    "learning_U": 1435793395981,
+    "campaign_exhausted": 97
+  },
+  "G2_frozen_meta": {
+    "transfer_solved": 86,
+    "transfer_U": 9283055484,
+    "held_solved": 8,
+    "held_U": 2394263032,
+    "learning_U": 1422336552443,
+    "campaign_exhausted": 40
+  }
+}

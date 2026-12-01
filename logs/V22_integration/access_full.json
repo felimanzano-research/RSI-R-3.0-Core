@@ -1,0 +1,149 @@
+{
+  "note": "Filter and disposition counts are events, not unique policies. Syntactic slot differences are not CEGAR equivalence classes. Batch plan uses recorded semantic kind.",
+  "arms": {
+    "G2_meta": {
+      "completed_campaigns": 20,
+      "nonnull_generations": 301,
+      "filter_events": {
+        "active_meta_only_syntax": {
+          "events": 1431,
+          "passed": 1431,
+          "reason:passed": 1431
+        },
+        "joint_syntax": {
+          "events": 3016,
+          "passed": 0,
+          "reason:hindsight_rejected": 3016
+        },
+        "library_only_syntax": {
+          "events": 875,
+          "passed": 875,
+          "reason:passed": 875
+        },
+        "object_only_syntax": {
+          "events": 147096,
+          "passed": 2053,
+          "reason:passed": 2053,
+          "reason:hindsight_rejected": 144379,
+          "reason:archive_or_seen_equivalent": 664
+        }
+      },
+      "dispositions": {
+        "active_meta_only_syntax": {
+          "events": 1431,
+          "evaluated": 532,
+          "accepted": 0,
+          "selected": 0,
+          "reason:batch_eval_budget": 793,
+          "reason:u_budget": 106,
+          "reason:real_v1:no_strict_gain": 526,
+          "reason:real_v1:incomplete": 6
+        },
+        "library_only_syntax": {
+          "events": 875,
+          "evaluated": 392,
+          "accepted": 0,
+          "selected": 0,
+          "reason:batch_eval_budget": 442,
+          "reason:u_budget": 41,
+          "reason:real_v1:inactive_library_slot": 392
+        },
+        "object_only_syntax": {
+          "events": 2053,
+          "evaluated": 891,
+          "accepted": 48,
+          "selected": 46,
+          "reason:val_accepted:coverage_gain": 18,
+          "reason:u_budget": 140,
+          "reason:batch_eval_budget": 1022,
+          "reason:dev_rejected:insufficient_gain": 517,
+          "reason:val_accepted:effort_gain": 30,
+          "reason:dev_rejected:occam_gate_bloat": 66,
+          "reason:dev_rejected:coverage_regression": 216,
+          "reason:val_rejected:insufficient_gain": 12,
+          "reason:dev_rejected:compression_cost_regression": 10,
+          "reason:val_rejected:occam_gate_bloat": 10,
+          "reason:dev_rejected:effort_cost_regression": 3,
+          "reason:val_rejected:effort_cost_regression": 5,
+          "reason:bridge_rejected:non_regression": 4
+        }
+      },
+      "batch_plan_by_semantic_kind": {
+        "escape": {
+          "planned": 301,
+          "completed": 269
+        },
+        "meta_only": {
+          "planned": 1071,
+          "completed": 924
+        },
+        "object_only": {
+          "planned": 1031,
+          "completed": 891
+        }
+      },
+      "distinct_evaluated_meta_AST": {
+        "active_meta_only_syntax": 7
+      }
+    },
+    "G2_frozen_meta": {
+      "completed_campaigns": 20,
+      "nonnull_generations": 357,
+      "filter_events": {
+        "active_meta_only_syntax": {
+          "events": 95160,
+          "passed": 0,
+          "reason:frozen_meta": 95160
+        },
+        "joint_syntax": {
+          "events": 718,
+          "passed": 0,
+          "reason:frozen_meta": 718
+        },
+        "library_only_syntax": {
+          "events": 27081,
+          "passed": 0,
+          "reason:frozen_meta": 27081
+        },
+        "object_only_syntax": {
+          "events": 28121,
+          "passed": 1019,
+          "reason:passed": 1019,
+          "reason:hindsight_rejected": 26322,
+          "reason:archive_or_seen_equivalent": 780
+        }
+      },
+      "dispositions": {
+        "object_only_syntax": {
+          "events": 1019,
+          "evaluated": 858,
+          "accepted": 74,
+          "selected": 44,
+          "reason:val_accepted:coverage_gain": 17,
+          "reason:u_budget": 161,
+          "reason:dev_rejected:occam_gate_bloat": 65,
+          "reason:val_accepted:effort_gain": 57,
+          "reason:dev_rejected:insufficient_gain": 233,
+          "reason:dev_rejected:coverage_regression": 376,
+          "reason:val_rejected:insufficient_gain": 24,
+          "reason:val_rejected:occam_gate_bloat": 12,
+          "reason:dev_rejected:compression_cost_regression": 55,
+          "reason:dev_rejected:effort_cost_regression": 9,
+          "reason:bridge_rejected:non_regression": 6,
+          "reason:val_rejected:effort_cost_regression": 4
+        }
+      },
+      "batch_plan_by_semantic_kind": {
+        "escape": {
+          "planned": 357,
+          "completed": 326
+        },
+        "object_only": {
+          "planned": 1019,
+          "completed": 858
+        }
+      },
+      "distinct_evaluated_meta_AST": {}
+    }
+  }
+}

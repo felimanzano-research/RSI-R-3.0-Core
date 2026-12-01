@@ -1,0 +1,22 @@
+{
+  "base_zip_sha256": "295bb7e19968e2eb2ca99ce2164296561ffcd81ca3b1854c826aae59f3a2ab37",
+  "manifest_entries": 373,
+  "identical": 370,
+  "changed": [
+    {
+      "path": "./diagnostics/run_G2_memory_preflight.py",
+      "before": "2373bcef0aeaef3b4b718051a1476a6caf624933a7c1f1975afb3c62cef87bf9",
+      "after": "4c6bd8f87344cbeebc63e44e15642c448b1226f00397a232f587a580c96911cc"
+    },
+    {
+      "path": "./rsi_r_2/contextual_memory.py",
+      "before": "cab5e37c81b46508fb81c675c49cbfe8433969cdc7fea1384c7527048f622d41",
+      "after": "cb7051a414781fcc2facbc13ea15efaa5fb9817c51dc37d27c668e41ceb72b47"
+    },
+    {
+      "path": "./rsi_r_2/productivity_assay.py",
+      "before": "beb339aa975c70d3281a021aafd409525d916bd30492d794e8eb714e60b21909",
+      "after": "b5d1cfed11e243e8795a2a34e2a4a08f49f1463ba96552460aea0c8d2bace546"
+    }
+  ]
+}

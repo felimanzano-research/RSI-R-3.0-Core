@@ -1,0 +1,145 @@
+{
+  "runs": [
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "rsi_r_2/tests"
+      ],
+      "exit": 0,
+      "elapsed_s": 301.152,
+      "log": "logs/V22_integration/phaseC/01.log",
+      "sha256": "7735eed31ae1d98c2c8dfc31eddf248cc35fb095f69be7dc1f489450a3b8b9c6"
+    },
+    {
+      "command": [
+        "diagnostics/test_F0.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 2.849,
+      "log": "logs/V22_integration/phaseC/02.log",
+      "sha256": "38dc65bdaafe7aa6347994c9aba9bf01d652248a47ee349808e56fbc2c694987"
+    },
+    {
+      "command": [
+        "diagnostics/test_F1_fast.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 7.463,
+      "log": "logs/V22_integration/phaseC/03.log",
+      "sha256": "cc79efbbe8b17653a2d9bd02ed76f04f6cd6836e1adc278f0a08554635d50b39"
+    },
+    {
+      "command": [
+        "diagnostics/test_checkpoints.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 18.104,
+      "log": "logs/V22_integration/phaseC/04.log",
+      "sha256": "1e6e4cfdc02ecfed2ab4b3e0ab86336b1e9f689bb3fefb3efe5fa6336d7bddcb"
+    },
+    {
+      "command": [
+        "diagnostics/test_F_escape.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 97.779,
+      "log": "logs/V22_integration/phaseC/05.log",
+      "sha256": "d467b197c6302987d74c49a3d1feb6d8a4b62f32b2e8af532e1da429d48fe491"
+    },
+    {
+      "command": [
+        "diagnostics/test_G2_A3.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 5.09,
+      "log": "logs/V22_integration/phaseC/06.log",
+      "sha256": "c5e2350ea2be5efb26b83b2c391c822c0f6cdb73489e6f2aa99e76711648dfb9"
+    },
+    {
+      "command": [
+        "diagnostics/test_v22_shared_diagnostic.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.897,
+      "log": "logs/V22_integration/phaseC/07.log",
+      "sha256": "4a8fb540798fac92b4686e9fe38ec2d37d9ae47f0fa15a1f96909635ee13dc3a"
+    },
+    {
+      "command": [
+        "diagnostics/test_G2_meta_integration.py"
+      ],
+      "exit": 0,
+      "elapsed_s": 19.289,
+      "log": "logs/V22_integration/phaseC/08.log",
+      "sha256": "5cc7d9e66f9023ca7b210694e902530b0ad0046695b9da0c4b68972fd3f806d8"
+    },
+    {
+      "command": [
+        "diagnostics/verify_G2_off.py",
+        "F_bridge"
+      ],
+      "exit": 0,
+      "elapsed_s": 22.972,
+      "log": "logs/V22_integration/phaseC/09.log",
+      "sha256": "9de295425be6b75b49e4df3475e536436665469bb6191578d86fef10acec3d82"
+    },
+    {
+      "command": [
+        "diagnostics/verify_G2_off.py",
+        "F_escape"
+      ],
+      "exit": 0,
+      "elapsed_s": 22.076,
+      "log": "logs/V22_integration/phaseC/10.log",
+      "sha256": "e6ab56e9788b8d9d18d5b0b7147a591fd29a9583c92fa84fcaab015a9f922799"
+    }
+  ],
+  "status": "pass",
+  "dag": {
+    "module_count": 27,
+    "acyclic": true,
+    "clean_hygiene": true,
+    "isolated_modules": [
+      "reachability",
+      "search",
+      "policy",
+      "stitch",
+      "tasks",
+      "hindsight",
+      "meta_search",
+      "rsi"
+    ],
+    "topological_order": [
+      "__init__",
+      "meta_frontier",
+      "meta_selection",
+      "phase_law",
+      "resource_meter",
+      "vm",
+      "core",
+      "circuit",
+      "qf_lia",
+      "reachability",
+      "search",
+      "task_families",
+      "algebra",
+      "probe_bank",
+      "baselines",
+      "meta_cegar",
+      "policy",
+      "stitch",
+      "contextual_memory",
+      "tasks",
+      "hindsight",
+      "productivity_assay",
+      "meta_search",
+      "rsi",
+      "campaign",
+      "cli",
+      "__main__"
+    ]
+  }
+}

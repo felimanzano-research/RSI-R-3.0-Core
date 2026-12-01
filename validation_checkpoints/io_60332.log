@@ -1,0 +1,1 @@
+{"seed": 60332, "method": "historical-record-only append benchmark", "total_write_cpu_ns": 479102455, "total_write_wall_ns": 523257753, "max_write_cpu_ns": 40219166, "load_cpu_ns": 1236327511, "load_wall_ns": 1237797647, "source_campaign_cpu_ns": 218012784085, "semantic_digest_equal": true}

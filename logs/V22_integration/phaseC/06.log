@@ -1,0 +1,12 @@
+test_actual_acquisition_guard (__main__.A3.test_actual_acquisition_guard) ... ok
+test_contextual_replay_and_off_schema (__main__.A3.test_contextual_replay_and_off_schema) ... ok
+test_default_abstention_and_positive_serialized_evidence (__main__.A3.test_default_abstention_and_positive_serialized_evidence) ... ok
+test_guard_hidden_label_invariance_and_exact_charge (__main__.A3.test_guard_hidden_label_invariance_and_exact_charge) ... ok
+test_invalidate_stale_definition_or_policy (__main__.A3.test_invalidate_stale_definition_or_policy) ... ok
+test_probe_is_distinct_from_admission (__main__.A3.test_probe_is_distinct_from_admission) ... ok
+test_real_assay_results_fail_closed (__main__.A3.test_real_assay_results_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.343s
+
+OK

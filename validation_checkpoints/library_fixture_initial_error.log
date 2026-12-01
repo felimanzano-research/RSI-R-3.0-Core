@@ -1,0 +1,27 @@
+test_dynamic_primitives_and_ordered_corpus_roundtrip (__main__.Library.test_dynamic_primitives_and_ordered_corpus_roundtrip) ... ERROR
+
+======================================================================
+ERROR: test_dynamic_primitives_and_ordered_corpus_roundtrip (__main__.Library.test_dynamic_primitives_and_ordered_corpus_roundtrip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/checkpoint_release/diagnostics/test_checkpoint_library.py", line 21, in test_dynamic_primitives_and_ordered_corpus_roundtrip
+    p=lib.bind_policy(Policy(C('mabs_0',V('cost'),V('matched')),0,0,0,0,V('cost')))
+                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 10, in __init__
+  File "/mnt/data/checkpoint_release/rsi_r_2/policy.py", line 120, in __post_init__
+    validate_policy_ast(comp, limit=MAX_COMPONENT_NODES, extra_ops=self.extra_ops)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/checkpoint_release/rsi_r_2/core.py", line 476, in validate_policy_ast
+    _validate_score_tree(term, var_set, ops, limit)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/checkpoint_release/rsi_r_2/core.py", line 495, in _validate_score_tree
+    visit(term)
+    ~~~~~^^^^^^
+  File "/mnt/data/checkpoint_release/rsi_r_2/core.py", line 493, in visit
+    raise ValueError(f'Policy term outside total typed fragment: {node!r}')
+ValueError: Policy term outside total typed fragment: ('call', 'mabs_0', ('v', 'cost'), ('v', 'matched'))
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

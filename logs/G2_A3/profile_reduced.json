@@ -1,0 +1,82 @@
+[
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 544,
+    "U": 127590678,
+    "status": "completed",
+    "limit": 300000000
+  },
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 560,
+    "U": 128698450,
+    "status": "completed",
+    "limit": 300000000
+  },
+  {
+    "stage": "conflict_extraction",
+    "caller": "evolve_policy",
+    "line": 574,
+    "U": 0,
+    "status": "completed",
+    "limit": 300000000
+  },
+  {
+    "stage": "meta_depth2",
+    "caller": "evolve_policy",
+    "line": 703,
+    "U": 27041871,
+    "status": "completed",
+    "limit": 300000000
+  },
+  {
+    "stage": "bridge_or_acquisition_bank",
+    "caller": "run_productivity_assay",
+    "line": 230,
+    "U": 204997144,
+    "status": "truncated",
+    "limit": 205000000
+  },
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 544,
+    "U": 127590678,
+    "status": "completed",
+    "limit": 300000000
+  },
+  {
+    "stage": "object_bank",
+    "caller": "evolve_policy",
+    "line": 560,
+    "U": 128698450,
+    "status": "completed",
+    "limit": 300000000
+  },
+  {
+    "stage": "conflict_extraction",
+    "caller": "evolve_policy",
+    "line": 574,
+    "U": 0,
+    "status": "completed",
+    "limit": 300000000
+  },
+  {
+    "stage": "meta_depth2",
+    "caller": "evolve_policy",
+    "line": 703,
+    "U": 27041871,
+    "status": "completed",
+    "limit": 300000000
+  },
+  {
+    "stage": "bridge_or_acquisition_bank",
+    "caller": "run_productivity_assay",
+    "line": 230,
+    "U": 204997144,
+    "status": "truncated",
+    "limit": 205000000
+  }
+]

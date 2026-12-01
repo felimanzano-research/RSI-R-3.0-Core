@@ -1,0 +1,267 @@
+{
+  "completed_seeds": 20,
+  "scopes": {
+    "complete": 526,
+    "incomplete": 6
+  },
+  "arms": {
+    "complete_candidate": {
+      "arms": 526,
+      "eval_count:0": 414,
+      "reason:no_improving_candidate": 526,
+      "meta_exp:20": 526,
+      "promoted": 0,
+      "bridge_returned": 526,
+      "denial_learning": 0,
+      "denial_bridge": 0,
+      "eval_count:1": 112
+    },
+    "complete_reference": {
+      "arms": 526,
+      "eval_count:0": 418,
+      "reason:no_improving_candidate": 526,
+      "meta_exp:20": 526,
+      "promoted": 0,
+      "bridge_returned": 526,
+      "denial_learning": 0,
+      "denial_bridge": 0,
+      "eval_count:1": 108
+    },
+    "incomplete_candidate": {
+      "arms": 6,
+      "eval_count:0": 6,
+      "reason:no_improving_candidate": 6,
+      "meta_exp:20": 6,
+      "promoted": 0,
+      "bridge_returned": 0,
+      "denial_learning": 0,
+      "denial_bridge": 6
+    },
+    "incomplete_reference": {
+      "arms": 6,
+      "eval_count:0": 6,
+      "reason:no_improving_candidate": 6,
+      "meta_exp:20": 6,
+      "promoted": 0,
+      "bridge_returned": 0,
+      "denial_learning": 0,
+      "denial_bridge": 6
+    }
+  },
+  "pairs": {
+    "complete:0,0": 412,
+    "complete:1,1": 106,
+    "incomplete:0,0": 6,
+    "complete:0,1": 6,
+    "complete:1,0": 2
+  },
+  "meta_stitch": {
+    "u_budget:library_rollback": 68,
+    "proposed_count": 0,
+    "admitted_count": 0,
+    "rolled_back": 68,
+    "meta_stitch:no_candidate": 233
+  },
+  "rows": [
+    {
+      "seed": 60332,
+      "library": {
+        "u_budget:library_rollback": 8,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 8,
+        "meta_stitch:no_candidate": 5
+      }
+    },
+    {
+      "seed": 60333,
+      "library": {
+        "u_budget:library_rollback": 3,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 3,
+        "meta_stitch:no_candidate": 13
+      }
+    },
+    {
+      "seed": 60334,
+      "library": {
+        "u_budget:library_rollback": 2,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 2,
+        "meta_stitch:no_candidate": 14
+      }
+    },
+    {
+      "seed": 60335,
+      "library": {
+        "u_budget:library_rollback": 2,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 2,
+        "meta_stitch:no_candidate": 14
+      }
+    },
+    {
+      "seed": 60336,
+      "library": {
+        "u_budget:library_rollback": 2,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 2,
+        "meta_stitch:no_candidate": 14
+      }
+    },
+    {
+      "seed": 60337,
+      "library": {
+        "u_budget:library_rollback": 4,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 4,
+        "meta_stitch:no_candidate": 11
+      }
+    },
+    {
+      "seed": 60338,
+      "library": {
+        "u_budget:library_rollback": 3,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 3,
+        "meta_stitch:no_candidate": 13
+      }
+    },
+    {
+      "seed": 60339,
+      "library": {
+        "u_budget:library_rollback": 3,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 3,
+        "meta_stitch:no_candidate": 13
+      }
+    },
+    {
+      "seed": 60340,
+      "library": {
+        "u_budget:library_rollback": 2,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 2,
+        "meta_stitch:no_candidate": 14
+      }
+    },
+    {
+      "seed": 60341,
+      "library": {
+        "u_budget:library_rollback": 3,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 3,
+        "meta_stitch:no_candidate": 11
+      }
+    },
+    {
+      "seed": 60342,
+      "library": {
+        "u_budget:library_rollback": 5,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 5,
+        "meta_stitch:no_candidate": 9
+      }
+    },
+    {
+      "seed": 60343,
+      "library": {
+        "u_budget:library_rollback": 2,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 2,
+        "meta_stitch:no_candidate": 13
+      }
+    },
+    {
+      "seed": 60344,
+      "library": {
+        "u_budget:library_rollback": 6,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 6,
+        "meta_stitch:no_candidate": 8
+      }
+    },
+    {
+      "seed": 60345,
+      "library": {
+        "u_budget:library_rollback": 2,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 2,
+        "meta_stitch:no_candidate": 14
+      }
+    },
+    {
+      "seed": 60346,
+      "library": {
+        "u_budget:library_rollback": 5,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 5,
+        "meta_stitch:no_candidate": 9
+      }
+    },
+    {
+      "seed": 60347,
+      "library": {
+        "u_budget:library_rollback": 2,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 2,
+        "meta_stitch:no_candidate": 12
+      }
+    },
+    {
+      "seed": 60348,
+      "library": {
+        "u_budget:library_rollback": 4,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 4,
+        "meta_stitch:no_candidate": 9
+      }
+    },
+    {
+      "seed": 60349,
+      "library": {
+        "u_budget:library_rollback": 6,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 6,
+        "meta_stitch:no_candidate": 10
+      }
+    },
+    {
+      "seed": 60350,
+      "library": {
+        "u_budget:library_rollback": 3,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 3,
+        "meta_stitch:no_candidate": 12
+      }
+    },
+    {
+      "seed": 60351,
+      "library": {
+        "u_budget:library_rollback": 1,
+        "proposed_count": 0,
+        "admitted_count": 0,
+        "rolled_back": 1,
+        "meta_stitch:no_candidate": 15
+      }
+    }
+  ]
+}
